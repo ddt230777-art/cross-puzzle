@@ -1,5 +1,8 @@
 apply plugin: 'com.android.application'
 
+// 빌드할 때마다 번호가 올라가야 친구 폰에서 '업데이트'로 설치됨 (GitHub Actions 실행 번호 사용)
+def runNumber = Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
+
 android {
     namespace = "com.crosspuzzle.game"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -7,9 +10,8 @@ android {
         applicationId "com.crosspuzzle.game"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // 빌드할 때마다 번호가 올라가야 친구 폰에서 '업데이트'로 설치됨 (GitHub Actions 실행 번호 사용)
-        versionCode (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
-        versionName "0.1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+        versionCode runNumber
+        versionName "0.1.${runNumber}"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
