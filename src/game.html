@@ -928,9 +928,13 @@ let undoN=0,n=Math.min(S.unlocked,NS[NS.length-1]),cells=[],hist=[],sel=null,dem
 function start(){const W=2*n+6;cells=Array(W).fill(".");for(let i=0;i<n;i++){cells[2+i]="B";cells[2+n+i]="W"}hist=[];sel=null;over=false;demo=null;undoN=0}
 const W=()=>cells.length,nx=i=>(i+1)%W(),pv=i=>(i-1+W())%W();
 function solved(){const k=cells.indexOf("."),r=cells.slice(k).concat(cells.slice(0,k)),t=r.join("").replace(/^\.+|\.+$/g,"");if(t.length!==2*n||t.includes("."))return false;for(let i=1;i<t.length;i++)if(t[i]===t[i-1])return false;return true}
-// 규칙: 옮길 자리는 비어 있는 연속된 2칸이고, 그 바로 옆(앞이나 뒤)에 돌이 붙어 있어야 함
+// 규칙: 옮길 자리는 비어 있는 연속된 2칸이고, 그 바로 옆(앞이나 뒤)에 돌이 붙어 있어야 함 (2026-12-10: 돌을 건너뛰어야 함 추가)
 // 옆 돌은 지금 판 기준(집은 두 돌도 포함). 돌과 떨어진 빈 칸에는 놓을 수 없음
-function canPlace(from,to){return cells[to]==="."&&cells[nx(to)]==="."&&(cells[pv(to)]!=="."||cells[nx(nx(to))]!==".")}
+// 그리고 돌을 1개 이상 건너뛰어야 함: 집은 두 돌과 옮길 자리 사이 가까운 쪽 길에 돌이 하나도 없으면(바로 옆 빈자리로 미끄러지기) 안 됨
+function jumpsOver(from,to){const arc=(a,b)=>{let L=0,st=false;for(let i=a;i!==b;i=nx(i)){L++;if(cells[i]!==".")st=true}return[L,st]};
+  const [la,sa]=arc(nx(nx(from)),to),[lb,sb]=arc(nx(nx(to)),from);return!((!sa&&la<lb)||(!sb&&lb<la))}
+function canPlace(from,to){return cells[to]==="."&&cells[nx(to)]==="."&&(cells[pv(to)]!=="."||cells[nx(nx(to))]!==".")&&jumpsOver(from,to)}
+function canPlace0(from,to){return cells[to]==="."&&cells[nx(to)]==="."&&(cells[pv(to)]!=="."||cells[nx(nx(to))]!==".")}
 
 // 원형 배치: 12시 방향에서 시계 방향으로 칸을 늘어놓음
 let G=null;
@@ -979,7 +983,7 @@ $("board").addEventListener("click",e=>{
   }
   if(sel===null){say("먼저 옮길 돌을 누르세요.");return}
   const to=canPlace(sel,i)?i:canPlace(sel,pv(i))?pv(i):null;
-  if(to===null){sfx("bad");say("그 자리에는 놓을 수 없어요. 빈 칸 2개가 연달아 있고, 바로 옆에 돌이 붙어 있어야 해요.");return}
+  if(to===null){sfx("bad");const t0=canPlace0(sel,i)?i:canPlace0(sel,pv(i))?pv(i):null;say(t0!==null?"바로 옆 빈자리로는 옮길 수 없어요. 돌을 1개 이상 건너뛰어야 해요.":"그 자리에는 놓을 수 없어요. 빈 칸 2개가 연달아 있고, 바로 옆에 돌이 붙어 있어야 해요.");return}
   move(sel,to);
 });
 let busy=false;
@@ -1303,7 +1307,7 @@ function hAct(x,k){
   if(x==="h-auto")hAuto();
 }
 // 모드 전환
-const MT={home:["교차퍼즐",""],stone:["흑백 교대 퍼즐","붙은 돌 2개를 함께 옮겨, 정해진 수 안에 흑·백을 번갈아 붙이세요."],hanoi:["하노이의 탑","고리를 하나씩 옮겨 목표 기둥에 쌓으세요. 큰 고리는 작은 고리 위에 못 올려요."],tri:["삼각형 뒤집기","▲ 모양으로 놓인 구슬을 최소한만 옮겨 ▼ 모양으로 뒤집으세요."],frog:["개구리 뛰어넘기","흰돌과 검은돌의 자리를 완전히 바꾸세요. 한 칸 전진 또는 상대 돌 하나 뛰어넘기, 뒤로는 못 가요."]};
+const MT={home:["교차퍼즐",""],stone:["흑백 교대 퍼즐","붙은 돌 2개를 함께 옮겨, 정해진 수 안에 흑·백을 번갈아 붙이세요. 옮길 때는 돌을 1개 이상 건너뛰어야 해요."],hanoi:["하노이의 탑","고리를 하나씩 옮겨 목표 기둥에 쌓으세요. 큰 고리는 작은 고리 위에 못 올려요."],tri:["삼각형 뒤집기","▲ 모양으로 놓인 구슬을 최소한만 옮겨 ▼ 모양으로 뒤집으세요."],frog:["개구리 뛰어넘기","흰돌과 검은돌의 자리를 완전히 바꾸세요. 한 칸 전진 또는 상대 돌 하나 뛰어넘기, 뒤로는 못 가요."]};
 const PAWSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ff8fab"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.4"/><circle cx="5.6" cy="10" r="2.2"/><circle cx="9.4" cy="6.4" r="2.2"/><circle cx="14.6" cy="6.4" r="2.2"/><circle cx="18.4" cy="10" r="2.2"/></g></svg>';
 // 3D 화면은 그 게임에 처음 들어갈 때만 준비함 (휴대폰에서 시작 부담을 줄이려고)
 function mount3(m){if(m==="hanoi"&&!H3on&&window.H3&&window.H3.ok)mountH3();if(m==="frog"&&!F3on&&window.F3&&window.F3.ok)mountF3()}
