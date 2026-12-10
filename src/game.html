@@ -345,7 +345,7 @@ button:disabled{opacity:.45;cursor:default}
     <button class="tool" id="fReset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>다시</span></button>
     <button class="tool hint" id="fHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>해법 보기</span><em>AD</em></button>
     <button class="tool" data-sheet="sheetFrog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="currentColor"/></svg><span>레벨</span></button>
-    <button class="tool" data-sheet="sheetFChar" id="fCharBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13.2" rx="7.6" ry="8.6" fill="#24365e"/><path d="M12 21.4c-3.6 0-5.6-2.6-5.6-5.4 0-2.4 1.2-3.6 2.6-4.4.8-.5 1.5-.2 1.8.3.3-.6 1-.8 1.2-.8s.9.2 1.2.8c.3-.5 1-.8 1.8-.3 1.4.8 2.6 2 2.6 4.4 0 2.8-2 5.4-5.6 5.4z" fill="#fff"/><circle cx="9.9" cy="12.2" r="1" fill="#141826"/><circle cx="14.1" cy="12.2" r="1" fill="#141826"/><path d="M10.9 14.2h2.2l-1.1 1.4z" fill="#ff9a2e"/><path d="M4.3 12.4a7.7 7.7 0 0 1 15.4 0" fill="none" stroke="#e9563c" stroke-width="1.6"/><rect x="2.6" y="11" width="3" height="4.4" rx="1.4" fill="#f8c94a"/><rect x="18.4" y="11" width="3" height="4.4" rx="1.4" fill="#f8c94a"/></svg><span>캐릭터</span></button>
+    <button class="tool" data-sheet="sheetFChar" id="fCharBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13.4" rx="7.4" ry="8.4" fill="#34415c"/><path d="M12 21.4c-3.6 0-5.6-2.6-5.6-5.4 0-2.4 1.2-3.6 2.6-4.4.8-.5 1.5-.2 1.8.3.3-.6 1-.8 1.2-.8s.9.2 1.2.8c.3-.5 1-.8 1.8-.3 1.4.8 2.6 2 2.6 4.4 0 2.8-2 5.4-5.6 5.4z" fill="#f6efe3"/><circle cx="9.6" cy="12.4" r="1" fill="#232a34"/><circle cx="14.4" cy="12.4" r="1" fill="#232a34"/><path d="M10.7 14.1h2.6l-1.3 1.6z" fill="#f2a33f"/><path d="M4.3 12.4a7.7 7.7 0 0 1 15.4 0" fill="none" stroke="#f6c85e" stroke-width="1.6"/><path d="M4.3 12.4A7.7 7.7 0 0 1 6.1 7.45M19.7 12.4A7.7 7.7 0 0 0 17.9 7.45" fill="none" stroke="#d9473f" stroke-width="1.9"/><rect x="2.6" y="11" width="3" height="4.4" rx="1.4" fill="#f6c85e"/><rect x="18.4" y="11" width="3" height="4.4" rx="1.4" fill="#f6c85e"/></svg><span>캐릭터</span></button>
   </div>
 </main>
 <section class="sheet" id="sheetFChar"><div class="sheetin"><div class="sheethd"><h2>캐릭터 고르기</h2><button class="ib" data-close-sheet aria-label="닫기">✕</button></div>
@@ -1836,84 +1836,123 @@ const SPH = new THREE.SphereGeometry(1, 26, 18);
 function blob(m, sx, sy, sz, x, y, z) { const o = new THREE.Mesh(SPH, m); o.scale.set(sx, sy, sz); o.position.set(x, y, z); o.castShadow = true; return o; }
 
 // ===== 펭귄 말 (개구리 대신 고를 수 있음): 남색 펭귄 = 헤드폰, 하늘색 펭귄 = 빨간 리본 =====
+// 모양·색은 사용자가 준 장난감 펭귄 이미지에서 실루엣·위치·색을 재서 맞춤 (2026-12-10)
 let CHAR = "frog";
-const PTEAM = { W: { body: "#24365e", fl: "#1f2f52", acc: "phones" }, B: { body: "#86c8e6", fl: "#74bcde", acc: "bow" } };
-// 몸통 옆모습(콩 모양): 아래는 넓고 평평, 위는 둥근 머리로 이어짐
-const PB = { yc: .40, rx: .44, ryB: .40, ryT: .62 };
-const P_PTS = (() => { const pts = []; for (let k = 0; k <= 40; k++) { const a = -Math.PI / 2 + Math.PI * k / 40, c = Math.cos(a), s = Math.sin(a);
-  const r = a < 0 ? PB.rx * Math.pow(Math.max(c, 0), .6) : PB.rx * c, y = a < 0 ? PB.yc + PB.ryB * s : PB.yc + PB.ryT * s; pts.push(new THREE.Vector2(Math.max(r, 1e-4), y)); } return pts; })();
-const rAt = y => { const s = Math.min(1, Math.max(-1, y >= PB.yc ? (y - PB.yc) / PB.ryT : (y - PB.yc) / PB.ryB)), a = Math.asin(s), c = Math.cos(a); return y >= PB.yc ? PB.rx * c : PB.rx * Math.pow(c, .6); };
-const vAt = y => { const s = Math.min(1, Math.max(-1, y >= PB.yc ? (y - PB.yc) / PB.ryT : (y - PB.yc) / PB.ryB)); return (Math.asin(s) + Math.PI / 2) / Math.PI; };
+const PTEAM = { W: { body: "#202f4c", belly: "#f0e3d9", acc: "phones" }, B: { body: "#95c7d7", belly: "#d5e5eb", acc: "bow" } };
+const PCOL = { beak: "#ffa63d", eye: "#3d4349", cheek: [244, 150, 160], yel: "#ffd15d", red: "#cc362f", bow: "#dd4340" };
+// 몸통 옆모습: 참고 이미지 실루엣에서 잰 [반지름, 높이] (높이 비율)를 매끈한 곡선으로 이음 → 위는 둥근 돔, 아래쪽 1/4이 가장 넓은 달걀 모양. 높이 1.02
+const P_H = 1.02, P_CP = [[0, 0], [.10, .015], [.17, .04], [.23, .07], [.27, .10], [.302, .13], [.328, .16], [.348, .19], [.362, .22], [.371, .26], [.375, .30], [.376, .36], [.372, .44],
+  [.364, .52], [.356, .60], [.350, .68], [.344, .73], [.332, .77], [.313, .81], [.290, .85], [.259, .89], [.217, .93], [.168, .96], [.10, .985], [0, 1]];
+const P_DENSE = (() => { const c = [[-P_CP[1][0], P_CP[1][1]], ...P_CP, [-P_CP[P_CP.length - 2][0], P_CP[P_CP.length - 2][1]]], out = [];   // 양 끝을 거울로 붙여 꼭대기·바닥이 평평하게 이어짐
+  for (let i = 1; i < c.length - 2; i++) for (let k = 0; k < 12; k++) { const t = k / 12, t2 = t * t, t3 = t2 * t, p0 = c[i - 1], p1 = c[i], p2 = c[i + 1], p3 = c[i + 2];
+    out.push([0, 1].map(j => .5 * (2 * p1[j] + (p2[j] - p0[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * t3) * P_H)); }
+  out.push([0, P_H]); return out; })();
+const P_PTS = (() => { const D = P_DENSE, L = [0]; for (let i = 1; i < D.length; i++) L.push(L[i - 1] + Math.hypot(D[i][0] - D[i - 1][0], D[i][1] - D[i - 1][1]));   // 길이가 고르게 60칸
+  const pts = [], n = 60; let j = 0;
+  for (let k = 0; k <= n; k++) { const sl = L[L.length - 1] * k / n; while (j < L.length - 2 && L[j + 1] < sl) j++; const f = (sl - L[j]) / (L[j + 1] - L[j] || 1), a = D[j], b = D[j + 1];
+    pts.push(new THREE.Vector2(Math.max(1e-4, a[0] + (b[0] - a[0]) * f), a[1] + (b[1] - a[1]) * f)); }
+  return pts; })();
+const rAt = y => { const D = P_DENSE; if (y <= 0 || y >= P_H) return 0; let i = 1; while (i < D.length - 1 && D[i][1] < y) i++; const a = D[i - 1], b = D[i], f = (y - a[1]) / (b[1] - a[1] || 1); return a[0] + (b[0] - a[0]) * f; };
+const yAtV = v => { const k = Math.min(59.999, Math.max(0, v * 60)), i = Math.floor(k), f = k - i; return P_PTS[i].y + (P_PTS[i + 1].y - P_PTS[i].y) * f; };   // 텍스처 세로 위치 → 높이
 const onBody = (th, y, out = 0) => { const r = rAt(y) + out; return new THREE.Vector3(Math.sin(th) * r, y, Math.cos(th) * r); };
-const P_GEO = new THREE.LatheGeometry(P_PTS, 56, Math.PI, Math.PI * 2);
-const P_TEX = {};
-// 몸 색칠: 하트 모양 흰 얼굴 + 배, 분홍 볼터치 (앞쪽이 u=0.5)
+const P_GEO = new THREE.LatheGeometry(P_PTS, 52, Math.PI, Math.PI * 2);
+// 한쪽(x=-1)은 좁고 다른 쪽(x=+1)은 넓은 공: 리본 고리·부리용. 법선은 식으로 계산해서 이음매 없이 매끈하게
+const P_TAPER = {}, taperGeo = k0 => P_TAPER[k0] || (P_TAPER[k0] = (() => { const geo = new THREE.SphereGeometry(1, 28, 18), P = geo.attributes.position, Nr = geo.attributes.normal;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), t = (x + 1) / 2, k = k0 + (1 - k0) * t * (2 - t), dk = (1 - k0) * (1 - t);
+    P.setXYZ(i, x, y * k, z * k); const nx = x - (y * y + z * z) * dk / k, ny = y / k, nz = z / k, l = Math.hypot(nx, ny, nz) || 1; Nr.setXYZ(i, nx / l, ny / l, nz / l); }
+  return geo; })());
+function tblob(m, sx, sy, sz, x, y, z, k0 = .34) { const o = new THREE.Mesh(taperGeo(k0), m); o.scale.set(sx, sy, sz); o.position.set(x, y, z); o.castShadow = true; return o; }
+const P_TEX = {}, hex3 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), DEG = Math.PI / 180;
+// 흰 얼굴·배 (θ = 앞에서 잰 각도°, y = 높이/전체 높이): 눈을 감싸는 동그란 두 덩이 + 부리 밑 + 큰 배. 0보다 작으면 흰색
+function pWhite(t, y) {
+  const el = (dx, dy) => Math.hypot(dx, dy) - 1;
+  return Math.min(el((t + 30) / 23, (y - .70) / .14), el((t - 30) / 23, (y - .70) / .14), el(t / 24, (y - .60) / .075),
+    Math.pow(Math.pow(Math.abs(t / 46), 2.4) + Math.pow(Math.abs((y - .385) / .285), 2.4), 1 / 2.4) - 1);
+}
+// 몸 색칠: 텍셀마다 몸 위 자리(각도·높이)를 계산해서 칠함 → 앞에서 본 모양이 참고 이미지와 같게, 경계는 부드럽게
+function paintPenguin(pal) {   // pal: { body, belly, cheek: [r,g,b], ca: 볼 진하기 0~1 }
+  const W = 1024, Hh = 512, cv = document.createElement("canvas"); cv.width = W; cv.height = Hh;
+  const g = cv.getContext("2d"), img = g.createImageData(W, Hh), d = img.data, F = new Float32Array(W * Hh), rowY = new Float32Array(Hh);
+  for (let py = 0; py < Hh; py++) rowY[py] = yAtV(1 - (py + .5) / Hh) / P_H;
+  for (let py = 0, i = 0; py < Hh; py++) { const y = rowY[py], yin = y > .08 && y < .86;   // 흰 무늬가 있을 수 있는 곳(앞쪽 ±56°)만 계산
+    for (let px = 0; px < W; px++, i++) { const t = ((px + .5) / W - .5) * 360; F[i] = yin && t > -56 && t < 56 ? pWhite(t, y) : 1; } }
+  for (let py = 0, i = 0; py < Hh; py++) for (let px = 0; px < W; px++, i++) {
+    const f = F[i];
+    if (f > .05) { d[i * 4] = pal.body[0]; d[i * 4 + 1] = pal.body[1]; d[i * 4 + 2] = pal.body[2]; d[i * 4 + 3] = 255; continue; }
+    const gx = (F[px < W - 1 ? i + 1 : i] - F[px > 0 ? i - 1 : i]) / 2, gy = (F[py < Hh - 1 ? i + W : i] - F[py > 0 ? i - W : i]) / 2;
+    const k = Math.min(1, Math.max(0, .5 - f / (Math.hypot(gx, gy) + 1e-6))), t = ((px + .5) / W - .5) * 360, y = rowY[py];
+    let cl = 0; const at = Math.abs(t);
+    if (k > 0 && at > 8 && at < 68 && y > .5 && y < .73) cl = Math.min(1, Math.exp(-(((at - 38) / 9.5) ** 2 + ((y - .615) / .034) ** 2) / 2)) * pal.ca * k;   // 볼터치: 눈 바깥 아래, 부드럽게 번짐
+    for (let c = 0; c < 3; c++) { const base = pal.body[c] + (pal.belly[c] - pal.body[c]) * k; d[i * 4 + c] = base + (pal.cheek[c] - base) * cl; }
+    d[i * 4 + 3] = 255;
+  }
+  g.putImageData(img, 0, 0); return cv;
+}
 function penguinTex(v) {
   if (P_TEX[v]) return P_TEX[v];
-  const T = PTEAM[v], cv = document.createElement("canvas"); cv.width = 1024; cv.height = 512; const g = cv.getContext("2d");
-  const U = u => u * 1024, V = y => (1 - vAt(y)) * 512;
-  g.fillStyle = T.body; g.fillRect(0, 0, 1024, 512);
-  const sh = g.createLinearGradient(0, 0, 0, 512); sh.addColorStop(0, "rgba(255,255,255,.10)"); sh.addColorStop(.5, "rgba(255,255,255,0)"); g.fillStyle = sh; g.fillRect(0, 0, 1024, 512);
-  g.fillStyle = "#fbfcff";
-  g.beginPath(); g.ellipse(U(.5), V(.30), U(.168), (V(0) - V(.60)) / 2, 0, 0, Math.PI * 2); g.fill();          // 배
-  [-1, 1].forEach(s => { g.beginPath(); g.ellipse(U(.5 + s * .066), V(.665), U(.079), (V(.56) - V(.79)) / 2, 0, 0, Math.PI * 2); g.fill(); }); // 얼굴 양쪽 (하트 윗부분)
-  g.beginPath(); g.moveTo(U(.41), V(.66)); g.lineTo(U(.59), V(.66)); g.lineTo(U(.645), V(.40)); g.lineTo(U(.355), V(.40)); g.closePath(); g.fill();
-  [-1, 1].forEach(s => { const x = U(.5 + s * .112), y = V(.585), rx = U(.042), gr = g.createRadialGradient(x, y, 0, x, y, rx);
-    gr.addColorStop(0, "rgba(255,128,160,.9)"); gr.addColorStop(.6, "rgba(255,150,175,.55)"); gr.addColorStop(1, "rgba(255,150,175,0)");
-    g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, rx, rx * .62, 0, 0, Math.PI * 2); g.fill(); });
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return (P_TEX[v] = t);
+  const T = PTEAM[v], t = new THREE.CanvasTexture(paintPenguin({ body: hex3(T.body), belly: hex3(T.belly), cheek: PCOL.cheek, ca: .55 }));
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return (P_TEX[v] = t);
 }
 function makePenguin(v) {
   const T = PTEAM[v], g = new THREE.Group(), sq = new THREE.Group(), bob = new THREE.Group(), pivot = new THREE.Group(), body = new THREE.Group();
   g.add(sq); sq.add(bob); bob.add(pivot); pivot.position.y = .46; pivot.add(body); body.position.y = -.46;   // 몸 가운데를 축으로 돌기(공중제비)
-  const skin = new THREE.MeshPhysicalMaterial({ map: penguinTex(v), roughness: .4, clearcoat: .55, clearcoatRoughness: .22, sheen: .35, sheenColor: new THREE.Color("#ffffff") });
+  const skin = new THREE.MeshPhysicalMaterial({ map: penguinTex(v), roughness: .45, clearcoat: .4, clearcoatRoughness: .35, sheen: .25, sheenColor: new THREE.Color("#ffffff") });
   const mesh = new THREE.Mesh(P_GEO, skin); mesh.castShadow = true; mesh.receiveShadow = true; body.add(mesh);
-  const black = mat("#141826", { roughness: .08, clearcoat: 1 }), white = mat("#ffffff", { roughness: .1, clearcoat: 1 }), orange = mat("#ff9a2e", { roughness: .3, clearcoat: .8 }), flm = mat(T.fl, { roughness: .4, clearcoat: .5 });
-  // 눈: 반짝이는 까만 타원 + 흰 점 (깜박일 때 세로로 눌림)
+  const black = mat(PCOL.eye, { roughness: .3, clearcoat: .5, clearcoatRoughness: .12, sheen: 0 }), white = mat("#ffffff", { roughness: .2, clearcoat: 1, sheen: 0 }),
+    orange = mat(PCOL.beak, { roughness: .38, clearcoat: .6 }), flm = mat(T.body, { roughness: .45, clearcoat: .4, clearcoatRoughness: .35, sheen: .25 });
+  // 눈: 흰 덩이 안쪽에 살짝 세로로 긴 까만 타원 + 왼쪽 위 흰 점 하나 (깜박일 때 세로로 눌림)
   const eyes = [];
   [-1, 1].forEach(s => {
-    const p = onBody(s * .27, .675, -.012), e = new THREE.Group(); e.position.copy(p); e.rotation.y = s * .27; body.add(e);
+    const th = s * 26 * DEG, e = new THREE.Group(); e.position.copy(onBody(th, .69 * P_H, -.008)); e.rotation.y = th; body.add(e);
     const ball = new THREE.Group(); e.add(ball);
-    ball.add(blob(black, .05, .068, .035, 0, 0, 0));
-    ball.add(blob(white, .017, .019, .01, .016 * -s + .006, .026, .03));
-    ball.add(blob(white, .008, .008, .006, -.014 * -s, -.022, .031));
+    ball.add(blob(black, .044, .05, .024, 0, 0, 0));
+    ball.add(blob(white, .0115, .013, .007, -.015, .021, .019));
     eyes.push(ball);
   });
-  // 부리
-  const bp = onBody(0, .6, .01), beak = new THREE.Group(); beak.position.copy(bp); body.add(beak);
-  beak.add(blob(orange, .085, .052, .075, 0, .004, .02)); beak.add(blob(orange, .06, .03, .05, 0, -.03, .012));
-  // 날개(지느러미): 어깨를 축으로 파닥임
+  // 부리: 위는 넓고 아래로 좁아지는 둥근 세모 (윗부리 + 아랫부리)
+  const beak = new THREE.Group(); beak.position.copy(onBody(0, .635 * P_H, 0)); body.add(beak);
+  const up = tblob(orange, .045, .084, .052, 0, .008, .012), lo = tblob(orange, .023, .06, .037, 0, -.029, .002, .45); up.rotation.z = lo.rotation.z = Math.PI / 2; beak.add(up, lo);
+  // 날개(지느러미): 어깨에서 늘어진 둥근 노 모양, 어깨를 축으로 파닥임
   const flippers = [];
   [-1, 1].forEach(s => {
-    const pv = new THREE.Group(); pv.position.set(s * (rAt(.55) - .045), .55, -.01); pv.rotation.z = s * .26; pv.userData.s = s; body.add(pv);
-    const w = blob(flm, .075, .25, .15, s * .035, -.18, 0); w.rotation.z = s * .08; pv.add(w); flippers.push(pv);
+    const pv = new THREE.Group(); pv.position.set(s * (rAt(.6) - .04), .6, 0); pv.rotation.z = s * .26; pv.userData.s = s; body.add(pv);
+    const w = blob(flm, .052, .2, .1, s * .04, -.175, 0); w.rotation.order = "ZYX"; w.rotation.set(0, -s * .45, s * .05); pv.add(w); flippers.push(pv);
   });
-  // 발
+  // 발: 납작한 주황 발 + 앞쪽 동그란 발가락 셋
   const legs = [];
   [-1, 1].forEach(s => {
-    const fv = new THREE.Group(); fv.position.set(s * .16, .045, .14); fv.rotation.y = s * .28; body.add(fv);
-    fv.add(blob(orange, .115, .045, .16, 0, -.005, .075)); legs.push(fv);
+    const fv = new THREE.Group(); fv.position.set(s * .13, .03, .16); fv.rotation.y = s * .38; body.add(fv);
+    fv.add(blob(orange, .086, .03, .075, 0, 0, .01));
+    [-1, 0, 1].forEach(k => fv.add(blob(orange, .033, .027, .04, k * .05, -.002, .072 - Math.abs(k) * .014)));
+    legs.push(fv);
   });
   // 꼬리
-  body.add(blob(flm, .1, .05, .08, 0, .1, -rAt(.1) + .02));
-  if (T.acc === "phones") {   // 헤드폰: 빨간 머리띠 + 노란 귀덮개
-    const red = mat("#e9563c", { roughness: .3, clearcoat: .8 }), yel = mat("#f8c94a", { roughness: .3, clearcoat: .8 });
-    const band = new THREE.Mesh(new THREE.TorusGeometry(.43, .042, 14, 48, Math.PI), red); band.position.set(0, .64, -.02); band.castShadow = true; body.add(band);
+  body.add(blob(flm, .09, .045, .07, 0, .1, -rAt(.1) + .02));
+  if (T.acc === "phones") {   // 헤드폰: 머리 모양을 따라 붙은 노란 머리띠(귀덮개 쪽 양 끝은 빨강) + 통통한 노란 귀덮개
+    const red = mat(PCOL.red, { roughness: .32, clearcoat: .7 }), yel = mat(PCOL.yel, { roughness: .34, clearcoat: .7 }), yc = .735, off = .034, side = [];
+    const D = P_DENSE, i0 = D.findIndex(p => p[1] >= yc);
+    for (let i = i0; i < D.length - 1; i += 6) { const p = D[i], q = D[i + 1], o = D[Math.max(0, i - 1)], tx = q[0] - o[0], ty = q[1] - o[1], l = Math.hypot(tx, ty) || 1; side.push([p[0] + ty / l * off, p[1] - tx / l * off]); }
+    side.push([0, P_H + off]);
+    const path = [...side.map(([x, y]) => [-x, y]), ...side.slice(0, -1).reverse()].map(([x, y]) => new THREE.Vector3(x, y, .015));
+    const tube = (pts, rad, m) => { const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 3, rad, 10, false), m); body.add(t); };
+    const nr = Math.round(side.length * .42);   // 귀덮개에서 위로 42%까지 빨강
+    tube(path.slice(nr - 1, path.length - nr + 1), .026, yel); tube(path.slice(0, nr + 1), .031, red); tube(path.slice(-nr - 1), .031, red);
     [-1, 1].forEach(s => {
-      const cup = new THREE.Group(); cup.position.set(s * .43, .64, -.02); cup.rotation.z = Math.PI / 2; body.add(cup);
-      const c = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .1, 32), yel); c.castShadow = true; cup.add(c);
-      const cap = blob(yel, .125, .05, .125, 0, -s * .055, 0); cup.add(cap);
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(.125, .022, 10, 32), red); rim.rotation.x = Math.PI / 2; rim.position.y = s * .05; cup.add(rim);
+      const ct = s * 74 * DEG, cup = new THREE.Group(), cg = new THREE.Group(); cup.position.copy(onBody(ct, yc, .016)); cup.rotation.y = ct - s * Math.PI / 2; body.add(cup);
+      cg.rotation.z = Math.PI / 2; cup.add(cg);
+      cg.add(new THREE.Mesh(new THREE.CylinderGeometry(.108, .108, .07, 36), yel));
+      cg.add(blob(yel, .12, .05, .12, 0, -s * .035, 0), blob(yel, .112, .03, .112, 0, s * .025, 0));
     });
-  } else {                    // 빨간 리본 (머리 오른쪽 위)
-    const red = mat("#ef4a44", { roughness: .28, clearcoat: .9 }), bow = new THREE.Group();
-    bow.position.copy(onBody(.5, .93, .0)); bow.position.y += .04; bow.rotation.set(-.25, .45, -.42); body.add(bow);
-    [-1, 1].forEach(s => { const l = blob(red, .14, .09, .065, s * .115, 0, 0); l.rotation.z = s * -.35; bow.add(l); const tl = blob(red, .05, .09, .035, s * .045, -.09, -.01); tl.rotation.z = s * .4; bow.add(tl); });
-    bow.add(blob(red, .056, .062, .056, 0, 0, .012));
+  } else {                    // 빨간 리본: 머리 오른쪽 위, 매듭 쪽이 좁고 바깥이 통통한 고리 둘 + 매듭
+    const red = mat(PCOL.bow, { roughness: .3, clearcoat: .85 }), bow = new THREE.Group(), th = 62 * DEG;
+    bow.position.copy(onBody(th, .915, .035)); bow.position.y += .02; bow.rotation.set(-.35, th * .55, -.5); body.add(bow);
+    [-1, 1].forEach(s => { const lg = new THREE.Group(); lg.rotation.y = s < 0 ? Math.PI : 0; bow.add(lg);
+      const l = tblob(red, .09, .082, .047, .076, 0, 0, .5); l.rotation.z = .1; lg.add(l); });
+    bow.add(blob(red, .037, .041, .035, 0, 0, .013));
   }
   g.rotation.order = "YXZ"; g.userData = { v, kind: "peng", body, sq, bob, pivot, eyes, legs, flippers, idle: null };
   g.traverse(o => { if (o.isMesh) o.castShadow = true; });
-  g.scale.setScalar(S * .95);
+  g.scale.setScalar(S * 1.04);   // 몸이 날씬해진 만큼 키워서 연잎을 채우는 크기는 전과 비슷하게
   startIdle(g);
   return g;
 }

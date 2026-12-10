@@ -9,7 +9,7 @@ def patch(code,name,exp):
     code=code.replace('renderer.setPixelRatio(Math.min(Math.min(innerWidth, innerHeight) < 700 ? 1.5 : 2, window.devicePixelRatio || 1));','renderer.setPixelRatio(1);')
     return code+f'\nwindow.{name}dbg = {exp};\n'
 h=patch(h,'H3','{ get r(){return renderer}, get s(){return scene}, get c(){return camera}, get root(){return root}, rings, get dims(){return dims}, THREE, PX }')
-f=patch(f,'F3','{ get r(){return renderer}, get s(){return scene}, get c(){return camera}, get root(){return root}, get pads(){return pads}, get frogAt(){return frogAt}, THREE, posOf, faceY }')
+f=patch(f,'F3','{ get r(){return renderer}, get s(){return scene}, get c(){return camera}, get root(){return root}, get pads(){return pads}, get frogAt(){return frogAt}, THREE, posOf, faceY, makePenguin, PTEAM, PCOL, paintPenguin, P_TEX, hex3, get S(){return S} }')
 html=f'''<!doctype html><html><head><meta charset="utf-8">
 <script type="importmap">{{"imports":{{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}}}</script>
 <script src="./lib/gsap.min.js"></script>
