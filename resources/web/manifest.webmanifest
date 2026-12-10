@@ -1,0 +1,17 @@
+{
+  "name": "교차퍼즐",
+  "short_name": "교차퍼즐",
+  "description": "흑백 교대 · 하노이의 탑 · 삼각형 뒤집기 · 개구리 뛰어넘기 퍼즐 모음",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#bfe8f5",
+  "theme_color": "#8fd3ea",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

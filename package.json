@@ -1,0 +1,24 @@
+{
+  "name": "cross-puzzle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "교차퍼즐 - 흑백 교대, 하노이의 탑, 삼각형 뒤집기, 개구리 뛰어넘기",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "sync": "npm run build:web && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.3.8",
+    "@capacitor/core": "8.3.8"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "8.3.8",
+    "@fontsource/black-han-sans": "*",
+    "@fontsource/jua": "*",
+    "@fontsource/noto-sans-kr": "*",
+    "esbuild": "^0.28.2",
+    "gsap": "3.15.1",
+    "three": "0.187.0"
+  }
+}

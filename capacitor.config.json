@@ -1,0 +1,9 @@
+{
+  "appId": "com.crosspuzzle.game",
+  "appName": "교차퍼즐",
+  "webDir": "www",
+  "backgroundColor": "#bfe8f5",
+  "android": {
+    "backgroundColor": "#bfe8f5"
+  }
+}
