@@ -15,6 +15,8 @@ fs.mkdirSync(path.join(www, "fonts/files"), { recursive: true });
 const cp = (from, to) => fs.copyFileSync(from, path.join(www, to));
 // src/lib: 아티팩트와 같은 라이브러리 (three는 esbuild로 줄인 것)
 fs.cpSync(path.join(root, "src/lib"), path.join(www, "lib"), { recursive: true });
+// 메인 화면 그림·제목 (실제 게임 3D로 렌더링한 카드 그림, 아웃라인 제목 SVG)
+fs.cpSync(path.join(root, "src/assets"), path.join(www, "assets"), { recursive: true });
 
 // 웹폰트 (woff2만, 한글은 글자 범위별로 나뉘어 있어 쓰는 글자만 받아짐)
 let css = "";
@@ -54,7 +56,8 @@ h = h.replace(/<\/body>|$/, `<script>if("serviceWorker"in navigator&&!window.Cap
 fs.writeFileSync(path.join(www, "index.html"), h);
 
 // 서비스워커: 핵심 파일은 미리 저장, 글꼴 조각은 처음 쓸 때 저장 → 한 번 열면 오프라인에서도 실행
-const core = ["./", "index.html", "manifest.webmanifest", "fonts/fonts.css", "lib/gsap.min.js", "lib/three/three.module.js", "lib/three/three.core.js",
+const assets = fs.readdirSync(path.join(www, "assets")).map(f => "assets/" + f);
+const core = [...assets, "./", "index.html", "manifest.webmanifest", "fonts/fonts.css", "lib/gsap.min.js", "lib/three/three.module.js", "lib/three/three.core.js",
   "lib/three/addons/environments/RoomEnvironment.js", "lib/three/addons/geometries/RoundedBoxGeometry.js", "icons/icon-192.png", "icons/icon-512.png"];
 const ver = crypto.createHash("sha1").update(core.filter(f => f !== "./").map(f => fs.readFileSync(path.join(www, f))).join("")).digest("hex").slice(0, 10);
 fs.writeFileSync(path.join(www, "sw.js"), `const V="cp-${ver}",CORE=${JSON.stringify(core)};
