@@ -345,8 +345,16 @@ button:disabled{opacity:.45;cursor:default}
     <button class="tool" id="fReset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>다시</span></button>
     <button class="tool hint" id="fHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>해법 보기</span><em>AD</em></button>
     <button class="tool" data-sheet="sheetFrog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="currentColor"/></svg><span>레벨</span></button>
+    <button class="tool" data-sheet="sheetFChar" id="fCharBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13.2" rx="7.6" ry="8.6" fill="#24365e"/><path d="M12 21.4c-3.6 0-5.6-2.6-5.6-5.4 0-2.4 1.2-3.6 2.6-4.4.8-.5 1.5-.2 1.8.3.3-.6 1-.8 1.2-.8s.9.2 1.2.8c.3-.5 1-.8 1.8-.3 1.4.8 2.6 2 2.6 4.4 0 2.8-2 5.4-5.6 5.4z" fill="#fff"/><circle cx="9.9" cy="12.2" r="1" fill="#141826"/><circle cx="14.1" cy="12.2" r="1" fill="#141826"/><path d="M10.9 14.2h2.2l-1.1 1.4z" fill="#ff9a2e"/><path d="M4.3 12.4a7.7 7.7 0 0 1 15.4 0" fill="none" stroke="#e9563c" stroke-width="1.6"/><rect x="2.6" y="11" width="3" height="4.4" rx="1.4" fill="#f8c94a"/><rect x="18.4" y="11" width="3" height="4.4" rx="1.4" fill="#f8c94a"/></svg><span>캐릭터</span></button>
   </div>
 </main>
+<section class="sheet" id="sheetFChar"><div class="sheetin"><div class="sheethd"><h2>캐릭터 고르기</h2><button class="ib" data-close-sheet aria-label="닫기">✕</button></div>
+  <div class="chars" id="fChars">
+    <button class="charc" data-fchar="frog"><span class="cimg"><img src="assets/char-frog.webp" alt="" width="150" height="120"></span><b>개구리</b><small>초록 vs 분홍</small><i class="ck" aria-hidden="true">✓</i></button>
+    <button class="charc" data-fchar="peng"><span class="cimg"><img src="assets/char-peng.webp" alt="" width="150" height="120"></span><b>펭귄</b><small>헤드폰 vs 리본</small><i class="ck" aria-hidden="true">✓</i></button>
+  </div>
+  <p class="note">말만 바뀌고 규칙과 진행 상황은 그대로예요. 펭귄은 한 칸 갈 때 날개를 파닥이며 깡충, 상대를 뛰어넘을 땐 공중제비를 돌아요.</p>
+</div></section>
 <section class="sheet" id="sheetFrog"><div class="sheetin"><div class="sheethd"><h2>레벨 선택</h2><button class="ib" data-close-sheet aria-label="닫기">✕</button></div>
   <div class="levels" id="fLevels"></div>
   <p class="note">앞칸이 비어 있으면 한 칸 전진, 상대 돌 하나를 건너 빈칸이 있으면 점프해요. 뒤로는 못 가요. 돌 n쌍은 언제나 n×(n+2)번 만에 끝나고, 막히지 않고 끝까지 가는 게 핵심이에요.</p>
@@ -713,6 +721,19 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 .hero .mascot{bottom:4px;width:58px;height:58px}
 .hero .mascot.mL{left:-4px;transform:rotate(-12deg)}
 .hero .mascot.mR{right:-4px;transform:rotate(12deg)}
+
+/* 캐릭터 고르기 (개구리 뛰어넘기) */
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 4px}
+.charc{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px 12px;border-radius:22px;background:#fff;border:3px solid #dbe8f2;box-shadow:0 4px 0 #c6d6e4;min-height:0}
+.charc .cimg{width:100%;aspect-ratio:5/4;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#effbff,#a6e1f4 80%);display:block}
+.charc img{width:100%;height:100%;object-fit:cover;display:block}
+.charc b{font:400 20px/1.2 "Jua",sans-serif;color:#2e4a6b;margin-top:6px}
+.charc small{color:#6b7d96;font-size:12.5px;font-weight:700}
+.charc .ck{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;display:none;place-items:center;background:linear-gradient(#7be07a,#2fbf55);color:#fff;font:900 17px/1 sans-serif;font-style:normal;border:3px solid #fff;box-shadow:0 3px 0 #16703a}
+.charc.on{border-color:#36c75d;box-shadow:0 4px 0 #16703a,0 0 0 4px #b8f0c4}
+.charc.on .ck{display:grid}
+.charc:active{transform:translateY(2px)}
+#fCharBtn[hidden]{display:none!important}
 </style>
 </div>
 <script>
@@ -1452,7 +1473,12 @@ S.f=Object.assign({unlocked:1,stars:{},tries:{},done:{},usedSol:{},solOpen:{},pr
 const F=S.f;
 let fUndoN=0,fStuckN=0,fk=Math.min(F.unlocked,8),fc=[],fHist=[],fWon=false,fStuck=false,fIntro=null,fDemo=null;
 const fLv=()=>FK.indexOf(fk)+3;
-let F3on=false,fInstant=true;const FN={W:"초록 개구리",B:"분홍 개구리"};
+let F3on=false,fInstant=true;
+// 개구리 뛰어넘기의 말: 개구리(기본) 또는 펭귄. 문구는 조사까지 캐릭터마다 따로 둠
+const FCT={
+  frog:{n:"개구리",tap:"개구리를 눌러 보세요. 갈 수 있는 쪽으로 폴짝 뛰어요.",tap2:"개구리를 누르면 갈 수 있는 쪽으로 폴짝 뛰어요.",wB:"초록 개구리는 시계 반대 방향으로만 갈 수 있는데, 앞이 막혀 있어요.",bB:"분홍 개구리는 시계 방향으로만 갈 수 있는데, 앞이 막혀 있어요.",none:"개구리가",win:"성공! 초록 개구리와 분홍 개구리가 자리를 완전히 바꿨어요.",cheer:"성공! 개구리들이 뒤로 돌아앉아 세레머니 중이에요 🎉",intro:"개구리들이 연잎으로 뛰어드는 중… 판을 누르면 건너뛰어요.",rule:"초록·분홍 개구리 자리를 맞바꾸세요. 앞으로 한 칸, 또는 상대 하나 뛰어넘기만 돼요."},
+  peng:{n:"펭귄",tap:"펭귄을 눌러 보세요. 갈 수 있는 쪽으로 폴짝 뛰어요.",tap2:"펭귄을 누르면 갈 수 있는 쪽으로 폴짝 뛰어요.",wB:"남색 펭귄은 시계 반대 방향으로만 갈 수 있는데, 앞이 막혀 있어요.",bB:"하늘색 펭귄은 시계 방향으로만 갈 수 있는데, 앞이 막혀 있어요.",none:"펭귄이",win:"성공! 남색 펭귄과 하늘색 펭귄이 자리를 완전히 바꿨어요.",cheer:"성공! 펭귄들이 뒤로 돌아서서 날개 만세 중이에요 🎉",intro:"펭귄들이 날개를 파닥이며 연잎으로 내려오는 중… 판을 누르면 건너뛰어요.",rule:"남색·하늘색 펭귄 자리를 맞바꾸세요. 앞으로 한 칸, 또는 상대 하나 뛰어넘기만 돼요."}};
+const FC=()=>FCT[F.char==="peng"?"peng":"frog"];
 function fStart(){fInstant=true;fc=[...("W".repeat(fk)+"."+"B".repeat(fk))];fHist=[];fWon=false;fStuck=false;fUndoN=0;fStuckN=0}
 function fTarget(i){const v=fc[i];if(v==="W"){if(fc[i+1]===".")return i+1;if(fc[i+1]==="B"&&fc[i+2]===".")return i+2}
   if(v==="B"){if(fc[i-1]===".")return i-1;if(fc[i-1]==="W"&&fc[i-2]===".")return i-2}return -1}
@@ -1477,7 +1503,7 @@ function fRender(hop){
     el.style.setProperty("--fx",(hop[0]-hop[1])*w+"px");el.style.setProperty("--hh",Math.abs(hop[0]-hop[1])>1?"-150%":"-80%");el.classList.add("hop");setTimeout(()=>{const pd=el.closest(".fpad");if(pd){const r=document.createElement("span");r.className="land";pd.appendChild(r);setTimeout(()=>r.remove(),520)}},520)}}
   {const sc=$("fboard").parentElement,em=$("fboard").querySelector(`.fpad[data-i="${fc.indexOf(".")}"]`);if(em&&sc.scrollWidth>sc.clientWidth)sc.scrollTo({left:em.offsetLeft+em.offsetWidth/2-sc.clientWidth/2,behavior:"smooth"})}
   }
-  $("fTitle").textContent=`${FK.indexOf(fk)+1}단계 · ${F3on?"개구리":"돌"} ${fk}쌍`;$("fMv").textContent=fHist.length;$("fMin").textContent=fMin(fk);$("fTries").textContent=F.tries[fk]||0;
+  $("fTitle").textContent=`${FK.indexOf(fk)+1}단계 · ${F3on?FC().n:"돌"} ${fk}쌍`;$("fMv").textContent=fHist.length;$("fMin").textContent=fMin(fk);$("fTries").textContent=F.tries[fk]||0;
   $("fUndo").disabled=!fHist.length||fWon||!!fDemo||!!fIntro;$("fHint").disabled=!!fIntro;
   $("fHint").querySelector("span").textContent=F.solOpen[fk]?"해법 다시":"해법 보기";$("fHint").classList.toggle("open",!!F.solOpen[fk]);
   $("fLevels").innerHTML=FK.map((k,i)=>{const lock=k>F.unlocked,st=F.stars[k]||0;
@@ -1490,8 +1516,8 @@ $("fboard").addEventListener("click",e=>{if(fIntro){fFinishIntro();return}const 
 $("f3").addEventListener("click",e=>{if(fIntro){fFinishIntro();return}if(F3.busy())return;const i=F3.pick(e.clientX,e.clientY);if(i>=0)fClick(i)});
 function fClick(i){
   if(fWon||fDemo||(F3on&&F3.busy()))return;
-  if(fc[i]==="."){sfx("bad");fSay(F3on?"개구리를 누르면 갈 수 있는 쪽으로 폴짝 뛰어요.":"돌을 누르면 갈 수 있는 쪽으로 저절로 움직여요.");return}
-  const t=fTarget(i);if(t<0){sfx("bad");fSay(F3on?(fc[i]==="W"?"초록 개구리는 시계 반대 방향으로만 갈 수 있는데, 앞이 막혀 있어요.":"분홍 개구리는 시계 방향으로만 갈 수 있는데, 앞이 막혀 있어요."):(fc[i]==="W"?"흰돌은 오른쪽으로만 갈 수 있는데, 앞이 막혀 있어요.":"검은돌은 왼쪽으로만 갈 수 있는데, 앞이 막혀 있어요."));return}
+  if(fc[i]==="."){sfx("bad");fSay(F3on?FC().tap2:"돌을 누르면 갈 수 있는 쪽으로 저절로 움직여요.");return}
+  const t=fTarget(i);if(t<0){sfx("bad");fSay(F3on?(fc[i]==="W"?FC().wB:FC().bB):(fc[i]==="W"?"흰돌은 오른쪽으로만 갈 수 있는데, 앞이 막혀 있어요.":"검은돌은 왼쪽으로만 갈 수 있는데, 앞이 막혀 있어요."));return}
   fMove(i,t);
 }
 function fMove(i,t){fHist.push(fc.slice());const jump=Math.abs(i-t)>1;fc[t]=fc[i];fc[i]=".";
@@ -1501,7 +1527,7 @@ function fMove(i,t){fHist.push(fc.slice());const jump=Math.abs(i-t)>1;fc[t]=fc[i
   else{setTimeout(boing,60);if(jump)tone(880,.1,"triangle",.08,.1);setTimeout(plop,520);fRender([i,t])}
   if(fDemo)return;
   if(fDone()){if(pr)pr.then(()=>{if(!fWon)fWin()});else fWin();return}
-  if(!fCan().length){fStuck=true;F.tries[fk]=(F.tries[fk]||0)+1;save();sfx("fail");fRender();fSay("앗, 막혔어요! 더 움직일 "+(F3on?"개구리가":"돌이")+" 없어요. '무르기'나 '다시'를 눌러보세요.");$("fUndo").disabled=false;return}
+  if(!fCan().length){fStuck=true;F.tries[fk]=(F.tries[fk]||0)+1;save();sfx("fail");fRender();fSay("앗, 막혔어요! 더 움직일 "+(F3on?FC().none:"돌이")+" 없어요. '무르기'나 '다시'를 눌러보세요.");$("fUndo").disabled=false;return}
   fSay(`${jump?"폴짝! 점프":"한 칸 전진"} · 이동 ${fHist.length} / ${fMin(fk)}`)}
 $("fUndo").onclick=()=>{if(!fHist.length||(F3on&&F3.busy()))return;fUndoN++;fInstant=true;fc=fHist.pop();fStuck=false;sfx("click");fRender();fSay("한 수 물렀어요.")};
 $("fReset").onclick=()=>{if(fIntro){fFinishIntro();return}if(fHist.length&&!fWon&&!fStuck){F.tries[fk]=(F.tries[fk]||0)+1;save()}fStopDemo();fStart();fRender();fSay("처음 배치로 돌아왔어요.")};
@@ -1511,9 +1537,9 @@ function fWin(){
   const gain=reward(DIFF.frog,FK.indexOf(fk)+1,used,first);
   S.coins+=gain;F.stars[fk]=Math.max(F.stars[fk]||0,stars);F.done[fk]=true;
   const i=FK.indexOf(fk);if(i<FK.length-1&&F.unlocked<FK[i+1])F.unlocked=FK[i+1];
-  save();fRender();fSay(F3on?"성공! 초록 개구리와 분홍 개구리가 자리를 완전히 바꿨어요.":"성공! 흰돌과 검은돌이 자리를 완전히 바꿨어요.");
+  save();fRender();fSay(F3on?FC().win:"성공! 흰돌과 검은돌이 자리를 완전히 바꿨어요.");
   const show=()=>{if(!fWon||$("fboard").offsetParent===null&&$("f3").offsetParent===null)return;sfx("win");setTimeout(()=>sfx("coin"),700);fResult(stars,gain,used,first,i)};
-  if(F3on&&F3.cheer&&!matchMedia("(prefers-reduced-motion: reduce)").matches){fSay("성공! 개구리들이 뒤로 돌아앉아 세레머니 중이에요 🎉");
+  if(F3on&&F3.cheer&&!matchMedia("(prefers-reduced-motion: reduce)").matches){fSay(FC().cheer);
     setTimeout(()=>F3.cheer({onTurn:()=>{plop();tone(880,.12,"triangle",.05)},onWave:(k,n)=>tone(660+k*(700/Math.max(1,n)),.09,"sine",.045)}).then(()=>setTimeout(show,250)),500)}
   else show();
 }
@@ -1525,14 +1551,14 @@ function fResult(stars,gain,used,first,i){
   <div class="row"><button data-x="close">닫기</button>${i<FK.length-1?`<button class="pri" data-x="f-next">다음 단계</button>`:""}</div>`);
 }
 function fPlayIntro(){
-  close();fStopDemo();fStart();const full=fc.slice();fc=fc.map(()=>".");const id={};fIntro=id;fRender();fSay(F3on?"개구리들이 연잎으로 뛰어드는 중… 판을 누르면 건너뛰어요.":"돌이 연잎에 올라가는 중… 판을 누르면 건너뛰어요.");
+  close();fStopDemo();fStart();const full=fc.slice();fc=fc.map(()=>".");const id={};fIntro=id;fRender();fSay(F3on?FC().intro:"돌이 연잎에 올라가는 중… 판을 누르면 건너뛰어요.");
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return fFinishIntro();
   const order=[];for(let j=0;j<fk;j++){order.push(fk-1-j,fk+1+j)}
-  let i=0;const step=()=>{if(fIntro!==id)return;if(i>=order.length){fIntro=null;fRender();sfx("start");fSay(F3on?"개구리를 눌러 보세요. 갈 수 있는 쪽으로 폴짝 뛰어요.":"돌을 누르면 앞으로 가요. 흰돌은 오른쪽, 검은돌은 왼쪽으로만!");return}
+  let i=0;const step=()=>{if(fIntro!==id)return;if(i>=order.length){fIntro=null;fRender();sfx("start");fSay(F3on?FC().tap:"돌을 누르면 앞으로 가요. 흰돌은 오른쪽, 검은돌은 왼쪽으로만!");return}
     const k=order[i];fc[k]=full[k];if(F3on){F3.spawn(k,full[k],{onLand:()=>{knock(.35);tone(1200+i*60,.06,"sine",.04)}});fRender()}else{knock(.35);fRender();$("fboard").querySelector(`.fpad[data-i="${k}"]`)?.classList.add("drop")}i++;setTimeout(step,Math.max(F3on?110:70,240-fk*20))};
   setTimeout(step,300);
 }
-function fFinishIntro(){if(!fIntro)return;fIntro=null;fStart();fRender();sfx("start");fSay(F3on?"개구리를 눌러 보세요. 갈 수 있는 쪽으로 폴짝 뛰어요.":"돌을 누르면 앞으로 가요. 흰돌은 오른쪽, 검은돌은 왼쪽으로만!")}
+function fFinishIntro(){if(!fIntro)return;fIntro=null;fStart();fRender();sfx("start");fSay(F3on?FC().tap:"돌을 누르면 앞으로 가요. 흰돌은 오른쪽, 검은돌은 왼쪽으로만!")}
 function fProg(){return F.prog[fk]=F.prog[fk]||[]}
 function fMark(k){sfx("coin");const p=fProg();if(!p.includes(k))p.push(k);save();fRender();fHintOpen()}
 function fHintOpen(){
@@ -1540,7 +1566,7 @@ function fHintOpen(){
   const m=missions(fLv(),DIFF.frog),p=fProg(),tries=F.tries[fk]||0;
   m.forEach((x,i)=>{if(x.k==="try"&&tries>=x.need&&!p.includes(i))p.push(i)});save();
   const all=m.every((_,i)=>p.includes(i));
-  open(`<h2>해법 잠금 해제</h2><p class="sub">${F3on?"개구리":"돌"} ${fk}쌍 단계 · 임무 ${m.length}개를 모두 끝내면 해법이 열려요.</p>
+  open(`<h2>해법 잠금 해제</h2><p class="sub">${F3on?FC().n:"돌"} ${fk}쌍 단계 · 임무 ${m.length}개를 모두 끝내면 해법이 열려요.</p>
   <ul class="mis">${m.map((x,i)=>{const d=p.includes(i);let btn="";
     if(!d){if(x.k==="ad")btn=`<button data-x="f-ad" data-k="${i}">보기</button><button data-x="f-skip" data-k="${i}" ${S.coins<SKIP_COST?"disabled":""}>${SKIP_COST}코인</button>`;
       if(x.k==="try")btn=`<small>${tries}/${x.need}</small>`;
@@ -1553,7 +1579,7 @@ function fHintOpen(){
 $("fHint").onclick=fHintOpen;
 function fShowSol(){
   const tot=fMin(fk),at=fDemo?fDemo.i:0;
-  open(`<h2>해법 · ${F3on?"개구리":"돌"} ${fk}쌍</h2>
+  open(`<h2>해법 · ${F3on?FC().n:"돌"} ${fk}쌍</h2>
   <p class="sub">요령: 같은 색 돌 두 개가 빈칸 앞에 나란히 붙지 않게 하세요. 그러면 막히지 않아요. 흰돌과 검은돌을 번갈아 움직이고, 움직이는 개수를 1, 2, 3…개로 늘렸다가 다시 줄여요.</p>
   <p style="font-weight:700;font-size:20px;margin:12px 0">${fDemo?(at<tot?`${at+1}/${tot}번째: 빨간 테두리 돌 → 빨간 원`:"완성!"):`총 ${tot}수`}</p>
   <div class="row"><button data-x="close">닫기</button><button data-x="f-auto">${fDemo&&fDemo.auto?"멈춤":"자동 재생"}</button><button class="pri" data-x="f-step">${fDemo?(at>=tot?"처음부터 다시":"다음 수"):"판에서 보기"}</button></div>`);
@@ -1579,8 +1605,16 @@ function fAct(x,k){
 }
 window.onF3Ready=()=>{if(mode==="frog")mount3("frog")};
 function mountF3(){try{F3.mount($("f3"));$("f3").hidden=false;$("fscroll").hidden=true;F3on=true;fInstant=true;
-  MT.frog[1]="초록·분홍 개구리 자리를 맞바꾸세요. 앞으로 한 칸, 또는 상대 하나 뛰어넘기만 돼요.";if(mode==="frog")$("mSub").textContent=MT.frog[1];fRender()}catch(e){F3on=false;$("f3").hidden=true;$("fscroll").hidden=false}}
+  if(F3.setChar)F3.setChar(F.char||"frog");$("fCharBtn").hidden=false;MT.frog[1]=FC().rule;if(mode==="frog")$("mSub").textContent=MT.frog[1];fRender()}catch(e){F3on=false;$("f3").hidden=true;$("fscroll").hidden=false}}
 if(window.F3&&window.F3.ok)window.onF3Ready();
+function fCharSheet(){document.querySelectorAll("#fChars .charc").forEach(b=>{const on=b.dataset.fchar===(F.char||"frog");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
+function setFrogChar(k){
+  if(!FCT[k])return;const changed=(F.char||"frog")!==k;F.char=k;save();fCharSheet();closeSheets();
+  if(!changed)return;sfx("coin");
+  if(F3on){F3.setChar(k);fInstant=true;MT.frog[1]=FC().rule;if(mode==="frog")$("mSub").textContent=MT.frog[1];fRender()}
+  fSay(k==="peng"?"펭귄 팀으로 바꿨어요! 남색 헤드폰 펭귄과 하늘색 리본 펭귄이에요.":"개구리 팀으로 바꿨어요!")}
+$("fChars").addEventListener("click",e=>{const b=e.target.closest("[data-fchar]");if(b)setFrogChar(b.dataset.fchar)});
+document.querySelector('[data-sheet="sheetFChar"]').addEventListener("click",()=>setTimeout(fCharSheet,0));
 // ===== 개구리 뛰어넘기 끝 =====
 
 
@@ -1801,6 +1835,157 @@ function mat(c, o = {}) { return new THREE.MeshPhysicalMaterial(Object.assign({ 
 const SPH = new THREE.SphereGeometry(1, 26, 18);
 function blob(m, sx, sy, sz, x, y, z) { const o = new THREE.Mesh(SPH, m); o.scale.set(sx, sy, sz); o.position.set(x, y, z); o.castShadow = true; return o; }
 
+// ===== 펭귄 말 (개구리 대신 고를 수 있음): 남색 펭귄 = 헤드폰, 하늘색 펭귄 = 빨간 리본 =====
+let CHAR = "frog";
+const PTEAM = { W: { body: "#24365e", fl: "#1f2f52", acc: "phones" }, B: { body: "#86c8e6", fl: "#74bcde", acc: "bow" } };
+// 몸통 옆모습(콩 모양): 아래는 넓고 평평, 위는 둥근 머리로 이어짐
+const PB = { yc: .40, rx: .44, ryB: .40, ryT: .62 };
+const P_PTS = (() => { const pts = []; for (let k = 0; k <= 40; k++) { const a = -Math.PI / 2 + Math.PI * k / 40, c = Math.cos(a), s = Math.sin(a);
+  const r = a < 0 ? PB.rx * Math.pow(Math.max(c, 0), .6) : PB.rx * c, y = a < 0 ? PB.yc + PB.ryB * s : PB.yc + PB.ryT * s; pts.push(new THREE.Vector2(Math.max(r, 1e-4), y)); } return pts; })();
+const rAt = y => { const s = Math.min(1, Math.max(-1, y >= PB.yc ? (y - PB.yc) / PB.ryT : (y - PB.yc) / PB.ryB)), a = Math.asin(s), c = Math.cos(a); return y >= PB.yc ? PB.rx * c : PB.rx * Math.pow(c, .6); };
+const vAt = y => { const s = Math.min(1, Math.max(-1, y >= PB.yc ? (y - PB.yc) / PB.ryT : (y - PB.yc) / PB.ryB)); return (Math.asin(s) + Math.PI / 2) / Math.PI; };
+const onBody = (th, y, out = 0) => { const r = rAt(y) + out; return new THREE.Vector3(Math.sin(th) * r, y, Math.cos(th) * r); };
+const P_GEO = new THREE.LatheGeometry(P_PTS, 56, Math.PI, Math.PI * 2);
+const P_TEX = {};
+// 몸 색칠: 하트 모양 흰 얼굴 + 배, 분홍 볼터치 (앞쪽이 u=0.5)
+function penguinTex(v) {
+  if (P_TEX[v]) return P_TEX[v];
+  const T = PTEAM[v], cv = document.createElement("canvas"); cv.width = 1024; cv.height = 512; const g = cv.getContext("2d");
+  const U = u => u * 1024, V = y => (1 - vAt(y)) * 512;
+  g.fillStyle = T.body; g.fillRect(0, 0, 1024, 512);
+  const sh = g.createLinearGradient(0, 0, 0, 512); sh.addColorStop(0, "rgba(255,255,255,.10)"); sh.addColorStop(.5, "rgba(255,255,255,0)"); g.fillStyle = sh; g.fillRect(0, 0, 1024, 512);
+  g.fillStyle = "#fbfcff";
+  g.beginPath(); g.ellipse(U(.5), V(.30), U(.168), (V(0) - V(.60)) / 2, 0, 0, Math.PI * 2); g.fill();          // 배
+  [-1, 1].forEach(s => { g.beginPath(); g.ellipse(U(.5 + s * .066), V(.665), U(.079), (V(.56) - V(.79)) / 2, 0, 0, Math.PI * 2); g.fill(); }); // 얼굴 양쪽 (하트 윗부분)
+  g.beginPath(); g.moveTo(U(.41), V(.66)); g.lineTo(U(.59), V(.66)); g.lineTo(U(.645), V(.40)); g.lineTo(U(.355), V(.40)); g.closePath(); g.fill();
+  [-1, 1].forEach(s => { const x = U(.5 + s * .112), y = V(.585), rx = U(.042), gr = g.createRadialGradient(x, y, 0, x, y, rx);
+    gr.addColorStop(0, "rgba(255,128,160,.9)"); gr.addColorStop(.6, "rgba(255,150,175,.55)"); gr.addColorStop(1, "rgba(255,150,175,0)");
+    g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, rx, rx * .62, 0, 0, Math.PI * 2); g.fill(); });
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return (P_TEX[v] = t);
+}
+function makePenguin(v) {
+  const T = PTEAM[v], g = new THREE.Group(), sq = new THREE.Group(), bob = new THREE.Group(), pivot = new THREE.Group(), body = new THREE.Group();
+  g.add(sq); sq.add(bob); bob.add(pivot); pivot.position.y = .46; pivot.add(body); body.position.y = -.46;   // 몸 가운데를 축으로 돌기(공중제비)
+  const skin = new THREE.MeshPhysicalMaterial({ map: penguinTex(v), roughness: .4, clearcoat: .55, clearcoatRoughness: .22, sheen: .35, sheenColor: new THREE.Color("#ffffff") });
+  const mesh = new THREE.Mesh(P_GEO, skin); mesh.castShadow = true; mesh.receiveShadow = true; body.add(mesh);
+  const black = mat("#141826", { roughness: .08, clearcoat: 1 }), white = mat("#ffffff", { roughness: .1, clearcoat: 1 }), orange = mat("#ff9a2e", { roughness: .3, clearcoat: .8 }), flm = mat(T.fl, { roughness: .4, clearcoat: .5 });
+  // 눈: 반짝이는 까만 타원 + 흰 점 (깜박일 때 세로로 눌림)
+  const eyes = [];
+  [-1, 1].forEach(s => {
+    const p = onBody(s * .27, .675, -.012), e = new THREE.Group(); e.position.copy(p); e.rotation.y = s * .27; body.add(e);
+    const ball = new THREE.Group(); e.add(ball);
+    ball.add(blob(black, .05, .068, .035, 0, 0, 0));
+    ball.add(blob(white, .017, .019, .01, .016 * -s + .006, .026, .03));
+    ball.add(blob(white, .008, .008, .006, -.014 * -s, -.022, .031));
+    eyes.push(ball);
+  });
+  // 부리
+  const bp = onBody(0, .6, .01), beak = new THREE.Group(); beak.position.copy(bp); body.add(beak);
+  beak.add(blob(orange, .085, .052, .075, 0, .004, .02)); beak.add(blob(orange, .06, .03, .05, 0, -.03, .012));
+  // 날개(지느러미): 어깨를 축으로 파닥임
+  const flippers = [];
+  [-1, 1].forEach(s => {
+    const pv = new THREE.Group(); pv.position.set(s * (rAt(.55) - .045), .55, -.01); pv.rotation.z = s * .26; pv.userData.s = s; body.add(pv);
+    const w = blob(flm, .075, .25, .15, s * .035, -.18, 0); w.rotation.z = s * .08; pv.add(w); flippers.push(pv);
+  });
+  // 발
+  const legs = [];
+  [-1, 1].forEach(s => {
+    const fv = new THREE.Group(); fv.position.set(s * .16, .045, .14); fv.rotation.y = s * .28; body.add(fv);
+    fv.add(blob(orange, .115, .045, .16, 0, -.005, .075)); legs.push(fv);
+  });
+  // 꼬리
+  body.add(blob(flm, .1, .05, .08, 0, .1, -rAt(.1) + .02));
+  if (T.acc === "phones") {   // 헤드폰: 빨간 머리띠 + 노란 귀덮개
+    const red = mat("#e9563c", { roughness: .3, clearcoat: .8 }), yel = mat("#f8c94a", { roughness: .3, clearcoat: .8 });
+    const band = new THREE.Mesh(new THREE.TorusGeometry(.43, .042, 14, 48, Math.PI), red); band.position.set(0, .64, -.02); band.castShadow = true; body.add(band);
+    [-1, 1].forEach(s => {
+      const cup = new THREE.Group(); cup.position.set(s * .43, .64, -.02); cup.rotation.z = Math.PI / 2; body.add(cup);
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .1, 32), yel); c.castShadow = true; cup.add(c);
+      const cap = blob(yel, .125, .05, .125, 0, -s * .055, 0); cup.add(cap);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(.125, .022, 10, 32), red); rim.rotation.x = Math.PI / 2; rim.position.y = s * .05; cup.add(rim);
+    });
+  } else {                    // 빨간 리본 (머리 오른쪽 위)
+    const red = mat("#ef4a44", { roughness: .28, clearcoat: .9 }), bow = new THREE.Group();
+    bow.position.copy(onBody(.5, .93, .0)); bow.position.y += .04; bow.rotation.set(-.25, .45, -.42); body.add(bow);
+    [-1, 1].forEach(s => { const l = blob(red, .14, .09, .065, s * .115, 0, 0); l.rotation.z = s * -.35; bow.add(l); const tl = blob(red, .05, .09, .035, s * .045, -.09, -.01); tl.rotation.z = s * .4; bow.add(tl); });
+    bow.add(blob(red, .056, .062, .056, 0, 0, .012));
+  }
+  g.rotation.order = "YXZ"; g.userData = { v, kind: "peng", body, sq, bob, pivot, eyes, legs, flippers, idle: null };
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  g.scale.setScalar(S * .95);
+  startIdle(g);
+  return g;
+}
+function makeChar(v) { return CHAR === "peng" ? makePenguin(v) : makeFrog(v); }
+function idlePause(u, on) { (u.idle || []).forEach(t => on ? t.pause() : t.resume()); if (on && u.pivot) { u.pivot.rotation.z = 0; } }
+const flapTo = (tl, u, ang, dur, pos, ease = "power2.out", extra = {}) => { u.flippers.forEach(fp => tl.to(fp.rotation, Object.assign({ z: fp.userData.s * ang, duration: dur, ease }, extra), pos)); return tl; };
+// 펭귄 점프: 웅크림(날개 뒤로·눈 질끈) → 쭉 늘어나며 도약 → 날개 파닥파닥 / 뛰어넘을 땐 앞으로 한 바퀴 공중제비
+//           → 착지 직전 날개를 활짝 → 꾹 눌렸다 튕기며 좌우로 뒤뚱 균형 잡기
+function hopPeng(f, i, t, opt) {
+  const u = f.userData, jump = Math.abs(i - t) > 1, d = opt.fast ? .6 : 1, H = (jump ? 1.9 : .95) * Math.max(.7, S);
+  const a0 = ang(i), a1 = ang(t), pr = { k: 0 }, fy = faceY(t, u.v), P = u.pivot.rotation, FT = u.legs.map(l => l.rotation), E = u.eyes.map(e => e.scale);
+  const my = (u.hopId = (u.hopId || 0) + 1);   // 같은 펭귄이 연달아 뛰면 마지막 점프만 마무리함
+  idlePause(u, true); gsap.killTweensOf([u.sq.scale, P, ...FT, ...E, ...u.flippers.map(x => x.rotation)]);
+  const air = (jump ? .8 : .52) * d, tl = gsap.timeline();
+  // 1) 웅크리기
+  tl.to(u.sq.scale, { y: .72, x: 1.15, z: 1.12, duration: .18 * d, ease: "power2.out" })
+    .to(P, { x: -.2, duration: .18 * d, ease: "power2.out" }, "<")
+    .to(E, { y: .35, duration: .1 * d }, "<");
+  flapTo(tl, u, 1.0, .18 * d, "<", "power2.out", { x: -.55 });
+  tl.addLabel("air");
+  // 2) 비행 경로 (연못 둘레를 따라 포물선)
+  tl.to(pr, { k: 1, duration: air, ease: "none", onUpdate: () => {
+      const k = pr.k, a = a0 + (a1 - a0) * k; f.position.set(R * Math.sin(a), .04 + H * 4 * k * (1 - k), -R * Math.cos(a)); } }, "air")
+    .to(f.rotation, { y: fy, duration: .32 * d, ease: "sine.inOut" }, "air")
+    .to(u.sq.scale, { y: 1.26, x: .86, z: .88, duration: .1 * d, ease: "power2.out" }, "air")
+    .to(E, { y: 1.15, duration: .1 * d }, "air")
+    .to(FT, { x: .85, duration: .12 * d, ease: "power2.out" }, "air");
+  if (!jump) {
+    // 한 칸: 앞으로 살짝 숙이고 날개를 빠르게 파닥
+    tl.to(u.sq.scale, { y: 1, x: 1, z: 1, duration: .22 * d, ease: "sine.inOut" }, "air+=" + .12 * d)
+      .to(P, { x: .32, duration: .2 * d, ease: "sine.out" }, "air")
+      .to(P, { x: -.12, duration: .2 * d, ease: "sine.inOut" }, "air+=" + air * .6);
+    u.flippers.forEach(fp => tl.fromTo(fp.rotation, { z: fp.userData.s * .25, x: 0 }, { z: fp.userData.s * 1.25, duration: .06 * d, ease: "sine.inOut", yoyo: true, repeat: 7 }, "air"));
+  } else {
+    // 뛰어넘기: 날개를 접고 몸을 웅크린 채 앞으로 한 바퀴 → 마지막에 만세 자세로 활짝
+    const flip = air * .78;
+    tl.to(P, { x: -.2 + Math.PI * 2, duration: flip, ease: "power1.inOut", onComplete: () => { P.x -= Math.PI * 2; } }, "air+=" + .04 * d)
+      .to(u.sq.scale, { y: .86, x: 1.06, z: 1.06, duration: flip * .3, ease: "sine.out" }, "air+=" + .1 * d)
+      .to(u.sq.scale, { y: 1.05, x: .97, z: .97, duration: flip * .3, ease: "sine.inOut" }, "air+=" + (.1 * d + flip * .45))
+      .to(E, { y: .25, duration: .08 }, "air+=" + .12 * d)
+      .to(E, { y: 1.2, duration: .1 }, "air+=" + (flip * .9));
+    flapTo(tl, u, .02, .12 * d, "air+=" + .06 * d, "power2.out", { x: 0 });
+    flapTo(tl, u, 1.55, .16 * d, "air+=" + (flip * .92), "back.out(2)");
+    // 공중제비 꼭대기에서 반짝 별 가루
+    tl.call(() => sparkle(f.position), null, "air+=" + air * .5);
+  }
+  tl.to(FT, { x: .2, duration: .2 * d, ease: "sine.inOut" }, "air+=" + air * .55)
+    .addLabel("land", "air+=" + air)
+    .call(() => { const p = posOf(t); splash(p); opt.onLand && opt.onLand(); setTimeout(() => anims--, 90); const pd = pads[t]; gsap.to(pd.position, { y: -.1, duration: .09, yoyo: true, repeat: 1, ease: "power2.out" }); }, null, "land")
+    // 3) 착지: 꾹 눌림 → 날개 활짝 → 좌우로 뒤뚱뒤뚱 균형 잡기
+    .to(u.sq.scale, { y: .68, x: 1.22, z: 1.18, duration: .08 * d, ease: "power2.out" }, "land")
+    .to(FT, { x: 0, duration: .12 * d }, "land")
+    .to(E, { y: 1, duration: .15 }, "land+=.1")
+    .to(u.sq.scale, { y: 1, x: 1, z: 1, duration: .6 * d, ease: "elastic.out(1,0.38)" }, "land+=" + .08 * d)
+    .to(P, { x: 0, duration: .25 * d, ease: "power2.out" }, "land")
+    .to(P, { keyframes: [{ z: .2, duration: .1 * d }, { z: -.15, duration: .13 * d }, { z: .09, duration: .12 * d }, { z: -.04, duration: .1 * d }, { z: 0, duration: .12 * d }], ease: "sine.inOut" }, "land+=" + .04 * d);
+  flapTo(tl, u, jump ? 1.6 : 1.3, .08 * d, "land", "power2.out", { x: 0 });
+  flapTo(tl, u, .26, .7 * d, "land+=" + .12 * d, "elastic.out(1,0.32)");
+  return new Promise(res => { tl.call(() => res(), null, "land+=0.1"); tl.eventCallback("onComplete", () => { if (u.hopId !== my) return; f.position.copy(posOf(t, .04)); P.x = 0; P.z = 0; startIdle(f); }); });
+}
+// 뛰어넘기 꼭대기의 반짝 별 가루
+function sparkle(p) {
+  const m = new THREE.MeshBasicMaterial({ color: "#fff6a8", transparent: true, opacity: 1, depthWrite: false });
+  for (let k = 0; k < 9; k++) {
+    const s = new THREE.Mesh(new THREE.OctahedronGeometry(.07, 0), m); s.position.set(p.x, p.y + .5, p.z); root.add(s);
+    const a = k / 9 * Math.PI * 2, r = .55 + Math.random() * .35;
+    gsap.timeline({ onComplete: () => { root.remove(s); s.geometry.dispose(); } })
+      .to(s.position, { x: p.x + Math.cos(a) * r, y: p.y + .5 + Math.sin(a) * r * .6, z: p.z + Math.sin(a) * r * .4, duration: .55, ease: "power2.out" }, 0)
+      .to(s.rotation, { y: 6, x: 3, duration: .55 }, 0).to(s.scale, { x: .1, y: .1, z: .1, duration: .55, ease: "power2.in" }, 0);
+  }
+  gsap.to(m, { opacity: 0, duration: .6, delay: .1, onComplete: () => m.dispose() });
+}
 function makeFrog(v) {
   const T = TEAM[v], g = new THREE.Group(), body = new THREE.Group(), mb = mat(T.body), md = mat(T.dark), mbel = mat(T.belly, { roughness: .5 }), white = mat("#ffffff", { roughness: .15, clearcoat: 1 }), black = mat("#1b1d2b", { roughness: .1, clearcoat: 1 }), pink = new THREE.MeshBasicMaterial({ color: T.cheek, transparent: true, opacity: .7 });
   const sq = new THREE.Group(); g.add(sq); sq.add(body);
@@ -1839,6 +2024,15 @@ function makeFrog(v) {
 function startIdle(g) {
   const u = g.userData; if (u.idle) u.idle.forEach(t => t.kill());
   const d = Math.random() * 2;
+  if (u.kind === "peng") {
+    const sway = gsap.fromTo(u.pivot.rotation, { z: -.06 }, { z: .06, duration: .95 + Math.random() * .3, ease: "sine.inOut", yoyo: true, repeat: -1, delay: d });
+    const blink = gsap.timeline({ repeat: -1, repeatDelay: 2.4 + Math.random() * 3, delay: d + 1 });
+    u.eyes.forEach(l => { blink.to(l.scale, { y: .08, duration: .07, ease: "power1.in" }, 0).to(l.scale, { y: 1, duration: .11, ease: "power1.out" }, .1); });
+    const br = gsap.to(u.body.scale, { y: 1.03, x: .985, z: .985, duration: 1.2 + Math.random() * .3, ease: "sine.inOut", yoyo: true, repeat: -1, delay: d });
+    const flut = gsap.timeline({ repeat: -1, repeatDelay: 3 + Math.random() * 3, delay: d + 2.2 });
+    u.flippers.forEach(fp => flut.to(fp.rotation, { z: fp.userData.s * .8, duration: .09, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0));
+    u.idle = [sway, blink, br, flut]; return;
+  }
   const br = gsap.to(u.body.scale, { y: 1.05, x: .975, z: .975, duration: 1.1 + Math.random() * .4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: d });
   const blink = gsap.timeline({ repeat: -1, repeatDelay: 2.5 + Math.random() * 3, delay: d + 1 });
   u.eyes.forEach(l => { blink.to(l.scale, { y: .08, duration: .07, ease: "power1.in" }, 0).to(l.scale, { y: 1, duration: .11, ease: "power1.out" }, .1); });
@@ -1846,8 +2040,11 @@ function startIdle(g) {
 }
 function excite(g, on) {
   const u = g.userData; if (on === !!u.ex) return; u.ex = on;
-  if (u.exT) { u.exT.kill(); u.exT = null; gsap.to(u.body.position, { y: 0, duration: .15 }); }
-  if (on) u.exT = gsap.to(u.body.position, { y: .1, duration: .28, ease: "power2.out", yoyo: true, repeat: -1, repeatDelay: .5 });
+  const tg = u.bob || u.body;
+  if (u.exT) { u.exT.kill(); u.exT = null; gsap.to(tg.position, { y: 0, duration: .15 }); }
+  if (u.exF) { u.exF.kill(); u.exF = null; }
+  if (on) u.exT = gsap.to(tg.position, { y: .1, duration: .28, ease: "power2.out", yoyo: true, repeat: -1, repeatDelay: .5 });
+  if (on && u.flippers) { const tl = gsap.timeline({ repeat: -1, repeatDelay: .62 }); u.flippers.forEach(fp => tl.to(fp.rotation, { z: fp.userData.s * .9, duration: .1, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0)); u.exF = tl; }
 }
 function buildPads(n) {
   if (root) { scene.remove(root); }
@@ -1878,7 +2075,7 @@ function buildPads(n) {
   glowM = new THREE.MeshBasicMaterial({ color: "#fff04a", transparent: true, opacity: .9, depthWrite: false });
   hintFrom = new THREE.Mesh(new THREE.TorusGeometry(.62 * S, .05, 10, 48), new THREE.MeshBasicMaterial({ color: "#ff5a3c" })); hintFrom.rotation.x = Math.PI / 2; hintFrom.visible = false; root.add(hintFrom);
   hintTo = hintFrom.clone(); hintTo.material = new THREE.MeshBasicMaterial({ color: "#ff8a6c", transparent: true, opacity: .9 }); root.add(hintTo);
-  for (let k = 0; k < n; k++) { pool.W.push(makeFrog("W")); pool.B.push(makeFrog("B")); }
+  for (let k = 0; k < n; k++) { pool.W.push(makeChar("W")); pool.B.push(makeChar("B")); }
   [...pool.W, ...pool.B].forEach(f => { f.visible = false; root.add(f); f.userData.glow = new THREE.Mesh(new THREE.TorusGeometry(.5, .075, 12, 48), glowM); f.userData.glow.rotation.x = Math.PI / 2; f.userData.glow.position.y = .1; f.userData.glow.renderOrder = 5; f.userData.glow.visible = false; f.add(f.userData.glow); });
   fit();
 }
@@ -1939,6 +2136,7 @@ function splash(p) {
 // 점프: 움츠림 → 뒷다리를 쭉 펴며 도약(몸이 길게 늘어남) → 연못 둘레를 따라 포물선 → 착지 납작 + 연잎 출렁 + 물결·물방울
 function hop(i, t, opt = {}) {
   const f = frogAt[i]; if (!f) return Promise.resolve(); frogAt[t] = f; frogAt[i] = null;
+  if (f.userData.kind === "peng") { excite(f, false); f.userData.glow.visible = false; anims++; return hopPeng(f, i, t, opt); }
   const u = f.userData, jump = Math.abs(i - t) > 1, d = opt.fast ? .55 : 1, H = (jump ? 1.55 : .85) * Math.max(.7, S);
   excite(f, false); u.glow.visible = false; anims++; gsap.killTweensOf(u.sq.scale); gsap.killTweensOf(u.legs.map(l => l.rotation));
   const a0 = ang(i), a1 = ang(t), pr = { k: 0 }, fy = faceY(t, u.v);
@@ -1969,8 +2167,9 @@ function cheer(opt = {}) {
   const tl = gsap.timeline(), H = .8 * Math.max(.7, S), n = fs.length;
   fs.forEach((f, k) => {
     const u = f.userData, y0 = f.position.y, eyes = u.eyes.map(e => e.scale), legs = u.legs.map(l => l.rotation);
-    excite(f, false); u.glow.visible = false; if (u.idle) u.idle[1].pause(); gsap.killTweensOf(u.sq.scale); gsap.killTweensOf(eyes);
+    excite(f, false); u.glow.visible = false; if (u.kind === "peng") idlePause(u, true); else if (u.idle) u.idle[1].pause(); gsap.killTweensOf(u.sq.scale); gsap.killTweensOf(eyes);
     const t = gsap.timeline();
+    if (u.flippers) { flapTo(t, u, 1.2, .14, .16, "power2.out"); flapTo(t, u, .26, .3, .5, "sine.out"); }
     t.to(u.sq.scale, { y: .7, x: 1.18, z: 1.14, duration: .16, ease: "power2.out" })
       .to(legs, { x: .5, duration: .16 }, "<")
       .addLabel("up")
@@ -1990,11 +2189,14 @@ function cheer(opt = {}) {
       .to(u.sq.scale, { y: 1.16, x: .92, z: .92, duration: .19, ease: "sine.inOut", yoyo: true, repeat: 3 }, "wave")
       .to(f.rotation, { z: .28, duration: .19, ease: "sine.inOut", yoyo: true, repeat: 3 }, "wave")
       .to(legs, { x: -.9, duration: .19, yoyo: true, repeat: 3 }, "wave")
+      .add(() => {}, "wave");
+    if (u.flippers) u.flippers.forEach(fp => t.to(fp.rotation, { z: fp.userData.s * 1.5, duration: .19, ease: "sine.inOut", yoyo: true, repeat: 3 }, "wave"));
+    t
       .call(() => { splash(f.position); }, null, "wave+=.76")
       .to(u.sq.scale, { y: .88, x: 1.07, z: 1.06, duration: .12 }, "wave+=.76")
       .to(u.sq.scale, { y: 1, x: 1, z: 1, duration: .5, ease: "elastic.out(1,0.4)" }, "+=" + ((n - 1 - k) * .1 + .25))
       .to(eyes, { y: 1, duration: .16 }, "<")
-      .call(() => { if (u.idle) u.idle[1].resume(); });
+      .call(() => { if (u.kind === "peng") startIdle(f); else if (u.idle) u.idle[1].resume(); });
     tl.add(t, 0);
   });
   return tl.then(() => { anims--; });
@@ -2002,6 +2204,7 @@ function cheer(opt = {}) {
 function spawn(i, v, opt = {}) {
   if (!pool[v]) return; const f = pool[v].find(x => !x.visible && !frogAt.includes(x)); if (!f) return;
   frogAt[i] = f; place(f, i); const y = f.position.y; f.position.y = 3.2; anims++;
+  if (f.userData.flippers) { const u = f.userData, fl = gsap.timeline(); u.flippers.forEach(fp => fl.fromTo(fp.rotation, { z: fp.userData.s * .4 }, { z: fp.userData.s * 1.3, duration: .07, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0)); flapTo(fl, u, .26, .5, ">", "elastic.out(1,0.35)"); }
   gsap.timeline().to(f.position, { y, duration: .42, ease: "power2.in" })
     .call(() => { splash(f.position); opt.onLand && opt.onLand(); })
     .to(f.userData.sq.scale, { y: .7, x: 1.2, z: 1.15, duration: .07 }).to(f.userData.sq.scale, { y: 1, x: 1, z: 1, duration: .4, ease: "elastic.out(1,0.4)" })
@@ -2019,7 +2222,8 @@ function screenPos(i) {
   if (!renderer || !pads[i]) return null; const v = posOf(i, .45).applyMatrix4(root.matrixWorld).project(camera), r = renderer.domElement.getBoundingClientRect();
   return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height };
 }
-window.F3 = { ok: true, mount, sync, hop, spawn, pick, cheer, screenPos, busy: () => anims > 0, clear };
+function setChar(k) { if (k !== "peng" && k !== "frog") return; if (k === CHAR) return; CHAR = k; N = -1; }
+window.F3 = { ok: true, mount, sync, hop, spawn, pick, cheer, screenPos, setChar, busy: () => anims > 0, clear };
 window.onF3Ready && window.onF3Ready();
 
 </script>

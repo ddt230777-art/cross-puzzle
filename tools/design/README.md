@@ -9,3 +9,6 @@
 - `shoot_tri.py`: 삼각형 뒤집기 카드 그림 (실제 게임 판을 찍음)
 
 렌더링한 PNG는 288px WebP로 줄여 `src/assets/art-*.webp`에 넣음 (화면 96px의 3배).
+- `c_hero.js`: 캐릭터 고르기 창의 미리보기 그림 (펭귄·개구리, `src/assets/char-*.webp`)
+- `regen_render.py`: 게임의 3D 모듈로 렌더링용 페이지 다시 만들기 (모델을 고친 뒤 먼저 실행)
+- `anim_cap.py`: 펭귄 점프·뛰어넘기를 슬로모션으로 여러 장 찍어 동작 확인
