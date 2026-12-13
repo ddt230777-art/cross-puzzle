@@ -923,9 +923,9 @@ if(!S.owned.includes("slime")){S.owned.push("slime");if(S.skin==="classic")S.ski
 if(S.owned.includes("slimecat")){S.owned=S.owned.filter(x=>x!=="slimecat");if(!S.owned.includes("cat"))S.owned.push("cat");if(S.skin==="slimecat")S.skin="cat"}
 const save=()=>{try{localStorage.setItem("stonePuzzle",JSON.stringify(S))}catch(e){}};
 
-let undoN=0,n=Math.min(S.unlocked,NS[NS.length-1]),cells=[],hist=[],sel=null,demo=null,over=false,intro=null,introId=0;
+let undoN=0,mvN=0,n=Math.min(S.unlocked,NS[NS.length-1]),cells=[],hist=[],sel=null,demo=null,over=false,intro=null,introId=0;
 
-function start(){const W=2*n+6;cells=Array(W).fill(".");for(let i=0;i<n;i++){cells[2+i]="B";cells[2+n+i]="W"}hist=[];sel=null;over=false;demo=null;undoN=0}
+function start(){const W=2*n+6;cells=Array(W).fill(".");for(let i=0;i<n;i++){cells[2+i]="B";cells[2+n+i]="W"}hist=[];sel=null;over=false;demo=null;undoN=0;mvN=0}
 const W=()=>cells.length,nx=i=>(i+1)%W(),pv=i=>(i-1+W())%W();
 function solved(){const k=cells.indexOf("."),r=cells.slice(k).concat(cells.slice(0,k)),t=r.join("").replace(/^\.+|\.+$/g,"");if(t.length!==2*n||t.includes("."))return false;for(let i=1;i<t.length;i++)if(t[i]===t[i-1])return false;return true}
 // 규칙: 옮길 자리는 비어 있는 연속된 2칸이고, 그 바로 옆(앞이나 뒤)에 돌이 붙어 있어야 함 (2026-12-10: 돌을 건너뛰어야 함 추가)
@@ -953,7 +953,7 @@ const ro=new ResizeObserver(()=>layout());ro.observe($("board"));
 function render(){
   const b=$("board");b.style.setProperty("--n",cells.length);
   b.className="board skin-"+S.skin+(intro?" intro":"");
-  b.innerHTML=`<div class="groove"></div><div class="hub">${intro?(intro.spin?`<div class="lbl">룰렛 회전 중</div><div class="mvn" style="font-size:clamp(24px,6vw,44px)">두근두근</div>`:`<div class="lbl">거꾸로 섞는 중</div><div class="mvn">${intro.i+1}<small> 수 남음</small></div>`):`<div class="lbl">이동</div><div class="mvn">${hist.length}<small> / ${n}</small></div>`}<div class="goal" aria-label="목표 배치">${"<i></i>".repeat(Math.min(2*n,12))}</div><div class="lbl" style="margin-top:6px">흑백 번갈아 붙이기</div></div>`+(sel!==null?'<div class="pairbar" id="pairbar"></div>':"")+cells.map((v,i)=>{
+  b.innerHTML=`<div class="groove"></div><div class="hub">${intro?(intro.spin?`<div class="lbl">룰렛 회전 중</div><div class="mvn" style="font-size:clamp(24px,6vw,44px)">두근두근</div>`:`<div class="lbl">거꾸로 섞는 중</div><div class="mvn">${intro.i+1}<small> 수 남음</small></div>`):`<div class="lbl">이동</div><div class="mvn">${mvN}<small> 최소 ${n}</small></div>`}<div class="goal" aria-label="목표 배치">${"<i></i>".repeat(Math.min(2*n,12))}</div><div class="lbl" style="margin-top:6px">흑백 번갈아 붙이기</div></div>`+(sel!==null?'<div class="pairbar" id="pairbar"></div>':"")+cells.map((v,i)=>{
     let cls="cell";
     if(sel!==null&&(i===sel||i===nx(sel)))cls+=" sel";
     if(sel!==null&&v==="."&&(canPlace(sel,i)||canPlace(sel,pv(i))))cls+=" drop";
@@ -988,21 +988,24 @@ $("board").addEventListener("click",e=>{
 });
 let busy=false;
 function move(a,b){
-  if(busy)return;busy=true;hist.push(cells.slice());sel=null;render();
+  if(busy)return;busy=true;hist.push(cells.slice());mvN++;sel=null;render();
   flyPair(a,b,()=>{busy=false;render();afterMove(b)});
 }
 function afterMove(b){
   if(solved())return win();
-  if(hist.length>=n){over=true;sfx("fail");S.tries[n]=(S.tries[n]||0)+1;save();render();say(`${n}수 안에 풀지 못했어요. '다시'를 눌러 다시 도전하세요.`);return}
-  say(`좋아요. 남은 이동 ${n-hist.length}번.`);
+  // 이동 횟수 제한 없음 (2026-12-13). 최소 수를 넘기면 그 판은 '도전 1번'으로 셈(해법 임무용), 별은 이동 횟수로 매김
+  if(mvN===n+1){S.tries[n]=(S.tries[n]||0)+1;save()}
+  say(mvN<n?`좋아요. ${mvN}번 이동 · 최소 ${n}번이면 별 3개`:mvN<=starCut(n)?`${mvN}번 이동 · ${starCut(n)}번 안에 풀면 별 2개`:`${mvN}번 이동 · 끝까지 풀면 별 1개`);
 }
 $("undo").onclick=()=>{if(!hist.length||busy)return;undoN++;cells=hist.pop();sel=null;over=false;render();say("한 수 물렀어요.")};
-$("reset").onclick=()=>{if(intro){finishIntro();return}if(hist.length&&!over){S.tries[n]=(S.tries[n]||0)+1;save()}start();render();say("처음 배치로 돌아왔어요.")};
+$("reset").onclick=()=>{if(intro){finishIntro();return}if(hist.length&&!over&&mvN<=n){S.tries[n]=(S.tries[n]||0)+1;save()}start();render();say("처음 배치로 돌아왔어요.")};
 $("levels").addEventListener("click",e=>{const b=e.target.closest(".lv");if(!b||b.disabled)return;n=+b.dataset.n;playIntro()});
 
+// 별: 최소 수(n) 이하 3개, n+⌈n/2⌉ 이하 2개, 그 이상 1개. 무르기로 되돌린 수도 이동 횟수에 들어감
+const starCut=n=>n+Math.ceil(n/2);
 function win(){
   over=true;const used=!!S.usedSol[n],first=!S.done[n];
-  const stars=used?1:undoN===0?3:undoN<=2?2:1;
+  const stars=used?1:mvN<=n?3:mvN<=starCut(n)?2:1;
   const gain=reward(DIFF.stone,NS.indexOf(n)+1,used,first);
   S.coins+=gain;S.stars[n]=Math.max(S.stars[n]||0,stars);S.done[n]=true;
   const i=NS.indexOf(n);if(i<NS.length-1&&S.unlocked<NS[i+1])S.unlocked=NS[i+1];
@@ -1010,7 +1013,7 @@ function win(){
   const last=i===NS.length-1;
   open(`<h2>성공!</h2><p class="reward">${"★".repeat(stars)}${"☆".repeat(3-stars)}</p>
   <p style="text-align:center"><span class="chip" style="display:inline-flex"><span class="coin"></span>+${gain}</span></p>
-  <p class="sub" style="text-align:center">${used?"해법을 본 클리어는 별 1개, 보상이 줄어요.":undoN?`무르기 ${undoN}번 · 무르기 없이 풀면 별 3개!`:"무르기 없이 완벽하게 풀었어요!"}${first?" 첫 클리어 2배!":""}</p>
+  <p class="sub" style="text-align:center">${used?"해법을 본 클리어는 별 1개, 보상이 줄어요.":mvN<=n?`최소 ${n}번 만에 완벽하게 풀었어요!`:`${mvN}번 이동 · 최소 ${n}번이면 별 3개, ${starCut(n)}번 안이면 별 2개`}${first?" 첫 클리어 2배!":""}</p>
   <button class="adbtn" data-x="dbl" data-g="${gain}">▶ 광고 보고 +${gain} 더 받기</button>
   <div class="row"><button data-x="close">닫기</button>${last?"":`<button class="pri" data-x="next">다음 단계</button>`}</div>`);
 }
@@ -1307,7 +1310,7 @@ function hAct(x,k){
   if(x==="h-auto")hAuto();
 }
 // 모드 전환
-const MT={home:["교차퍼즐",""],stone:["흑백 교대 퍼즐","붙은 돌 2개를 함께 옮겨, 정해진 수 안에 흑·백을 번갈아 붙이세요. 옮길 때는 돌을 1개 이상 건너뛰어야 해요."],hanoi:["하노이의 탑","고리를 하나씩 옮겨 목표 기둥에 쌓으세요. 큰 고리는 작은 고리 위에 못 올려요."],tri:["삼각형 뒤집기","▲ 모양으로 놓인 구슬을 최소한만 옮겨 ▼ 모양으로 뒤집으세요."],frog:["개구리 뛰어넘기","흰돌과 검은돌의 자리를 완전히 바꾸세요. 한 칸 전진 또는 상대 돌 하나 뛰어넘기, 뒤로는 못 가요."]};
+const MT={home:["교차퍼즐",""],stone:["흑백 교대 퍼즐","붙은 돌 2개를 함께 옮겨 흑·백을 번갈아 붙이세요. 적게 옮길수록 별이 많아요. 옮길 때는 돌을 1개 이상 건너뛰어야 해요."],hanoi:["하노이의 탑","고리를 하나씩 옮겨 목표 기둥에 쌓으세요. 큰 고리는 작은 고리 위에 못 올려요."],tri:["삼각형 뒤집기","▲ 모양으로 놓인 구슬을 최소한만 옮겨 ▼ 모양으로 뒤집으세요."],frog:["개구리 뛰어넘기","흰돌과 검은돌의 자리를 완전히 바꾸세요. 한 칸 전진 또는 상대 돌 하나 뛰어넘기, 뒤로는 못 가요."]};
 const PAWSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ff8fab"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.4"/><circle cx="5.6" cy="10" r="2.2"/><circle cx="9.4" cy="6.4" r="2.2"/><circle cx="14.6" cy="6.4" r="2.2"/><circle cx="18.4" cy="10" r="2.2"/></g></svg>';
 // 3D 화면은 그 게임에 처음 들어갈 때만 준비함 (휴대폰에서 시작 부담을 줄이려고)
 function mount3(m){if(m==="hanoi"&&!H3on&&window.H3&&window.H3.ok)mountH3();if(m==="frog"&&!F3on&&window.F3&&window.F3.ok)mountF3()}
