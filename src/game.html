@@ -823,6 +823,21 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 @keyframes lsway{0%{transform:rotate(-6deg) translateY(0)}100%{transform:rotate(6deg) translateY(-4%)}}
 .lboard.intro .lamp{cursor:default}
 @media (prefers-reduced-motion:reduce){.lamp .lsv,.lamp::after{animation:none!important}}
+/* 돌 상점: 가로 3칸 × 세로 4줄 격자 */
+.skins{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.skins .sk{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-height:0;margin:0;padding:10px 4px 9px;border-radius:18px;text-align:center;background:#f5f9fe;border:2px solid #dfe8f3;box-shadow:0 3px 0 #cfdbea;color:var(--ink);font:inherit}
+.skins .sk .mini{margin:0;gap:0;height:44px;display:flex;align-items:center;justify-content:center}
+.skins .sk .mini .st{width:36px;height:36px}.skins .sk .mini .st+.st{margin-left:-5px}
+.skn{font:800 12.5px/1.25 "Noto Sans KR",sans-serif;word-break:keep-all;min-height:2.5em;display:flex;align-items:center;justify-content:center}
+.skp{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;font:800 12px/1 "Noto Sans KR",sans-serif;white-space:nowrap;background:#fff1c2;color:#7a5200;box-shadow:inset 0 -2px 0 #0000000f}
+.skp .coin{display:inline-block;width:13px;height:13px}
+.sk.own .skp{background:#dcf4e4;color:#1f7a3e}
+.sk.on{border-color:#2fb553;background:#effbf2;box-shadow:0 3px 0 #2fb55366}.sk.on .skp{background:#2fb553;color:#fff}
+.skins .sk:disabled{opacity:1;cursor:default}.sk.poor{opacity:.6!important}.sk.poor .mini{filter:grayscale(.4)}
+.sk.soon{border-style:dashed;background:#fafcff;box-shadow:none;color:#9aabc2;justify-content:center}
+.skq{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#eef3fa;font:400 24px/1 "Jua",sans-serif;color:#b3c2d6}
+@media (max-width:340px){.skins{gap:6px}.skn{font-size:11.5px}}
+@media (max-height:720px){.skins .sk{padding:6px 3px 7px;gap:3px}.skins .sk .mini{height:34px}.skins .sk .mini .st{width:30px;height:30px}.skn{min-height:0}.skq{width:34px;height:34px;font-size:20px}.card:has(.skins)>.sub{display:none}}
 </style>
 <script>
 {
@@ -830,17 +845,17 @@ const SOL={"3":[[2,8],[7,10],[4,7]],"4":[[7,0],[4,7],[1,4],[8,1]],"5":[[9,0],[3,
 const NS=Object.keys(SOL).map(Number).sort((a,b)=>a-b);
 const AD_SEC=5, SKIP_COST=30, PAY_COST=100;
 const SKINS=[
- {id:"slime",name:"말랑 슬라임 (흑·백 슬라임)",price:0,sl:{}},
- {id:"classic",name:"클래식 바둑돌",price:0},
- {id:"cat",name:"냥이돌 · 표정 부자 고양이 바둑돌",price:150,sl:{kind:"cat"}},
- {id:"dog",name:"멍멍이돌 · 검은 시바와 솜뭉치 비숑",price:250,sl:{kind:"dog"}},
- {id:"jade",name:"옥과 상아",price:300},
- {id:"pebble",name:"조약돌 · 반질반질 흑백 조약돌",price:350,peb:true},
- {id:"penguin",name:"펭귄돌 · 남색 펭귄과 솜털 아기 펭귄",price:400,sl:{kind:"peng"}},
- {id:"owl",name:"부엉이돌 · 밤부엉이와 눈부엉이",price:500,sl:{kind:"owl"}},
- {id:"neon",name:"네온",price:600},
- {id:"crystal",name:"수정구슬 · 흑수정과 투명 수정",price:700,cry:true},
- {id:"mix",name:"동물 친구들 (냥이·멍멍이·부엉이·펭귄 섞어서)",price:800,sl:{kind:"mix"}}];
+ {id:"slime",s:"말랑 슬라임",name:"말랑 슬라임 (흑·백 슬라임)",price:0,sl:{}},
+ {id:"classic",s:"클래식 바둑돌",name:"클래식 바둑돌",price:0},
+ {id:"cat",s:"냥이돌",name:"냥이돌 · 표정 부자 고양이 바둑돌",price:150,sl:{kind:"cat"}},
+ {id:"dog",s:"멍멍이돌",name:"멍멍이돌 · 검은 시바와 솜뭉치 비숑",price:250,sl:{kind:"dog"}},
+ {id:"jade",s:"옥과 상아",name:"옥과 상아",price:300},
+ {id:"pebble",s:"조약돌",name:"조약돌 · 반질반질 흑백 조약돌",price:350,peb:true},
+ {id:"penguin",s:"펭귄돌",name:"펭귄돌 · 남색 펭귄과 솜털 아기 펭귄",price:400,sl:{kind:"peng"}},
+ {id:"owl",s:"부엉이돌",name:"부엉이돌 · 밤부엉이와 눈부엉이",price:500,sl:{kind:"owl"}},
+ {id:"neon",s:"네온",name:"네온",price:600},
+ {id:"crystal",s:"수정구슬",name:"수정구슬 · 흑수정과 투명 수정",price:700,cry:true},
+ {id:"mix",s:"동물 친구들",name:"동물 친구들 (냥이·멍멍이·부엉이·펭귄 섞어서)",price:800,sl:{kind:"mix"}}];
 const MIX=["cat","dog","peng","bear","owl"];
 const PEBB=["#474c55","#3c4047","#57524c","#424a54","#4f4a55"],PEBW=["#f2eee5","#e9e3d6","#eef0f2","#e6dcc9","#f3ece6"];
 const SLK=["cat","dog","peng","owl"];
@@ -1274,11 +1289,14 @@ function stepDemo(){
 $("reset").addEventListener("click",()=>{demo=null});
 
 function shop(){
+  // 가로 3칸 격자: 칸마다 흑·백 돌 미리보기 + 짧은 이름 + 가격(또는 사용/사용 중). 빈 칸은 '새 돌 준비 중'
+  const gap=(3-SKINS.length%3)%3;
   open(`<h2>돌 상점</h2><p class="sub">퍼즐을 풀어 모은 코인으로 돌 모양을 바꿔요.</p>
-  <div class="skins">${SKINS.map(k=>{const own=S.owned.includes(k.id),on=S.skin===k.id;
+  <div class="skins">${SKINS.map(k=>{const own=S.owned.includes(k.id),on=S.skin===k.id,poor=!own&&S.coins<k.price;
    const keep=S.skin;S.skin=k.id;const pv=stone("B",0)+stone("W",1);S.skin=keep;
-   return `<button data-x="shop" data-s="${k.id}" ${(!own&&S.coins<k.price)||on?"disabled":""}><span><span class="mini skin-${k.id}">${pv}</span>${k.name}</span><b>${on?"사용 중":own?"사용":k.price+"코인"}</b></button>`}).join("")}</div>
+   return `<button class="sk${on?" on":own?" own":poor?" poor":""}" data-x="shop" data-s="${k.id}" ${poor||on?"disabled":""} title="${k.name}" aria-label="${k.name}, ${on?"사용 중":own?"사용하기":k.price+"코인"}"><span class="mini skin-${k.id}">${pv}</span><span class="skn">${k.s}</span><b class="skp">${on?"사용 중":own?"사용":`<i class="coin"></i>${k.price}`}</b></button>`}).join("")}${'<div class="sk soon" aria-hidden="true"><span class="skq">?</span><span class="skn">새 돌<br>준비 중</span></div>'.repeat(gap)}</div>
   <div class="row"><button data-x="close">닫기</button></div>`);
+  document.activeElement?.blur();   // 첫 칸에 초점 테두리가 생기지 않게
 }
 function buy(id){const k=SKINS.find(s=>s.id===id);if(!S.owned.includes(id)){if(S.coins<k.price)return;S.coins-=k.price;S.owned.push(id)}S.skin=id;save();render();shop()}
 $("shopBtn").onclick=shop;
