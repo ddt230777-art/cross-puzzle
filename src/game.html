@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}</script>
 <title>교차퍼즐</title>
+<meta name="description" content="흑백 교대·하노이의 탑·삼각형 뒤집기·개구리 뛰어넘기·등불 켜기, 귀여운 두뇌 퍼즐 5종. 설치 없이 바로 플레이!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="교차퍼즐 - 귀여운 두뇌 퍼즐 5종">
+<meta property="og:description" content="흑백 교대·하노이의 탑·삼각형 뒤집기·개구리 뛰어넘기·등불 켜기. 설치 없이 바로 플레이!">
+<meta property="og:url" content="https://ddt230777-art.github.io/cross-puzzle/">
+<meta property="og:image" content="https://ddt230777-art.github.io/cross-puzzle/icons/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -72,6 +78,13 @@ button:disabled{opacity:.45;cursor:default}
       <div class="hc-meta"><span class="diff d3">난이도 최상</span><span class="hc-lv" id="pStone">레벨 1</span></div>
       <div class="hc-row"><div class="hc-bar"><i id="bStone"></i></div><span class="hc-cnt" id="cStone">0/0</span></div></div>
     <button class="play" data-play="stone" aria-label="흑백 교대 시작"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 18.6 12 8.6 18.6Z" fill="#fff" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/></svg></button></article>
+  <article class="gcard t-lamp" data-play="lamp">
+    <span class="newb" id="newLamp" hidden>NEW</span>
+    <div class="art"><img src="assets/art-lamp.webp" alt="" width="96" height="96" decoding="async"></div>
+    <div class="gi"><img class="gt" src="assets/title-lamp.svg" alt="등불 켜기">
+      <div class="hc-meta"><span class="diff d2">난이도 중</span><span class="hc-lv" id="pLamp">레벨 1</span></div>
+      <div class="hc-row"><div class="hc-bar"><i id="bLamp"></i></div><span class="hc-cnt" id="cLamp">0/0</span></div></div>
+    <button class="play" data-play="lamp" aria-label="등불 켜기 시작"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 18.6 12 8.6 18.6Z" fill="#fff" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/></svg></button></article></article>
   <article class="gcard t-hanoi" data-play="hanoi">
     <div class="art"><img src="assets/art-hanoi.webp" alt="" width="96" height="96" decoding="async"></div>
     <div class="gi"><img class="gt" src="assets/title-hanoi.svg" alt="하노이의 탑">
@@ -383,6 +396,30 @@ button:disabled{opacity:.45;cursor:default}
 .reward{font-size:46px;text-align:center;margin:8px 0}
 .skins{display:grid;gap:8px;margin-top:10px}
 </style>
+<div id="modeLamp" hidden>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="lgOn" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff8cf"/><stop offset=".42" stop-color="#ffd24a"/><stop offset="1" stop-color="#ff8a24"/></radialGradient>
+<radialGradient id="lgOff" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#8f9bc0"/><stop offset=".5" stop-color="#5a6590"/><stop offset="1" stop-color="#394269"/></radialGradient></defs></svg>
+<main class="band" style="padding-top:0">
+  <div class="hstat">
+    <span class="big" id="lTitle">1단계 · 등불 9개</span>
+    <span class="meter">누름 <b id="lMv">0</b> · 최소 <span id="lMin">2</span>번</span>
+    <span class="meter">켜짐 <b id="lLit">0/9</b></span>
+  </div>
+  <div class="lwrap"><div class="lboard" id="lboard" aria-label="등불 판"></div></div>
+  <p class="msg" id="lMsg">등불을 누르면 그 등불과 위·아래·양옆 등불이 함께 바뀌어요.</p>
+  <div class="ctrl tools">
+    <button class="tool" id="lUndo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H5V3M5 7a8 8 0 1 1-1 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>무르기</span></button>
+    <button class="tool" id="lReset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>다시</span></button>
+    <button class="tool hint" id="lHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>해법 보기</span><em>AD</em></button>
+    <button class="tool" data-sheet="sheetLamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="currentColor"/></svg><span>레벨</span></button>
+  </div>
+</main>
+<section class="sheet" id="sheetLamp"><div class="sheetin"><div class="sheethd"><h2>레벨 선택</h2><button class="ib" data-close-sheet aria-label="닫기">✕</button></div>
+  <div class="levels" id="lLevels"></div>
+  <p class="note">같은 등불을 두 번 누르면 원래대로 돌아와요. 그래서 누르는 순서는 상관없어요. 최소 횟수로 켜면 별 3개, 2번 더 쓰면 별 2개예요.</p>
+</div></section>
+</div>
 <div class="ov" id="ov"><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
 
 <style>
@@ -739,6 +776,54 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 #fCharBtn[hidden]{display:none!important}
 </style>
 </div>
+<style>
+/* 화면 높이에 맞춰 판 크기 조절: 낮은 화면(PC·작은 폰)에서도 아래 도구 막대까지 한 화면에 보이게 */
+.board{width:min(460px,calc(100% - 28px),max(250px,calc(100vh - 372px)))}
+.f3{width:min(100%,max(270px,calc((100vh - 344px) * 1.08)))}
+@supports (height:100dvh){
+  .board{width:min(460px,calc(100% - 28px),max(250px,calc(100dvh - 372px)))}
+  .f3{width:min(100%,max(270px,calc((100dvh - 344px) * 1.08)))}
+}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,20px);max-width:min(440px,calc(100vw - 32px));padding:12px 18px;border-radius:16px;background:#22324aee;color:#fff;font:700 14px/1.45 "Noto Sans KR",sans-serif;text-align:center;box-shadow:0 10px 24px #0b254766;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.allclear{margin:4px 0 12px;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,#fff3c4,#ffe0ec);color:#b4235a;font:400 18px/1.3 "Jua",sans-serif;text-align:center}
+/* ===== 등불 켜기 ===== */
+.t-lamp{--sh:#9fb0e6;--a1:#4a5da3;--a2:#1f2a58;--b1:#ffd65a;--b2:#ff8a24}
+.home .gcard{position:relative}
+.newb{position:absolute;top:-8px;left:-6px;z-index:2;padding:4px 9px;border-radius:999px;background:linear-gradient(#ff7aa8,#ff4f86);color:#fff;font:400 13px/1 "Jua",sans-serif;letter-spacing:.5px;border:2px solid #fff;box-shadow:0 3px 0 #c93a6c;transform:rotate(-8deg)}
+.newb[hidden]{display:none}
+.lwrap{display:grid;place-items:center;padding:6px 0 4px}
+.lboard{--n:3;position:relative;box-sizing:border-box;width:min(460px,calc(100% - 20px),max(250px,calc(100vh - 372px)));aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(2px,1.1vw,8px);padding:clamp(10px,3.2vw,18px);border-radius:28px;
+  background:radial-gradient(circle at 30% 20%,#ffffff40 0 1.2px,#0000 1.8px) 0 0/31px 37px,radial-gradient(circle at 70% 60%,#fff3b040 0 1px,#0000 1.6px) 0 0/43px 29px,radial-gradient(ellipse at 50% 0,#3c56a6,#22306a 55%,#171f48);
+  box-shadow:inset 0 2px 0 #ffffff38,inset 0 -10px 22px #0006,0 0 0 7px #ffe3a3,0 0 0 10px #e6ad5a,0 18px 30px -10px #0b2547aa}
+@supports (height:100dvh){.lboard{width:min(460px,calc(100% - 20px),max(250px,calc(100dvh - 372px)))}}
+.lamp{position:relative;border:0;background:none;padding:0;margin:0;min-height:0;min-width:0;cursor:pointer;display:grid;place-items:center;border-radius:50%;box-shadow:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lamp:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lamp::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,#ffe58acc 0,#ffb84a55 42%,#ffb84a00 70%);opacity:0;transform:scale(.5);transition:opacity .28s,transform .28s;pointer-events:none}
+.lamp.on::before{opacity:1;transform:scale(1.15)}
+.lsv{position:relative;width:92%;height:92%;overflow:visible;transition:transform .15s}
+.lst,.ltz{stroke:#d9b37a;stroke-width:3;stroke-linecap:round;fill:none}
+.lcap{fill:#7a4a28;stroke:#4f2d16;stroke-width:1.5}
+.lbd{fill:url(#lgOff);stroke:#1e2650;stroke-width:2.2;transition:stroke .25s}
+.lamp.on .lbd{fill:url(#lgOn);stroke:#c4561f}
+.lrb{fill:none;stroke:#00000030;stroke-width:2}.lamp.on .lrb{stroke:#c4561f50}
+.lhl{fill:#fff;opacity:.16}.lamp.on .lhl{opacity:.6}
+.lfz path{fill:none;stroke:#d7ddf0;stroke-width:3.2;stroke-linecap:round}
+.lfo{display:none}.lfo ellipse{fill:#5a2a12}.lfo .lmo{fill:none;stroke:#5a2a12;stroke-width:3.2;stroke-linecap:round}.lfo .lck{fill:#ff6f86;opacity:.55}
+.lamp.on .lfz{display:none}.lamp.on .lfo{display:inline}
+.lamp:active .lsv{transform:scale(.88)}
+.lamp.hit .lsv{animation:lpop .38s cubic-bezier(.3,1.7,.5,1)}
+.lamp.flip .lsv{animation:lflip .42s ease .05s both}
+@keyframes lpop{0%{transform:scale(.72)}100%{transform:scale(1)}}
+@keyframes lflip{0%{transform:scaleX(1)}45%{transform:scaleX(.12)}100%{transform:scaleX(1)}}
+.lamp.hint::after{content:"";position:absolute;inset:-3%;border-radius:50%;border:3px solid #ff5f9c;box-shadow:0 0 14px #ff5f9c;animation:lring 1s ease-in-out infinite;pointer-events:none}
+@keyframes lring{50%{transform:scale(1.08);opacity:.55}}
+.lboard.win .lamp .lsv{animation:lsway 1.1s ease-in-out infinite alternate}
+.lboard.win .lamp:nth-child(2n) .lsv{animation-delay:-.55s}
+@keyframes lsway{0%{transform:rotate(-6deg) translateY(0)}100%{transform:rotate(6deg) translateY(-4%)}}
+.lboard.intro .lamp{cursor:default}
+@media (prefers-reduced-motion:reduce){.lamp .lsv,.lamp::after{animation:none!important}}
+</style>
 <script>
 {
 const SOL={"3":[[2,8],[7,10],[4,7]],"4":[[7,0],[4,7],[1,4],[8,1]],"5":[[9,0],[3,9],[6,3],[1,6],[10,1]],"6":[[11,0],[5,11],[9,5],[4,9],[1,4],[12,1]],"7":[[13,0],[4,13],[10,4],[1,10],[8,1],[5,8],[14,5]],"8":[[11,0],[4,11],[15,4],[8,15],[1,8],[12,1],[5,12],[16,5]],"9":[[13,0],[4,13],[17,4],[7,17],[10,7],[1,10],[14,1],[5,14],[18,5]],"10":[[13,0],[4,13],[19,4],[9,19],[17,9],[8,17],[1,8],[14,1],[5,14],[20,5]],"11":[[15,0],[4,15],[21,4],[8,21],[18,8],[1,18],[12,1],[5,12],[16,5],[9,16],[22,9]],"12":[[15,0],[4,15],[19,4],[8,19],[23,8],[12,23],[1,12],[16,1],[5,16],[20,5],[9,20],[24,9]]};
@@ -748,11 +833,11 @@ const SKINS=[
  {id:"slime",name:"말랑 슬라임 (흑·백 슬라임)",price:0,sl:{}},
  {id:"classic",name:"클래식 바둑돌",price:0},
  {id:"cat",name:"냥이돌 · 표정 부자 고양이 바둑돌",price:150,sl:{kind:"cat"}},
- {id:"dog",name:"멍멍이돌 · 귀 펄럭 강아지 바둑돌",price:250,sl:{kind:"dog"}},
+ {id:"dog",name:"멍멍이돌 · 검은 시바와 솜뭉치 비숑",price:250,sl:{kind:"dog"}},
  {id:"jade",name:"옥과 상아",price:300},
  {id:"pebble",name:"조약돌 · 반질반질 흑백 조약돌",price:350,peb:true},
- {id:"penguin",name:"펭귄돌 · 흑은 남색 펭귄, 백은 하늘빛 모자 펭귄",price:400,sl:{kind:"peng"}},
- {id:"owl",name:"부엉이돌 · 동그란 눈 부엉이 바둑돌",price:500,sl:{kind:"owl"}},
+ {id:"penguin",name:"펭귄돌 · 남색 펭귄과 솜털 아기 펭귄",price:400,sl:{kind:"peng"}},
+ {id:"owl",name:"부엉이돌 · 밤부엉이와 눈부엉이",price:500,sl:{kind:"owl"}},
  {id:"neon",name:"네온",price:600},
  {id:"crystal",name:"수정구슬 · 흑수정과 투명 수정",price:700,cry:true},
  {id:"mix",name:"동물 친구들 (냥이·멍멍이·부엉이·펭귄 섞어서)",price:800,sl:{kind:"mix"}}];
@@ -818,7 +903,7 @@ function charSVG(kind,v,i){
   return `<svg class="sl ch2 ${kind}" viewBox="0 0 100 100" aria-hidden="true"><ellipse class="shd" cx="50" cy="${kind==="cat"?86:94}" rx="${kind==="cat"?40:30}" ry="${kind==="cat"?7:5}"/><g class="body" style="animation-delay:${d}s">${g}</g></svg>`}
 // 동물 머리 모양 유광 바둑돌 (냥이·멍멍이·부엉이·펭귄 공통): 옆면 두께 + 광택 + 돌마다 다른 표정 6종
 function stoneChar(kind,v,i){
-  if(kind!=="cat")return stoneChar2(kind,v,i);   // 멍멍이·부엉이·펭귄은 2026-12-17 새 디자인
+  if(kind!=="cat")return stoneChar2(kind,v,i);   // 멍멍이·부엉이·펭귄은 2026-12-22 새 디자인
   const B=v==="B",top=`url(#nk${v})`,side=`url(#nkSide${v})`,ol=B?"#000":"#aab1bf",d=-(((i||0)*.61)%2.6).toFixed(2),blinkD=(d*1.7).toFixed(2);
   const ex=((i||0)*5+(B?3:0))%6;
   // 눈이 놓이는 바탕이 어두운지(흑돌 털) 밝은지(백돌, 펭귄 얼굴) 따라 눈 모양을 바꿈
@@ -865,56 +950,79 @@ function stoneChar(kind,v,i){
     <ellipse cx="33" cy="51.5" rx="13" ry="4.6" fill="#fff" opacity="${B?.3:.8}" transform="rotate(-10 33 51.5)"/><ellipse cx="47" cy="47.5" rx="3.2" ry="1.6" fill="#fff" opacity="${B?.4:.9}"/>
     ${under}${kind==="dog"?"":deco}${EYES}${kind==="dog"?deco:""}${mouth}`;
   return `<svg class="sl ch2 stonec ${kind}" viewBox="0 0 100 100" aria-hidden="true"><ellipse class="shd" cx="50" cy="86" rx="40" ry="7"/><g class="body" style="animation-delay:${d}s">${g}</g></svg>`}
-// 멍멍이·부엉이·펭귄 돌 다시 디자인 (2026-12-17): 더 둥근 찹쌀떡 돌 + 크고 낮게 놓인 눈 + 작은 이목구비
+// 멍멍이·부엉이·펭귄 돌 (2026-12-22 다시 디자인): 요즘 인기 있는 '말랑 동글' 캐릭터 느낌 — 큰 반짝 눈을 얼굴 아래쪽에, 작은 코·입, 진한 볼터치,
+// 돌 가장자리를 넘는 귀·깃털·날개로 작은 판에서도 동물이 한눈에 보이게 함. 흑·백 돌은 각각 다른 품종으로 그려 구별이 쉬움
+//  멍멍이: 흑 = 검은 시바(곧은 귀·황갈색 눈썹·흰 주둥이), 백 = 솜뭉치 비숑(구름 귀·정수리 솜털·분홍 리본)
+//  펭귄: 흑 = 남색 펭귄(하트 얼굴·머리 깃털 세 가닥), 백 = 아기 펭귄(연회색 솜털 모자·볼록 배)
+//  부엉이: 흑 = 밤부엉이(호박색 큰 눈·접은 날개), 백 = 눈부엉이(금빛 눈·회색 점박이 깃털)
 function stoneChar2(kind,v,i){
   const B=v==="B",top=`url(#nk${v})`,side=`url(#nkSide${v})`,ol=B?"#000":"#aab1bf",d=-(((i||0)*.61)%2.6).toFixed(2),blinkD=(d*1.7).toFixed(2);
-  const ex=((i||0)*5+(B?3:0))%6,ey=kind==="owl"?61:64,L=kind==="owl"?37:37.5,R=100-L;
-  const ink="#262a3a";
-  // 눈 바탕이 어두우면(흑 강아지) 눈 둘레에 옅은 테를 둘러 보이게 함
-  const ring=false;
+  const ex=((i||0)*5+(B?3:0))%6,ey=kind==="owl"?62:65,L=kind==="owl"?36.5:37.5,R=100-L;
+  // 눈: 바탕이 어두우면(흑 시바·흑 부엉이 얼굴판 밖) 흰자를 두르고, 밝으면 까만 콩눈 + 반짝이 두 개
+  const lightEye=B&&kind==="dog";
   const op=x=>kind==="owl"
-    ?`<circle cx="${x}" cy="${ey}" r="8.4" fill="url(#ow${v})" stroke="${B?"#1b1d2b":"#c98a18"}" stroke-width=".9"/><circle cx="${x+.3}" cy="${ey+.5}" r="5" fill="#1b1d2b"/><circle cx="${x+2.2}" cy="${ey-2}" r="2.1" fill="#fff"/><circle cx="${x-1.6}" cy="${ey+2.5}" r="1" fill="#fff"/>`
-    :B&&kind==="dog"?`<ellipse cx="${x}" cy="${ey}" rx="5.4" ry="6.4" fill="#f3f5fa"/><circle cx="${x+.6}" cy="${ey+1}" r="3.9" fill="#11121b"/><circle cx="${x+1.9}" cy="${ey-1.2}" r="1.5" fill="#fff"/><circle cx="${x-.6}" cy="${ey+2.6}" r=".7" fill="#fff"/>`:`<ellipse cx="${x}" cy="${ey}" rx="5.2" ry="6.2" fill="#161822"/><circle cx="${x+1.7}" cy="${ey-2.3}" r="2.1" fill="#fff"/><circle cx="${x-1.6}" cy="${ey+2.4}" r="1" fill="#fff" opacity=".9"/>`;
-  const lc=B&&kind!=="peng"?"#e9ecf5":ink, lco=kind==="owl"?(B?"#ffd66b":"#8a6300"):lc;
-  const happy=x=>`<path d="M${x-5} ${ey+1.2} Q${x} ${ey-5} ${x+5} ${ey+1.2}" stroke="${lco}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-  const sleepy=x=>`<path d="M${x-5} ${ey-.4} Q${x} ${ey+4.2} ${x+5} ${ey-.4}" stroke="${lco}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`;
+    ?`<circle cx="${x}" cy="${ey}" r="9.4" fill="url(#ow${v})" stroke="${B?"#14151f":"#c98a18"}" stroke-width="1"/><circle cx="${x+.4}" cy="${ey+.6}" r="5.8" fill="#15161f"/><circle cx="${x+2.6}" cy="${ey-2.3}" r="2.5" fill="#fff"/><circle cx="${x-1.9}" cy="${ey+3}" r="1.2" fill="#fff"/>`
+    :lightEye?`<ellipse cx="${x}" cy="${ey}" rx="6.2" ry="7" fill="#f6f7fb"/><ellipse cx="${x+.5}" cy="${ey+.8}" rx="4.6" ry="5.2" fill="#12131c"/><circle cx="${x+2.1}" cy="${ey-1.4}" r="1.9" fill="#fff"/><circle cx="${x-1}" cy="${ey+2.9}" r=".9" fill="#fff"/>`
+    :`<ellipse cx="${x}" cy="${ey}" rx="5.8" ry="6.8" fill="#15161f"/><circle cx="${x+1.9}" cy="${ey-2.4}" r="2.4" fill="#fff"/><circle cx="${x-1.8}" cy="${ey+2.7}" r="1.1" fill="#fff" opacity=".9"/>`;
+  const lc=lightEye?"#f1f3f8":kind==="owl"?(B?"#ffcf5a":"#8a6300"):"#262a3a";
+  const happy=x=>`<path d="M${x-5.4} ${ey+1.4} Q${x} ${ey-5.4} ${x+5.4} ${ey+1.4}" stroke="${lc}" stroke-width="2.7" fill="none" stroke-linecap="round"/>`;
+  const sleepy=x=>`<path d="M${x-5.2} ${ey-.4} Q${x} ${ey+4.4} ${x+5.2} ${ey-.4}" stroke="${lc}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
   const eyeG=s=>`<g class="eyes" style="animation-delay:${blinkD}s">${s}</g>`;
   const EYES=[eyeG(op(L)+op(R)),happy(L)+happy(R),sleepy(L)+sleepy(R),eyeG(op(L))+happy(R),eyeG(op(L)+op(R)),happy(L)+happy(R)][ex];
-  const blush=(o=.6,y=ey+7.5,dx=24.5)=>`<ellipse cx="${50-dx}" cy="${y}" rx="6.2" ry="3.6" fill="url(#blush)" opacity="${o}"/><ellipse cx="${50+dx}" cy="${y}" rx="6.2" ry="3.6" fill="url(#blush)" opacity="${o}"/>`;
+  const blush=(o,y,dx,rx=7,ry=4)=>`<ellipse cx="${50-dx}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#blush)" opacity="${o}"/><ellipse cx="${50+dx}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#blush)" opacity="${o}"/>`;
+  const open=ex===1||ex===5;   // 활짝 웃는 표정이면 입을 벌림
   let back="",under="",deco="",mouth="",front="";
   if(kind==="dog"){
-    // 강아지: 머리 위쪽 양옆에서 아래로 늘어진 작은 귀 + 눈썹 점 + 작은 주둥이·코 + ω 입
-    const ear=B?"#c88c55":"#e3a96d",earD=B?"#8a5a2e":"#b97d45",earIn=B?"#a8703f":"#cf935a",tan=B?"#d9a066":"#f0c99a";
-    front=`<g class="ear-l"><path d="M31 41 C22 37 13 42 13 51 C13 59 17 64 21 63 C25 62 26 56 29 52 C32 48 35 44 31 41Z" fill="${ear}" stroke="${earD}" stroke-width="1.3"/><path d="M27 45 C21 44 17 49 17.5 55 C18 59 20 59.5 21.5 57Z" fill="${earIn}" opacity=".5"/></g>
-      <g class="ear-r"><path d="M69 41 C78 37 87 42 87 51 C87 59 83 64 79 63 C75 62 74 56 71 52 C68 48 65 44 69 41Z" fill="${ear}" stroke="${earD}" stroke-width="1.3"/><path d="M73 45 C79 44 83 49 82.5 55 C82 59 80 59.5 78.5 57Z" fill="${earIn}" opacity=".5"/></g>`;
-    under=(B?`<ellipse cx="${L}" cy="${ey-9.5}" rx="3.2" ry="2.2" fill="${tan}"/><ellipse cx="${R}" cy="${ey-9.5}" rx="3.2" ry="2.2" fill="${tan}"/>`
-      :`<ellipse cx="${R+.5}" cy="${ey-1}" rx="9.5" ry="9" fill="#f0d2ad" opacity=".85"/>`)
-      +`<ellipse cx="50" cy="${ey+9}" rx="10" ry="7" fill="${B?"#d9a066":"#fbf3e8"}"/>`+blush(B?.45:.7,ey+6.5,26);
-    const tongue=(ex===1||ex===5)?`<path class="tongue" d="M47.6 ${ey+12.6} q2.4 6.2 4.8 0Z" fill="#f2768e"/>`:"";
-    mouth=`<path d="M46.6 ${ey+5.6} Q50 ${ey+4.4} 53.4 ${ey+5.6} Q53 ${ey+8.6} 50 ${ey+9} Q47 ${ey+8.6} 46.6 ${ey+5.6}Z" fill="#1b1d29"/><ellipse cx="48.8" cy="${ey+5.9}" rx="1.3" ry=".7" fill="#fff" opacity=".75"/>
-      <path d="M45.4 ${ey+11.4} Q47.7 ${ey+13.8} 50 ${ey+11.4} Q52.3 ${ey+13.8} 54.6 ${ey+11.4}" stroke="#1b1d29" stroke-width="1.6" fill="none" stroke-linecap="round"/>`+tongue}
-  if(kind==="owl"){
-    // 부엉이: 동글동글한 깃털 뭉치 귀 + 하트 모양 얼굴판 + 큰 눈 + 작은 부리 + 배 깃털
-    const disc=B?"#5b5f80":"#ffffff",discE=B?"#7a7fa3":"#e2e7f0",tuft=top;
-    back=`<g class="ear-l"><path d="M24 47 C19 42 18 35 22 31 C24 35 27 35 29 34 C29 38 31 40 34 41 C33 44 30 46 24 47Z" fill="${tuft}" stroke="${ol}" stroke-width="1.4" stroke-linejoin="round"/></g>
-      <g class="ear-r"><path d="M76 47 C81 42 82 35 78 31 C76 35 73 35 71 34 C71 38 69 40 66 41 C67 44 70 46 76 47Z" fill="${tuft}" stroke="${ol}" stroke-width="1.4" stroke-linejoin="round"/></g>`;
-    under=`<path d="M50 53 C46 46 26 45 24 59 C23 70 34 75 42 73 C46 72 49 70 50 70 C51 70 54 72 58 73 C66 75 77 70 76 59 C74 45 54 46 50 53Z" fill="${disc}" stroke="${discE}" stroke-width="1.6"/>
-      <path d="M40 79.5 q2.4 2.4 4.8 0 M47.6 82.5 q2.4 2.4 4.8 0 M55.2 79.5 q2.4 2.4 4.8 0" stroke="${B?"#5d6283":"#c6cedc"}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-    deco=blush(B?.4:.6,ey+8.5,23);
-    mouth=`<path d="M47 ${ey+4} Q50 ${ey+2.6} 53 ${ey+4} L50 ${ey+9.2}Z" fill="#f4a338" stroke="#c97818" stroke-width=".8" stroke-linejoin="round"/>`}
+    if(B){
+      // 검은 시바: 위로 선 둥근 세모 귀(속은 크림색) + 황갈색 눈썹 점 + 흰 주둥이 + 작은 코 + ω 입
+      back=`<g class="ear-l"><path d="M16 55 C12 45 14 35 20 30 Q24 28 28 31 C33 34 37 38 41 43 Z" fill="${top}" stroke="${ol}" stroke-width="1.5" stroke-linejoin="round"/><path d="M21 47 C19 41 20 36 22 34 Q24 33 27 35 C29 37 31 39 33 42 Z" fill="#f3dcc0"/></g>
+        <g class="ear-r"><path d="M84 55 C88 45 86 35 80 30 Q76 28 72 31 C67 34 63 38 59 43 Z" fill="${top}" stroke="${ol}" stroke-width="1.5" stroke-linejoin="round"/><path d="M79 47 C81 41 80 36 78 34 Q76 33 73 35 C71 37 69 39 67 42 Z" fill="#f3dcc0"/></g>`;
+      under=`<ellipse cx="${L}" cy="${ey-10.5}" rx="3.6" ry="2.5" fill="#e3a865"/><ellipse cx="${R}" cy="${ey-10.5}" rx="3.6" ry="2.5" fill="#e3a865"/>
+        <path d="M29 79 C29 71 39 69 50 74 C61 69 71 71 71 79 C71 85 61 88 50 88 C39 88 29 85 29 79Z" fill="#f6f0e8"/>`;
+      deco=blush(.7,ey+11,23,6.4,3.6)}
+    else{
+      // 솜뭉치 비숑: 몸에 붙은 구름 귀 + 정수리 솜털 + 분홍 리본
+      const fur="#fff8ec",furE="#e2d4bf";
+      const cloud=(cx,cy,s)=>`<path d="M${cx-6*s} ${cy-8*s} a${6*s} ${6*s} 0 0 1 ${12*s} 0 a${5.5*s} ${5.5*s} 0 0 1 ${2*s} ${10*s} a${5.5*s} ${5.5*s} 0 0 1 -${4*s} ${9*s} a${5.5*s} ${5.5*s} 0 0 1 -${10*s} -${1*s} a${5.5*s} ${5.5*s} 0 0 1 -${2*s} -${10*s} a${5*s} ${5*s} 0 0 1 ${2*s} -${8*s}Z" fill="${fur}" stroke="${furE}" stroke-width="1.4" stroke-linejoin="round"/>`;
+      front=`<g class="ear-l">${cloud(15,66,1)}</g><g class="ear-r">${cloud(85,66,1)}</g>`;
+      deco=`<path d="M37 45 a6.5 6.5 0 0 1 8 -6 a7 7 0 0 1 11 0 a6.5 6.5 0 0 1 8 6 a6 6 0 0 1 -5 6 q-9 3 -17 0 a6 6 0 0 1 -5 -6Z" fill="${fur}" stroke="${furE}" stroke-width="1.3" stroke-linejoin="round"/>
+        <g transform="translate(63 42) rotate(18)"><path d="M0 0 L-7 -4.5 L-7 4.5Z M0 0 L7 -4.5 L7 4.5Z" fill="#ff7fa6" stroke="#e0547f" stroke-width="1" stroke-linejoin="round"/><circle r="2.4" fill="#ff9fbc" stroke="#e0547f" stroke-width="1"/></g>`
+        +blush(.85,ey+8.5,23,6.6,3.8)}
+    const ny=B?ey+11:ey+6.5;
+    const tongue=open?`<path class="tongue" d="M47.6 ${ny+7.4} q2.4 6.4 4.8 0Z" fill="#f2768e"/>`:"";
+    mouth=`<path d="M46.8 ${ny} Q50 ${ny-1.3} 53.2 ${ny} Q52.8 ${ny+3} 50 ${ny+3.4} Q47.2 ${ny+3} 46.8 ${ny}Z" fill="#1b1d29"/><ellipse cx="48.9" cy="${ny+.4}" rx="1.3" ry=".7" fill="#fff" opacity=".8"/>
+      <path d="M45.6 ${ny+6} Q47.8 ${ny+8.3} 50 ${ny+6} Q52.2 ${ny+8.3} 54.4 ${ny+6}" stroke="#1b1d29" stroke-width="1.6" fill="none" stroke-linecap="round"/>`+tongue}
   if(kind==="peng"){
-    // 펭귄: 3D 펭귄처럼 눈을 감싸는 흰 두 덩이 얼굴 + 작은 날개 + 노란 발. 흑 = 남색 펭귄, 백 = 하늘빛 모자의 흰 펭귄
-    const mask=B?"#f8f7f3":"#ffffff",hood=B?null:"#c3d3e6",hoodE="#9fb3cc";
-    const face=`M50 63 C48 55 42 50 35 51 C25 52 22 62 25 70 C28 78 38 83 50 83 C62 83 72 78 75 70 C78 62 75 52 65 51 C58 50 52 55 50 63Z`;
-    back=`<g class="wing-l"><path d="M12 62 C3 66 3 78 9 83 C12 78 14 71 15 64Z" fill="${B?top:hood}" stroke="${B?ol:hoodE}" stroke-width="1.4"/></g>
-      <g class="wing-r"><path d="M88 62 C97 66 97 78 91 83 C88 78 86 71 85 64Z" fill="${B?top:hood}" stroke="${B?ol:hoodE}" stroke-width="1.4"/></g>`;
-    under=(B?"":`<path d="M10 64 C10 47 28 38 50 38 C72 38 90 47 90 64 C86 58 80 54 72 52 C62 49.5 54 54 50 61 C46 54 38 49.5 28 52 C20 54 14 58 10 64Z" fill="${hood}" opacity=".95"/>`)
-      +(B?`<path d="${face}" fill="${mask}"/>`:"")+blush(.65,ey+7.5,24);
-    front=`<ellipse cx="41" cy="88.5" rx="6" ry="3" fill="#ffb02e" stroke="#d88a12" stroke-width="1"/><ellipse cx="59" cy="88.5" rx="6" ry="3" fill="#ffb02e" stroke="#d88a12" stroke-width="1"/>`;
-    mouth=`<path d="M46.4 ${ey+4.4} Q50 ${ey+2.8} 53.6 ${ey+4.4} Q52 ${ey+8.6} 50 ${ey+9} Q48 ${ey+8.6} 46.4 ${ey+4.4}Z" fill="#ffa62b" stroke="#c97d0f" stroke-width=".8"/>`}
+    const fl=B?top:"#c7cfdc",flE=B?ol:"#9eabbf";
+    back=`<g class="wing-l"><path d="M13 60 C2 62 -1 74 5 80 C9 76 12 69 15 63Z" fill="${fl}" stroke="${flE}" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <g class="wing-r"><path d="M87 60 C98 62 101 74 95 80 C91 76 88 69 85 63Z" fill="${fl}" stroke="${flE}" stroke-width="1.4" stroke-linejoin="round"/></g>`;
+    if(B){
+      // 남색 펭귄: 눈을 감싸는 하트 얼굴 + 머리 깃털 세 가닥
+      under=`<path d="M50 59 C47 51 40 47 33 48 C22 50 18 61 21 71 C25 81 37 87 50 87 C63 87 75 81 79 71 C82 61 78 50 67 48 C60 47 53 51 50 59Z" fill="#fbfaf6"/>
+        <path d="M45 40 Q46 32 50 35 Q52 29 55 36 Q58 31 59 39" stroke="#0c0d15" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
+    else{
+      // 아기 펭귄: 연회색 솜털 모자(가장자리 몽글몽글) + 흰 얼굴·배
+      under=`<path d="M10 64 C9 47 28 38 50 38 C72 38 91 47 90 64 C86 59 81 55 74 53 Q71 56 68 52 C61 50 54 53 50 58 C46 53 39 50 32 52 Q29 56 26 53 C19 55 14 59 10 64Z" fill="#c7cfdc"/>
+        <path d="M43 40 q2 -8 6 -2 q3 -7 6 1 q4 -5 4 3" fill="#c7cfdc" stroke="#9eabbf" stroke-width="1.3" stroke-linejoin="round"/>`}
+    deco=blush(.75,ey+8,23.5,6.6,3.8);
+    front=`<ellipse cx="41" cy="88.5" rx="6.2" ry="3.1" fill="#ffb02e" stroke="#d88a12" stroke-width="1"/><ellipse cx="59" cy="88.5" rx="6.2" ry="3.1" fill="#ffb02e" stroke="#d88a12" stroke-width="1"/>`;
+    mouth=open?`<path d="M46.2 ${ey+4.4} Q50 ${ey+2.8} 53.8 ${ey+4.4} L53 ${ey+7.2} Q50 ${ey+10.2} 47 ${ey+7.2}Z" fill="#ffa62b" stroke="#c97d0f" stroke-width=".8" stroke-linejoin="round"/><path d="M47.6 ${ey+6.6} Q50 ${ey+5.8} 52.4 ${ey+6.6}" stroke="#c97d0f" stroke-width=".8" fill="none"/>`
+      :`<path d="M46.4 ${ey+4.4} Q50 ${ey+2.8} 53.6 ${ey+4.4} Q52 ${ey+8.8} 50 ${ey+9.2} Q48 ${ey+8.8} 46.4 ${ey+4.4}Z" fill="#ffa62b" stroke="#c97d0f" stroke-width=".8"/>`}
+  if(kind==="owl"){
+    // 부엉이: 짧은 뿔깃 + 하트 얼굴판 + 아주 큰 눈 + 접은 날개 + 배 깃털 + 작은 발
+    const disc=B?"#454a6e":"#ffffff",discE=B?"#6c7198":"#dfe4ee",wing=B?"#2a2d45":"#e9edf4",wingE=B?"#000":"#b8c1d0",feat=B?"#6b7096":"#b9c2d2";
+    back=`<g class="ear-l"><path d="M22 47 C18 41 18 33 21 28 C24 32 28 34 32 35 C31 39 33 42 37 43 C34 46 29 48 22 47Z" fill="${top}" stroke="${ol}" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <g class="ear-r"><path d="M78 47 C82 41 82 33 79 28 C76 32 72 34 68 35 C69 39 67 42 63 43 C66 46 71 48 78 47Z" fill="${top}" stroke="${ol}" stroke-width="1.4" stroke-linejoin="round"/></g>`;
+    under=`<path d="M50 53 C46 45 24 44 22 59 C21 71 33 77 42 75 C46 74 49 72 50 72 C51 72 54 74 58 75 C67 77 79 71 78 59 C76 44 54 45 50 53Z" fill="${disc}" stroke="${discE}" stroke-width="1.6"/>
+      <path d="M41 81 q2.3 2.3 4.6 0 M47.7 84 q2.3 2.3 4.6 0 M54.4 81 q2.3 2.3 4.6 0" stroke="${feat}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`
+      +(B?"":`<path d="M17 73 l2 1.6 l2 -1.6 M24 80 l2 1.6 l2 -1.6 M79 73 l2 1.6 l2 -1.6 M72 80 l2 1.6 l2 -1.6 M33 44 l2 1.4 l2 -1.4 M63 44 l2 1.4 l2 -1.4" stroke="#aeb7c8" stroke-width="1.3" fill="none" stroke-linecap="round"/>`);
+    deco=blush(B?.5:.7,ey+10,24,6.4,3.6)
+      +`<path d="M12 64 C9 72 12 81 20 85 C19 79 19 72 16 66Z" fill="${wing}" stroke="${wingE}" stroke-width="1.3" stroke-linejoin="round"/><path d="M88 64 C91 72 88 81 80 85 C81 79 81 72 84 66Z" fill="${wing}" stroke="${wingE}" stroke-width="1.3" stroke-linejoin="round"/>`;
+    front=`<path d="M40 88 q1.6 2.6 3.2 0 q1.6 2.6 3.2 0 M53.6 88 q1.6 2.6 3.2 0 q1.6 2.6 3.2 0" stroke="#e8902a" stroke-width="1.8" fill="#f4a338" stroke-linecap="round" stroke-linejoin="round"/>`;
+    mouth=`<path d="M47 ${ey+5} Q50 ${ey+3.4} 53 ${ey+5} L50 ${ey+10.2}Z" fill="#f4a338" stroke="#c97818" stroke-width=".8" stroke-linejoin="round"/>`}
   const g=`${back}<ellipse cx="50" cy="73" rx="41" ry="17" fill="${side}" stroke="${ol}" stroke-width="1.6"/><ellipse cx="50" cy="63" rx="41" ry="25" fill="${top}" stroke="${ol}" stroke-width="1.4"/>
     <path d="M11 68 Q50 96 89 68" stroke="url(#nkRim)" stroke-width="2" fill="none" opacity="${B?.55:.35}"/>
-    <ellipse cx="32" cy="48" rx="12" ry="5" fill="#fff" opacity="${B?.28:.75}" transform="rotate(-18 32 48)"/><ellipse cx="44.5" cy="42.5" rx="3" ry="1.6" fill="#fff" opacity="${B?.4:.9}"/>
+    <ellipse cx="30" cy="49" rx="10" ry="4.4" fill="#fff" opacity="${B?.26:.7}" transform="rotate(-20 30 49)"/>
     ${under}${EYES}${deco}${mouth}${front}`;
   return `<svg class="sl ch2 stonec ${kind}" viewBox="0 0 100 100" aria-hidden="true"><ellipse class="shd" cx="50" cy="89" rx="38" ry="6.5"/><g class="body" style="animation-delay:${d}s">${g}</g></svg>`}
 function slimeSVG(v,i,o){
@@ -961,13 +1069,13 @@ function stone(v,i){const k=SKINS.find(x=>x.id===S.skin)||SKINS[0];
 
 // 단계가 오를수록 임무가 늘어남
 // 난이도: 1=하(삼각형), 2=중(하노이·개구리), 3=최상(흑백 교대). 쉬운 게임일수록 해법 임무가 가볍고 코인 보상도 적음
-const DIFF={stone:3,hanoi:2,frog:2,tri:1},DCOIN={1:4,2:8,3:15},DNAME={1:"하",2:"중",3:"최상"};
+const DIFF={stone:3,hanoi:2,frog:2,tri:1,lamp:2},DCOIN={1:4,2:8,3:15},DNAME={1:"하",2:"중",3:"최상"};
 const reward=(d,lv,used,first)=>{let g=Math.round(DCOIN[d]*lv*(used?.25:1));if(first)g*=2;return Math.max(used?2:4,g)};
 function missions(n,d=3){
   const m=[], ads=d===1?(n<=8?1:2):d===2?(n<=4?1:n<=6?2:3):(n<=4?1:n<=6?2:n<=8?3:4);
   for(let i=0;i<ads;i++)m.push({k:"ad",t:`광고 시청 ${i+1}/${ads}`});
   if(d>=2&&n>=7)m.push({k:"try",need:d===3&&n>=9?5:3,t:`이 단계에 ${d===3&&n>=9?5:3}번 도전하기`});
-  if(d===3&&n>=9)m.push({k:"share",t:"친구에게 퍼즐 공유하기 (링크 복사)"});
+  if(d===3&&n>=9)m.push({k:"share",t:"친구에게 퍼즐 공유하기"});
   if(d===3&&n>=10||d===2&&n>=9)m.push({k:"pay",t:`코인 ${PAY_COST}개 내기`});
   return m;
 }
@@ -978,6 +1086,17 @@ try{const r=localStorage.getItem("stonePuzzle");if(r)S=Object.assign(S,JSON.pars
 if(!S.owned.includes("slime")){S.owned.push("slime");if(S.skin==="classic")S.skin="slime"}
 if(S.owned.includes("slimecat")){S.owned=S.owned.filter(x=>x!=="slimecat");if(!S.owned.includes("cat"))S.owned.push("cat");if(S.skin==="slimecat")S.skin="cat"}
 const save=()=>{try{localStorage.setItem("stonePuzzle",JSON.stringify(S))}catch(e){}};
+// 별 합계: 모든 게임의 단계별 최고 별을 더함
+const starSum=()=>[S.stars,(S.h||{}).stars||{},(S.t||{}).stars||{},(S.f||{}).stars||{},(S.l||{}).stars||{}].reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);
+// 공유: 휴대폰 공유창이 있으면 그걸로, 없으면 글과 게임 주소를 함께 복사 (친구가 링크를 눌러 바로 할 수 있게)
+const SHARE_URL=/^https:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)&&!window.Capacitor?location.origin+location.pathname.replace(/index\.html$/,""):"https://ddt230777-art.github.io/cross-puzzle/";
+function shareText(t,done){const msg=t+"\n"+SHARE_URL;
+  const copy=()=>(navigator.clipboard?navigator.clipboard.writeText(msg):Promise.reject()).then(()=>toast("문구와 게임 주소를 복사했어요. 친구에게 붙여넣어 보내세요.")).catch(()=>toast("복사가 안 돼서 임무만 완료했어요."));
+  const p=navigator.share?navigator.share({title:"교차퍼즐",text:t,url:SHARE_URL}).catch(e=>e&&e.name==="AbortError"?Promise.reject(e):copy()):copy();
+  p.then(()=>done&&done(),()=>{})}
+function toast(t){let el=$("toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2600)}
+// 마지막 단계를 깨면 축하 한 줄을 더함
+const ALLCLEAR=name=>`<p class="allclear">${name} 모든 단계를 깼어요!</p>`;
 
 let undoN=0,mvN=0,n=Math.min(S.unlocked,NS[NS.length-1]),cells=[],hist=[],sel=null,demo=null,over=false,intro=null,introId=0;
 
@@ -1019,7 +1138,7 @@ function render(){
   $("lvTitle").textContent=`${NS.indexOf(n)+1}단계 · 돌 ${n}쌍`;
   $("tries").textContent=S.tries[n]||0;
   $("coins").textContent=S.coins;
-  $("starTotal").textContent=[S.stars,(S.h||{}).stars||{},(S.t||{}).stars||{},(S.f||{}).stars||{}].reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);
+  $("starTotal").textContent=starSum();
   $("undo").disabled=!hist.length||over||!!demo||!!intro;$("hintBtn").disabled=!!intro;
   $("hintBtn").querySelector("span").textContent=S.solOpen[n]?"해법 다시":"해법 보기";$("hintBtn").classList.toggle("open",!!S.solOpen[n]);
   $("levels").innerHTML=NS.map((k,i)=>{
@@ -1071,17 +1190,17 @@ function win(){
   <p style="text-align:center"><span class="chip" style="display:inline-flex"><span class="coin"></span>+${gain}</span></p>
   <p class="sub" style="text-align:center">${used?"해법을 본 클리어는 별 1개, 보상이 줄어요.":mvN<=n?`최소 ${n}번 만에 완벽하게 풀었어요!`:`${mvN}번 이동 · 최소 ${n}번이면 별 3개, ${starCut(n)}번 안이면 별 2개`}${first?" 첫 클리어 2배!":""}</p>
   <button class="adbtn" data-x="dbl" data-g="${gain}">▶ 광고 보고 +${gain} 더 받기</button>
-  <div class="row"><button data-x="close">닫기</button>${last?"":`<button class="pri" data-x="next">다음 단계</button>`}</div>`);
+  ${last?ALLCLEAR("흑백 교대 퍼즐"):""}<div class="row"><button data-x="close">닫기</button>${last?"":`<button class="pri" data-x="next">다음 단계</button>`}</div>`);
 }
 
 // 겹침창
 // 해법 창은 판을 가리지 않도록 화면 아래에 작게 붙는 '도크'로 띄움 (뒤 화면은 어둡게 하지 않음, 접기·흐리게 가능)
 let dockMin=false,dockFade=false;
-function open(h){const dock=/data-x="(play|h-step|t-step|f-step)"/.test(h);
+function open(h){const dock=/data-x="(play|h-step|t-step|f-step|l-step)"/.test(h);
   $("ov").classList.toggle("dock",dock);
   if(dock)h=`<div class="docktool"><button data-x="dockfade" aria-pressed="${dockFade}">${dockFade?"선명하게":"흐리게"}</button><button data-x="dockmin">${dockMin?"펼치기":"접기"}</button></div>`+h;
   $("card").innerHTML=h;$("card").classList.toggle("min",dock&&dockMin);$("card").classList.toggle("fade",dock&&dockFade);$("ov").classList.add("on");
-  if(dock){const bd=document.querySelector(".app>div:not([hidden]) .board,.app>div:not([hidden]) .hboard,.app>div:not([hidden]) .tscroll,.app>div:not([hidden]) .fscroll");
+  if(dock){const bd=document.querySelector(".app>div:not([hidden]) .board,.app>div:not([hidden]) .hboard,.app>div:not([hidden]) .tscroll,.app>div:not([hidden]) .fscroll,.app>div:not([hidden]) .lboard");
     if(bd){const y=bd.getBoundingClientRect().top+window.scrollY-74;if(Math.abs(window.scrollY-y)>8)window.scrollTo({top:y,behavior:"smooth"})}}
   if($("card").querySelector(".reward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const C=["#ffd43b","#ff6b6b","#4dabf7","#51cf66","#ff922b","#f783ac"];
     for(let i=0;i<46;i++){const c=document.createElement("i");c.className="cf";c.style.left=Math.random()*100+"vw";c.style.background=C[i%C.length];c.style.animationDelay=Math.random()*.35+"s";c.style.setProperty("--r",(Math.random()*720-360)+"deg");c.style.setProperty("--dx",(Math.random()*120-60)+"px");$("ov").appendChild(c);setTimeout(()=>c.remove(),2300)}}$("card").querySelector("button")?.focus()}
@@ -1095,6 +1214,7 @@ $("ov").addEventListener("click",e=>{
   if(x&&x.startsWith("h-"))return hAct(x,k);
   if(x&&x.startsWith("t-"))return tAct(x,k);
   if(x&&x.startsWith("f-"))return fAct(x,k);
+  if(x&&x.startsWith("l-"))return lAct(x,k);
   if(x==="close")close();
   if(x==="dockmin"){dockMin=!dockMin;$("card").classList.toggle("min",dockMin);b.textContent=dockMin?"펼치기":"접기";return}
   if(x==="dockfade"){dockFade=!dockFade;$("card").classList.toggle("fade",dockFade);b.textContent=dockFade?"선명하게":"흐리게";return}
@@ -1102,7 +1222,7 @@ $("ov").addEventListener("click",e=>{
   if(x==="ad")playAd(k);
   if(x==="skip"){if(S.coins<SKIP_COST)return;S.coins-=SKIP_COST;markDone(k)}
   if(x==="share"){const t=`흑백 교대 퍼즐 ${n}쌍을 ${n}수 만에 풀 수 있을까? 도전해봐!`;
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>markDone(k)).catch(()=>{markDone(k)})}
+    shareText(t,()=>markDone(k))}
   if(x==="pay"){if(S.coins<PAY_COST)return;S.coins-=PAY_COST;markDone(k)}
   if(x==="unlock"){S.solOpen[n]=true;S.usedSol[n]=true;save();showSol()}
   if(x==="play")stepDemo();
@@ -1121,7 +1241,7 @@ function hint(){
   <ul class="mis">${m.map((x,i)=>{const d=p.includes(i);let btn="";
     if(!d){if(x.k==="ad")btn=`<button data-x="ad" data-k="${i}">보기</button><button data-x="skip" data-k="${i}" ${S.coins<SKIP_COST?"disabled":""} title="코인으로 건너뛰기">${SKIP_COST}코인</button>`;
       if(x.k==="try")btn=`<small>${tries}/${x.need}</small>`;
-      if(x.k==="share")btn=`<button data-x="share" data-k="${i}">복사</button>`;
+      if(x.k==="share")btn=`<button data-x="share" data-k="${i}">공유</button>`;
       if(x.k==="pay")btn=`<button data-x="pay" data-k="${i}" ${S.coins<PAY_COST?"disabled":""}>내기</button>`}
     return `<li class="${d?"done":""}"><span>${d?"✔ ":""}${x.t}</span>${btn}</li>`}).join("")}</ul>
   <p class="sub" style="font-size:13px">해법을 보고 풀면 별 1개, 보상은 줄어들어요.</p>
@@ -1217,7 +1337,7 @@ const JUMP_MS=620;
 function flyPair(from,to,done){
   const bd=$("board"),q=k=>bd.querySelector(`.cell[data-i="${k}"]`),f=[from,nx(from)],t=[to,nx(to)],vals=f.map(k=>cells[k]);
   const commit=()=>{cells[f[0]]=cells[f[1]]=".";cells[t[0]]=vals[0];cells[t[1]]=vals[1]};
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!G){commit();plop();done();return}
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!G||!bd.offsetParent||!q(f[0])||!q(f[0]).style.left){commit();plop();done();return}
   f.forEach((k,j)=>{const el=q(k),te=q(t[j]),g=document.createElement("div");g.className="fly jump";g.style.left=el.style.left;g.style.top=el.style.top;g.innerHTML=stone(vals[j],k);
     el.querySelector(".st")?.style.setProperty("visibility","hidden");bd.appendChild(g);
     const dx=parseFloat(te.style.left)-parseFloat(el.style.left),dy=parseFloat(te.style.top)-parseFloat(el.style.top),H=G.c*.85+Math.hypot(dx,dy)*.25;
@@ -1273,7 +1393,7 @@ function hRender(drop){
   $("hLevels").innerHTML=HN.map((k,i)=>{const lock=k>H.unlocked,st=H.stars[k]||0;
     return `<button class="lv${k===hn?" cur":""}" data-n="${k}" ${lock?"disabled":""}><b>${lock?"🔒":i+1}</b><small>고리 ${k}개 · ${hMin(k)}번</small><span class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</span></button>`}).join("");
   $("coins").textContent=S.coins;
-  $("starTotal").textContent=[S.stars,(S.h||{}).stars||{},(S.t||{}).stars||{},(S.f||{}).stars||{}].reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);
+  $("starTotal").textContent=starSum();
 }
 const hSay=t=>$("hMsg").textContent=t;
 $("pegs").addEventListener("click",e=>{const pg=e.target.closest(".peg");if(hIntro){hFinishIntro();return}if(pg)hClick(+pg.dataset.p)});
@@ -1307,7 +1427,7 @@ function hWin(){
   <p style="text-align:center"><span class="chip" style="display:inline-flex"><span class="coin"></span>+${gain}</span></p>
   <p class="sub" style="text-align:center">${m}번 이동 · 최소 ${hMin(hn)}번${used?" · 해법을 봐서 별 1개":m<=hMin(hn)?" · 완벽해요!":""}${first?" · 첫 클리어 2배!":""}</p>
   <button class="adbtn" data-x="dbl" data-g="${gain}">▶ 광고 보고 +${gain} 더 받기</button>
-  <div class="row"><button data-x="close">닫기</button>${i<HN.length-1?`<button class="pri" data-x="h-next">다음 단계</button>`:""}</div>`);
+  ${i<HN.length-1?"":ALLCLEAR("하노이의 탑")}<div class="row"><button data-x="close">닫기</button>${i<HN.length-1?`<button class="pri" data-x="h-next">다음 단계</button>`:""}</div>`);
 }
 // 시작 연출: 큰 고리부터 하나씩 A 기둥에 떨어짐
 function hPlayIntro(){
@@ -1330,7 +1450,7 @@ function hHintOpen(){
   <ul class="mis">${m.map((x,i)=>{const d=p.includes(i);let btn="";
     if(!d){if(x.k==="ad")btn=`<button data-x="h-ad" data-k="${i}">보기</button><button data-x="h-skip" data-k="${i}" ${S.coins<SKIP_COST?"disabled":""}>${SKIP_COST}코인</button>`;
       if(x.k==="try")btn=`<small>${tries}/${x.need}</small>`;
-      if(x.k==="share")btn=`<button data-x="h-share" data-k="${i}">복사</button>`;
+      if(x.k==="share")btn=`<button data-x="h-share" data-k="${i}">공유</button>`;
       if(x.k==="pay")btn=`<button data-x="h-pay" data-k="${i}" ${S.coins<PAY_COST?"disabled":""}>내기</button>`}
     return `<li class="${d?"done":""}"><span>${d?"✔ ":""}${x.t}</span>${btn}</li>`}).join("")}</ul>
   <p class="sub" style="font-size:13px">해법을 보고 풀면 별 1개, 보상은 줄어들어요.</p>
@@ -1359,22 +1479,30 @@ function hAct(x,k){
   if(x==="h-next"){const i=HN.indexOf(hn);hn=HN[i+1];hPlayIntro()}
   if(x==="h-ad")playAd(k,hMark);
   if(x==="h-skip"){if(S.coins<SKIP_COST)return;S.coins-=SKIP_COST;hMark(k)}
-  if(x==="h-share"){const t=`하노이의 탑 고리 ${hn}개를 ${hMin(hn)}번 만에 옮길 수 있을까? 도전해봐!`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>hMark(k)).catch(()=>hMark(k))}
+  if(x==="h-share"){const t=`하노이의 탑 고리 ${hn}개를 ${hMin(hn)}번 만에 옮길 수 있을까? 도전해봐!`;shareText(t,()=>hMark(k))}
   if(x==="h-pay"){if(S.coins<PAY_COST)return;S.coins-=PAY_COST;hMark(k)}
   if(x==="h-unlock"){H.solOpen[hn]=true;H.usedSol[hn]=true;save();hShowSol()}
   if(x==="h-step")hStep();
   if(x==="h-auto")hAuto();
 }
 // 모드 전환
-const MT={home:["교차퍼즐",""],stone:["흑백 교대 퍼즐","붙은 돌 2개를 함께 옮겨 흑·백을 번갈아 붙이세요. 적게 옮길수록 별이 많아요. 옮길 때는 돌을 1개 이상 건너뛰어야 해요."],hanoi:["하노이의 탑","고리를 하나씩 옮겨 목표 기둥에 쌓으세요. 큰 고리는 작은 고리 위에 못 올려요."],tri:["삼각형 뒤집기","▲ 모양으로 놓인 구슬을 최소한만 옮겨 ▼ 모양으로 뒤집으세요."],frog:["개구리 뛰어넘기","흰돌과 검은돌의 자리를 완전히 바꾸세요. 한 칸 전진 또는 상대 돌 하나 뛰어넘기, 뒤로는 못 가요."]};
+const MT={home:["교차퍼즐",""],stone:["흑백 교대 퍼즐","붙은 돌 2개를 함께 옮겨 흑·백을 번갈아 붙이세요. 적게 옮길수록 별이 많아요. 옮길 때는 돌을 1개 이상 건너뛰어야 해요."],hanoi:["하노이의 탑","고리를 하나씩 옮겨 목표 기둥에 쌓으세요. 큰 고리는 작은 고리 위에 못 올려요."],tri:["삼각형 뒤집기","▲ 모양으로 놓인 구슬을 최소한만 옮겨 ▼ 모양으로 뒤집으세요."],frog:["개구리 뛰어넘기","흰돌과 검은돌의 자리를 완전히 바꾸세요. 한 칸 전진 또는 상대 돌 하나 뛰어넘기, 뒤로는 못 가요."],lamp:["등불 켜기","등불을 누르면 그 등불과 위·아래·양옆 등불이 켜지거나 꺼져요. 모든 등불을 켜세요."]};
 const PAWSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ff8fab"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.4"/><circle cx="5.6" cy="10" r="2.2"/><circle cx="9.4" cy="6.4" r="2.2"/><circle cx="14.6" cy="6.4" r="2.2"/><circle cx="18.4" cy="10" r="2.2"/></g></svg>';
 // 3D 화면은 그 게임에 처음 들어갈 때만 준비함 (휴대폰에서 시작 부담을 줄이려고)
 function mount3(m){if(m==="hanoi"&&!H3on&&window.H3&&window.H3.ok)mountH3();if(m==="frog"&&!F3on&&window.F3&&window.F3.ok)mountF3()}
-function setMode(m){mode=m;mount3(m);closeSheets();$("mTitle").classList.toggle("long",MT[m][0].length>7);$("mTitle").innerHTML=m==="home"?"":`<img class="ht" src="assets/head-${m}.svg" alt="${MT[m][0]}">`;document.body.dataset.mode=m;$("mSub").textContent=MT[m][1];$("mSub").hidden=m==="home";$("home").hidden=m!=="home";$("homeBtn").style.visibility=m==="home"?"hidden":"visible";$("modeStone").hidden=m!=="stone";$("modeHanoi").hidden=m!=="hanoi";$("modeTri").hidden=m!=="tri";$("modeFrog").hidden=m!=="frog";
+// 다른 화면으로 가면 진행 중이던 시작 연출을 조용히 멈춤 (보이지 않는 판에서 소리·애니메이션이 계속 돌지 않게)
+function stopIntros(m){
+  if(m!=="stone"&&intro){intro=null;start();render()}
+  if(m!=="hanoi"&&hIntro){hIntro=null;hStart();hRender()}
+  if(m!=="tri"&&tIntro){tIntro=null;tStart();tRender()}
+  if(m!=="frog"&&fIntro){fIntro=null;fStart();fRender()}
+  if(m!=="lamp"&&lIntro){lIntro=null;lStart();lRender()}}
+function setMode(m){stopIntros(m);mode=m;mount3(m);closeSheets();$("mTitle").classList.toggle("long",MT[m][0].length>7);$("mTitle").innerHTML=m==="home"?"":`<img class="ht" src="assets/head-${m}.svg" alt="${MT[m][0]}">`;document.body.dataset.mode=m;$("mSub").textContent=MT[m][1];$("mSub").hidden=m==="home";$("home").hidden=m!=="home";$("homeBtn").style.visibility=m==="home"?"hidden":"visible";$("modeStone").hidden=m!=="stone";$("modeHanoi").hidden=m!=="hanoi";$("modeTri").hidden=m!=="tri";$("modeFrog").hidden=m!=="frog";$("modeLamp").hidden=m!=="lamp";
   $("tabStone").setAttribute("aria-selected",m==="stone");$("tabHanoi").setAttribute("aria-selected",m==="hanoi");$("tabTri").setAttribute("aria-selected",m==="tri");
   if(m!=="home")try{localStorage.setItem("puzzleMode",m)}catch(e){}
+  if(m!=="home"&&!(history.state&&history.state.cp==="game"))try{history.pushState({cp:"game"},"")}catch(e){}
   window.scrollTo(0,0);
-  if(m==="hanoi"){hPlayIntro()}else if(m==="tri"){tPlayIntro()}else if(m==="frog"){fPlayIntro()}else if(m==="stone"){layout()}else{renderHome()}}
+  if(m==="hanoi"){hPlayIntro()}else if(m==="lamp"){if(!L.seen){L.seen=1;save()}lPlayIntro()}else if(m==="tri"){tPlayIntro()}else if(m==="frog"){fPlayIntro()}else if(m==="stone"){layout()}else{renderHome()}}
 function renderHome(){
   const P=(done,tot,cur,id)=>{const d=Object.keys(done).length;$("p"+id).textContent=`레벨 ${cur}`;$("c"+id).textContent=`${d}/${tot}`;$("b"+id).style.width=Math.round(d/tot*100)+"%"};
   if(!$("mascotL").firstChild){$("mascotL").innerHTML=stoneChar("cat","B",0);$("mascotR").innerHTML=stoneChar("cat","W",2)}
@@ -1382,6 +1510,7 @@ function renderHome(){
   P(H.done,HN.length,HN.indexOf(Math.min(H.unlocked,8))+1,"Hanoi");
   P(T.done,TK.length,TK.indexOf(Math.min(T.unlocked,13))+1,"Tri");
   P(F.done,FK.length,FK.indexOf(Math.min(F.unlocked,8))+1,"Frog");
+  P(L.done,LV.length,Math.min(L.unlocked,LV.length),"Lamp");$("newLamp").hidden=!!L.seen;
   $("coins").textContent=S.coins;
 }
 function goGame(m){
@@ -1389,6 +1518,7 @@ function goGame(m){
   if(m==="hanoi"){hn=Math.min(H.unlocked,8);setMode("hanoi")}
   if(m==="tri"){tk=Math.min(T.unlocked,13);setMode("tri")}
   if(m==="frog"){fk=Math.min(F.unlocked,8);setMode("frog")}
+  if(m==="lamp"){lk=Math.min(L.unlocked,LV.length);setMode("lamp")}
 }
 function closeSheets(){document.querySelectorAll(".sheet.on").forEach(x=>x.classList.remove("on"))}
 document.addEventListener("click",e=>{
@@ -1398,7 +1528,13 @@ document.addEventListener("click",e=>{
 });
 // 레벨을 고르면 시트를 닫음: 목록이 다시 그려지기 전에 잡도록 캡처 단계에서 확인
 document.addEventListener("click",e=>{const lv=e.target.closest(".sheet .lv");if(lv&&!lv.disabled)setTimeout(closeSheets,0)},true);
-$("homeBtn").onclick=()=>{sfx("click");setMode("home")};
+$("homeBtn").onclick=()=>{sfx("click");if(history.state&&history.state.cp==="game")history.back();else setMode("home")};
+// 뒤로가기(휴대폰 뒤로 버튼·브라우저 뒤로): 창이 열려 있으면 창만 닫고, 게임 중이면 홈으로 (앱이 바로 꺼지지 않게)
+function goBack(){const pop=$("ov").classList.contains("on")||document.querySelector(".sheet.on");
+  if(pop){close();closeSheets();return true}if(mode!=="home"){setMode("home");return true}return false}
+addEventListener("popstate",()=>{const pop=$("ov").classList.contains("on")||document.querySelector(".sheet.on");goBack();
+  if(pop&&mode!=="home")try{history.pushState({cp:"game"},"")}catch(e){}});
+try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>{if(!goBack())A.exitApp()})}catch(e){}
 $("shopHome").onclick=()=>shop();
 $("tabStone").onclick=()=>{if(mode!=="stone"){setMode("stone");playIntro()}};
 $("tabHanoi").onclick=()=>{if(mode!=="hanoi")setMode("hanoi")};
@@ -1436,7 +1572,7 @@ function tBest(){const inGrid=new Set(tPts.map(p=>key(p[0],p[1])));let best=null
   const D=new Set(best.D);return{from:[...tSet].filter(s=>!D.has(s)),to:best.D.filter(s=>!tSet.has(s))}}
 function tLayout(){
   const b=$("tboard"),box=b.parentElement.clientWidth;if(!box)return;const cols=tk+2,rows=tk+1+tExtra(tk);
-  const u=Math.max(30,Math.min(70,box/(cols+1.2))),W=Math.max(box,u*(cols+1.2)),H=(rows-1)*u*.866+u*1.6;
+  const avail=Math.max(250,innerHeight-370),u=Math.max(30,Math.min(70,box/(cols+1.2),avail/((rows-1)*.866+1.6))),W=Math.max(box,u*(cols+1.2)),H=(rows-1)*u*.866+u*1.6;
   b.style.width=W+"px";b.style.height=H+"px";b.style.setProperty("--u",u+"px");
   b.querySelectorAll(".tpt").forEach(el=>{const [r,x]=unkey(el.dataset.k);el.style.left=(W/2+x*u/2)+"px";el.style.top=(u*.8+(r+1)*u*.866)+"px"})}
 const tro=new ResizeObserver(()=>tLayout());tro.observe($("tboard").parentElement);
@@ -1452,7 +1588,7 @@ function tRender(drop){
   $("tLevels").innerHTML=TK.map((k,i)=>{const lock=k>T.unlocked,st=T.stars[k]||0;
     return `<button class="lv${k===tk?" cur":""}" data-n="${k}" ${lock?"disabled":""}><b>${lock?"🔒":i+1}</b><small>구슬 ${tN(k)}개 · ${tMinOf(k)}번</small><span class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</span></button>`}).join("");
   $("coins").textContent=S.coins;
-  $("starTotal").textContent=[S.stars,(S.h||{}).stars||{},(S.t||{}).stars||{},(S.f||{}).stars||{}].reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);
+  $("starTotal").textContent=starSum();
 }
 const tSay=t=>$("tMsg").textContent=t;
 $("tboard").addEventListener("click",e=>{
@@ -1478,7 +1614,7 @@ function tWin(){
   <p style="text-align:center"><span class="chip" style="display:inline-flex"><span class="coin"></span>+${gain}</span></p>
   <p class="sub" style="text-align:center">${m}번 이동 · 최소 ${mn}번${used?" · 해법을 봐서 별 1개":m<=mn?" · 완벽해요!":""}${first?" · 첫 클리어 2배!":""}</p>
   <button class="adbtn" data-x="dbl" data-g="${gain}">▶ 광고 보고 +${gain} 더 받기</button>
-  <div class="row"><button data-x="close">닫기</button>${i<TK.length-1?`<button class="pri" data-x="t-next">다음 단계</button>`:""}</div>`);
+  ${i<TK.length-1?"":ALLCLEAR("삼각형 뒤집기")}<div class="row"><button data-x="close">닫기</button>${i<TK.length-1?`<button class="pri" data-x="t-next">다음 단계</button>`:""}</div>`);
 }
 function tPlayIntro(){
   close();tDemo=null;tStart();const all=upTri(tk);tSet=new Set();const id={};tIntro=id;tRender();tSay("구슬을 놓는 중… 판을 누르면 건너뛰어요.");
@@ -1499,7 +1635,7 @@ function tHintOpen(){
   <ul class="mis">${m.map((x,i)=>{const d=p.includes(i);let btn="";
     if(!d){if(x.k==="ad")btn=`<button data-x="t-ad" data-k="${i}">보기</button><button data-x="t-skip" data-k="${i}" ${S.coins<SKIP_COST?"disabled":""}>${SKIP_COST}코인</button>`;
       if(x.k==="try")btn=`<small>${tries}/${x.need}</small>`;
-      if(x.k==="share")btn=`<button data-x="t-share" data-k="${i}">복사</button>`;
+      if(x.k==="share")btn=`<button data-x="t-share" data-k="${i}">공유</button>`;
       if(x.k==="pay")btn=`<button data-x="t-pay" data-k="${i}" ${S.coins<PAY_COST?"disabled":""}>내기</button>`}
     return `<li class="${d?"done":""}"><span>${d?"✔ ":""}${x.t}</span>${btn}</li>`}).join("")}</ul>
   <p class="sub" style="font-size:13px">해법을 보고 풀면 별 1개, 보상은 줄어들어요.</p>
@@ -1523,7 +1659,7 @@ function tAct(x,k){
   if(x==="t-next"){const i=TK.indexOf(tk);tk=TK[i+1];tPlayIntro()}
   if(x==="t-ad")playAd(k,tMark);
   if(x==="t-skip"){if(S.coins<SKIP_COST)return;S.coins-=SKIP_COST;tMark(k)}
-  if(x==="t-share"){const t=`구슬 ${tN(tk)}개 삼각형을 ${tMinOf(tk)}번 만에 뒤집을 수 있을까? 도전해봐!`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>tMark(k)).catch(()=>tMark(k))}
+  if(x==="t-share"){const t=`구슬 ${tN(tk)}개 삼각형을 ${tMinOf(tk)}번 만에 뒤집을 수 있을까? 도전해봐!`;shareText(t,()=>tMark(k))}
   if(x==="t-pay"){if(S.coins<PAY_COST)return;S.coins-=PAY_COST;tMark(k)}
   if(x==="t-unlock"){T.solOpen[tk]=true;T.usedSol[tk]=true;save();tShowSol()}
   if(x==="t-step")tStep();
@@ -1572,7 +1708,7 @@ function fRender(hop){
   $("fLevels").innerHTML=FK.map((k,i)=>{const lock=k>F.unlocked,st=F.stars[k]||0;
     return `<button class="lv${k===fk?" cur":""}" data-n="${k}" ${lock?"disabled":""}><b>${lock?"🔒":i+1}</b><small>돌 ${k}쌍 · ${fMin(k)}번</small><span class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</span></button>`}).join("");
   $("coins").textContent=S.coins;
-  $("starTotal").textContent=[S.stars,(S.h||{}).stars||{},(S.t||{}).stars||{},F.stars].reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);
+  $("starTotal").textContent=starSum();
 }
 const fSay=t=>$("fMsg").textContent=t;
 $("fboard").addEventListener("click",e=>{if(fIntro){fFinishIntro();return}const pd=e.target.closest(".fpad");if(pd)fClick(+pd.dataset.i)});
@@ -1611,7 +1747,7 @@ function fResult(stars,gain,used,first,i){
   <p style="text-align:center"><span class="chip" style="display:inline-flex"><span class="coin"></span>+${gain}</span></p>
   <p class="sub" style="text-align:center">${fHist.length}번 만에 성공${used?" · 해법을 봐서 별 1개":fUndoN?` · 무르기 ${fUndoN}번 (무르기 없이 풀면 별 3개)`:" · 막히지 않고 완주!"}${first?" · 첫 클리어 2배!":""}</p>
   <button class="adbtn" data-x="dbl" data-g="${gain}">▶ 광고 보고 +${gain} 더 받기</button>
-  <div class="row"><button data-x="close">닫기</button>${i<FK.length-1?`<button class="pri" data-x="f-next">다음 단계</button>`:""}</div>`);
+  ${i<FK.length-1?"":ALLCLEAR("개구리 뛰어넘기")}<div class="row"><button data-x="close">닫기</button>${i<FK.length-1?`<button class="pri" data-x="f-next">다음 단계</button>`:""}</div>`);
 }
 function fPlayIntro(){
   close();fStopDemo();fStart();const full=fc.slice();fc=fc.map(()=>".");const id={};fIntro=id;fRender();fSay(F3on?FC().intro:"돌이 연잎에 올라가는 중… 판을 누르면 건너뛰어요.");
@@ -1633,7 +1769,7 @@ function fHintOpen(){
   <ul class="mis">${m.map((x,i)=>{const d=p.includes(i);let btn="";
     if(!d){if(x.k==="ad")btn=`<button data-x="f-ad" data-k="${i}">보기</button><button data-x="f-skip" data-k="${i}" ${S.coins<SKIP_COST?"disabled":""}>${SKIP_COST}코인</button>`;
       if(x.k==="try")btn=`<small>${tries}/${x.need}</small>`;
-      if(x.k==="share")btn=`<button data-x="f-share" data-k="${i}">복사</button>`;
+      if(x.k==="share")btn=`<button data-x="f-share" data-k="${i}">공유</button>`;
       if(x.k==="pay")btn=`<button data-x="f-pay" data-k="${i}" ${S.coins<PAY_COST?"disabled":""}>내기</button>`}
     return `<li class="${d?"done":""}"><span>${d?"✔ ":""}${x.t}</span>${btn}</li>`}).join("")}</ul>
   <p class="sub" style="font-size:13px">해법을 보고 풀면 별 1개, 보상은 줄어들어요.</p>
@@ -1660,7 +1796,7 @@ function fAct(x,k){
   if(x==="f-next"){const i=FK.indexOf(fk);fk=FK[i+1];fPlayIntro()}
   if(x==="f-ad")playAd(k,fMark);
   if(x==="f-skip"){if(S.coins<SKIP_COST)return;S.coins-=SKIP_COST;fMark(k)}
-  if(x==="f-share"){const t=`개구리 뛰어넘기 ${fk}쌍을 ${fMin(fk)}번 만에 바꿀 수 있을까? 도전해봐!`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>fMark(k)).catch(()=>fMark(k))}
+  if(x==="f-share"){const t=`개구리 뛰어넘기 ${fk}쌍을 ${fMin(fk)}번 만에 바꿀 수 있을까? 도전해봐!`;shareText(t,()=>fMark(k))}
   if(x==="f-pay"){if(S.coins<PAY_COST)return;S.coins-=PAY_COST;fMark(k)}
   if(x==="f-unlock"){F.solOpen[fk]=true;F.usedSol[fk]=true;save();fShowSol()}
   if(x==="f-step")fStep();
@@ -1696,6 +1832,8 @@ function tutTarget(){
     const c=fCan();if(!c.length)return null;
     if(F3on&&F3.screenPos){const q=F3.screenPos(c[0]);return q?{pt:q}:null}
     return $("fboard").querySelector(`.fpad[data-i="${c[0]}"]`)}
+  if(mode==="lamp"&&lk===1&&!L.done[1]&&!lIntro&&!lDemo&&!lWon&&lHist.length<2){
+    const s=lSolve(lN(),lOn.map(v=>v?0:1));return s&&s.length?$("lboard").querySelector(`.lamp[data-i="${s[0]}"]`):null}
   }return null}
 function tutUpdate(){
   const h=$("tutHand");let t=null;try{t=tutTarget()}catch(e){}
@@ -1718,8 +1856,143 @@ setInterval(tutUpdate,200);
   B.addEventListener("click",e=>{if(skipClick){e.stopImmediatePropagation();skipClick=false}},true);
 })();
 
+// ===== 등불 켜기 모드 =====
+// 규칙: 등불을 누르면 그 등불과 위·아래·왼쪽·오른쪽 등불이 함께 켜짐↔꺼짐으로 바뀜. 모든 등불을 켜면 성공.
+// 단계: [한 변 칸 수, 최소 누름 횟수]. 판은 정해진 씨앗으로 만들고, 최소 해법이 정확히 그 횟수인 판만 씀
+const LV=[[3,2],[3,3],[4,3],[4,4],[4,5],[5,5],[5,6],[5,7],[6,7],[6,8],[6,9],[7,10]];
+S.l=Object.assign({unlocked:1,stars:{},tries:{},done:{},usedSol:{},solOpen:{},prog:{}},S.l||{});
+const L=S.l;
+let lk=Math.min(L.unlocked,LV.length),lPuz=null,lOn=[],lHist=[],lWon=false,lIntro=null,lDemo=null,lBusy=false;
+const lN=()=>LV[lk-1][0],lMin=()=>LV[lk-1][1];
+const lNb=(N,i)=>{const y=i/N|0,x=i%N,o=[i];if(y>0)o.push(i-N);if(y<N-1)o.push(i+N);if(x>0)o.push(i-1);if(x<N-1)o.push(i+1);return o};
+function lRng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// 최소 해법: GF(2) 연립방정식 (누름 = 미지수). 자유 변수 조합을 모두 따져 가장 적게 누르는 답을 고름
+function lSolve(N,off){
+  const M=N*N,A=[];
+  for(let i=0;i<M;i++){const r=new Uint8Array(M+1);lNb(N,i).forEach(j=>r[j]=1);r[M]=off[i]?1:0;A.push(r)}
+  const piv=[];let row=0;
+  for(let c=0;c<M&&row<M;c++){let p=-1;for(let r=row;r<M;r++)if(A[r][c]){p=r;break}if(p<0)continue;
+    [A[row],A[p]]=[A[p],A[row]];for(let r=0;r<M;r++)if(r!==row&&A[r][c])for(let q=c;q<=M;q++)A[r][q]^=A[row][q];piv.push(c);row++}
+  for(let r=row;r<M;r++)if(A[r][M])return null;
+  const isP=new Uint8Array(M);piv.forEach(c=>isP[c]=1);const free=[];for(let c=0;c<M;c++)if(!isP[c])free.push(c);
+  let best=null;
+  for(let mask=0;mask<1<<free.length;mask++){const x=new Uint8Array(M);free.forEach((c,j)=>x[c]=mask>>j&1);
+    piv.forEach((c,r)=>{let v=A[r][M];for(const f of free)if(A[r][f]&&x[f])v^=1;x[c]=v});
+    let w=0;for(let i=0;i<M;i++)w+=x[i];if(!best||w<best.w)best={w,x}}
+  const o=[];best.x.forEach((v,i)=>{if(v)o.push(i)});return o}
+const lCache={};
+function lMake(k){if(lCache[k])return lCache[k];const [N,m]=LV[k-1];
+  for(let t=0;t<4000;t++){const rnd=lRng(k*7919+t*104729),c=[...Array(N*N).keys()];
+    for(let j=c.length-1;j>0;j--){const r=Math.floor(rnd()*(j+1));[c[j],c[r]]=[c[r],c[j]]}
+    const off=new Uint8Array(N*N);c.slice(0,m).forEach(p=>lNb(N,p).forEach(j=>off[j]^=1));
+    let lit=0;off.forEach(v=>lit+=v?0:1);if(lit<2)continue;   // 거의 다 꺼진 판은 재미없어서 뺌
+    const sol=lSolve(N,off);if(sol&&sol.length===m)return lCache[k]={N,off,sol}}
+  const off=new Uint8Array(N*N);lNb(N,0).forEach(j=>off[j]=1);return lCache[k]={N,off,sol:[0]}}
+function lStart(){lPuz=lMake(lk);lOn=[...lPuz.off].map(v=>v?0:1);lHist=[];lWon=false;lDemo=null;lBusy=false}
+const lAll=()=>lOn.every(v=>v);
+const LAMPSVG=`<svg class="lsv" viewBox="0 0 100 100" aria-hidden="true"><path class="lst" d="M50 2v12"/><rect class="lcap" x="34" y="12" width="32" height="10" rx="4"/>
+<ellipse class="lbd" cx="50" cy="52" rx="34" ry="31"/><path class="lrb" d="M50 22v61M32 26c-9 14-9 38 0 52M68 26c9 14 9 38 0 52"/><ellipse class="lhl" cx="37" cy="38" rx="9" ry="6"/>
+<rect class="lcap" x="36" y="80" width="28" height="9" rx="4"/><path class="ltz" d="M50 89v9"/>
+<g class="lfz"><path d="M37 54q5 5 10 0M53 54q5 5 10 0"/></g><g class="lfo"><ellipse cx="41" cy="53" rx="3.6" ry="4.4"/><ellipse cx="59" cy="53" rx="3.6" ry="4.4"/><path class="lmo" d="M45 62q5 5 10 0"/><ellipse class="lck" cx="33" cy="61" rx="5" ry="3"/><ellipse class="lck" cx="67" cy="61" rx="5" ry="3"/></g></svg>`;
+function lRender(fx){
+  const N=lN(),b=$("lboard");b.style.setProperty("--n",N);b.classList.toggle("intro",!!lIntro);
+  const plan=lDemo&&lDemo.plan?lDemo.plan.slice(lDemo.i):null;
+  b.innerHTML=lOn.map((v,i)=>{let c="lamp"+(v?" on":"");if(fx&&fx.hit===i)c+=" hit";else if(fx&&fx.nb&&fx.nb.includes(i))c+=" flip";
+    if(plan&&plan[0]===i)c+=" hint";
+    return `<button class="${c}" data-i="${i}" aria-label="${(i/N|0)+1}행 ${i%N+1}열 등불 ${v?"켜짐":"꺼짐"}">${LAMPSVG}</button>`}).join("");
+  const lit=lOn.reduce((a,v)=>a+v,0);
+  $("lTitle").textContent=`${lk}단계 · 등불 ${N*N}개`;$("lMv").textContent=lHist.length;$("lMin").textContent=lMin();
+  $("lLit").textContent=`${lit}/${N*N}`;
+  $("lUndo").disabled=!lHist.length||lWon||!!lDemo||!!lIntro;$("lHint").disabled=!!lIntro;
+  $("lHint").querySelector("span").textContent=L.solOpen[lk]?"해법 다시":"해법 보기";$("lHint").classList.toggle("open",!!L.solOpen[lk]);
+  $("lLevels").innerHTML=LV.map(([n2,m],i)=>{const k=i+1,lock=k>L.unlocked,st=L.stars[k]||0;
+    return `<button class="lv${k===lk?" cur":""}" data-n="${k}" ${lock?"disabled":""}><b>${lock?"🔒":k}</b><small>등불 ${n2*n2}개 · ${m}번</small><span class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</span></button>`}).join("");
+  $("coins").textContent=S.coins;$("starTotal").textContent=starSum();
+}
+const lSay=t=>$("lMsg").textContent=t;
+$("lboard").addEventListener("click",e=>{
+  if(lIntro){lFinishIntro();return}
+  const c=e.target.closest(".lamp");if(!c||lWon)return;const i=+c.dataset.i;
+  if(lDemo){if(lDemo.plan[lDemo.i]===i){lStep();return}sfx("bad");lSay("해법 보기 중이에요. 반짝이는 등불을 누르거나 '다시'를 누르세요.");return}
+  lPress(i);
+});
+function lPress(i,quiet){
+  const nb=lNb(lN(),i);lHist.push(i);nb.forEach(j=>lOn[j]^=1);
+  const on=lOn[i];if(!quiet){tone(on?880:440,.12,"sine",.08);tone(on?1320:330,.16,"triangle",.05,.06)}
+  lRender({hit:i,nb:nb.slice(1)});
+  if(!lDemo&&lAll())return lWin();
+  if(!lDemo){const lit=lOn.reduce((a,v)=>a+v,0);lSay(`${lHist.length}번 누름 · 최소 ${lMin()}번 · 켜진 등불 ${lit}/${lOn.length}`)}}
+$("lUndo").onclick=()=>{if(!lHist.length||lWon||lDemo)return;const i=lHist.pop();lNb(lN(),i).forEach(j=>lOn[j]^=1);sfx("click");lRender({hit:i,nb:lNb(lN(),i).slice(1)});lSay("한 번 물렀어요.")};
+$("lReset").onclick=()=>{if(lIntro){lFinishIntro();return}if(lHist.length&&!lWon){L.tries[lk]=(L.tries[lk]||0)+1;save()}lStart();lRender();lSay("처음 배치로 돌아왔어요.")};
+$("lLevels").addEventListener("click",e=>{const b=e.target.closest(".lv");if(!b||b.disabled)return;lk=+b.dataset.n;lPlayIntro()});
+function lWin(){
+  lWon=true;const m=lHist.length,mn=lMin(),used=!!L.usedSol[lk],first=!L.done[lk];
+  const stars=used?1:m<=mn?3:m<=mn+2?2:1;const gain=reward(DIFF.lamp,lk,used,first);
+  S.coins+=gain;L.stars[lk]=Math.max(L.stars[lk]||0,stars);L.done[lk]=true;
+  const last=lk>=LV.length;if(!last&&L.unlocked<lk+1)L.unlocked=lk+1;
+  save();lRender();$("lboard").classList.add("win");lSay("성공! 등불이 모두 켜졌어요.");sfx("win");setTimeout(()=>sfx("coin"),700);
+  setTimeout(()=>{if(mode!=="lamp"||!lWon)return;
+  open(`<h2>성공!</h2><p class="reward">${"★".repeat(stars)}${"☆".repeat(3-stars)}</p>
+  <p style="text-align:center"><span class="chip" style="display:inline-flex"><span class="coin"></span>+${gain}</span></p>
+  <p class="sub" style="text-align:center">${m}번 누름 · 최소 ${mn}번${used?" · 해법을 봐서 별 1개":m<=mn?" · 완벽해요!":m<=mn+2?` · ${mn}번이면 별 3개`:` · ${mn+2}번 안이면 별 2개`}${first?" · 첫 클리어 2배!":""}</p>
+  <button class="adbtn" data-x="dbl" data-g="${gain}">▶ 광고 보고 +${gain} 더 받기</button>
+  ${last?ALLCLEAR("등불 켜기"):""}<div class="row"><button data-x="close">닫기</button>${last?"":`<button class="pri" data-x="l-next">다음 단계</button>`}</div>`)},matchMedia("(prefers-reduced-motion: reduce)").matches?0:900);
+}
+// 시작 연출: 꺼진 판에 등불이 하나씩 걸리며 처음 배치가 됨 (누를 자리는 알려주지 않음)
+function lPlayIntro(){
+  close();lStart();$("lboard").classList.remove("win");const want=lOn.slice();lOn=lOn.map(()=>0);const id={};lIntro=id;lRender();lSay("등불을 거는 중… 판을 누르면 건너뛰어요.");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return lFinishIntro();
+  const N=lN(),order=[...Array(N*N).keys()].filter(i=>want[i]).sort((a,b)=>((a/N|0)+a%N)-((b/N|0)+b%N));let j=0;
+  const step=()=>{if(lIntro!==id)return;if(j>=order.length){lIntro=null;lRender();sfx("start");lSay(lk===1&&!L.done[1]?"꺼진 등불을 눌러 보세요. 누른 등불과 위·아래·양옆이 함께 바뀌어요.":"등불을 눌러 모든 등불을 켜세요.");return}
+    const i=order[j++];lOn[i]=1;tone(660+j*25,.08,"sine",.04);lRender({hit:i});setTimeout(step,Math.max(40,Math.min(140,1400/order.length)))};
+  setTimeout(step,350);
+}
+function lFinishIntro(){if(!lIntro)return;lIntro=null;lStart();lRender();sfx("start");lSay("등불을 눌러 모든 등불을 켜세요.")}
+function lProg(){return L.prog[lk]=L.prog[lk]||[]}
+function lMark(k){sfx("coin");const p=lProg();if(!p.includes(k))p.push(k);save();lRender();lHintOpen()}
+function lHintOpen(){
+  if(L.solOpen[lk])return lShowSol();
+  const m=missions(lk+2,DIFF.lamp),p=lProg(),tries=L.tries[lk]||0;
+  m.forEach((x,i)=>{if(x.k==="try"&&tries>=x.need&&!p.includes(i))p.push(i)});save();
+  const all=m.every((_,i)=>p.includes(i));
+  open(`<h2>해법 잠금 해제</h2><p class="sub">${lk}단계 · 임무 ${m.length}개를 모두 끝내면 해법이 열려요.</p>
+  <ul class="mis">${m.map((x,i)=>{const d=p.includes(i);let btn="";
+    if(!d){if(x.k==="ad")btn=`<button data-x="l-ad" data-k="${i}">보기</button><button data-x="l-skip" data-k="${i}" ${S.coins<SKIP_COST?"disabled":""}>${SKIP_COST}코인</button>`;
+      if(x.k==="try")btn=`<small>${tries}/${x.need}</small>`;
+      if(x.k==="share")btn=`<button data-x="l-share" data-k="${i}">공유</button>`;
+      if(x.k==="pay")btn=`<button data-x="l-pay" data-k="${i}" ${S.coins<PAY_COST?"disabled":""}>내기</button>`}
+    return `<li class="${d?"done":""}"><span>${d?"✔ ":""}${x.t}</span>${btn}</li>`}).join("")}</ul>
+  <p class="sub" style="font-size:13px">해법을 보고 풀면 별 1개, 보상은 줄어들어요.</p>
+  <div class="row"><button data-x="close">닫기</button><button class="pri" data-x="l-unlock" ${all?"":"disabled"}>해법 열기</button></div>`);
+}
+$("lHint").onclick=lHintOpen;
+function lShowSol(){
+  const plan=lDemo?lDemo.plan:lSolve(lN(),lOn.map(v=>v?0:1)),at=lDemo?lDemo.i:0,n=plan.length;
+  open(`<h2>해법 · ${lk}단계</h2>
+  <p class="sub">원리: 같은 등불을 두 번 누르면 원래대로 돌아와요. 그래서 누르는 순서는 상관없고, 어느 등불을 누를지만 정하면 돼요. 지금 상태에서 꼭 눌러야 할 등불은 ${n}개예요.</p>
+  <p style="font-weight:700;font-size:20px;margin:12px 0">${lDemo?(at<n?`${at+1}/${n}번째: 반짝이는 등불을 누르세요`:"완성!"):n?`${n}번만 누르면 돼요`:"이미 다 켜졌어요"}</p>
+  <div class="row"><button data-x="close">닫기</button>${n?`<button class="pri" data-x="l-step">${lDemo?(at>=n?"처음부터 다시":"다음 수"):"판에서 보기"}</button>`:""}</div>`);
+}
+function lStep(){
+  if(!lDemo||lDemo.i>=lDemo.plan.length){const plan=lSolve(lN(),lOn.map(v=>v?0:1));lDemo={i:0,plan};lRender();lSay("해법을 판에서 보여주는 중이에요. '다시'를 누르면 직접 풀 수 있어요.");lShowSol();return}
+  const i=lDemo.plan[lDemo.i];lDemo.i++;lPress(i);
+  if(lDemo.i>=lDemo.plan.length){lSay("해법 완성 모습이에요. '다시'를 눌러 직접 풀어보세요.");lRender()}
+  lShowSol();
+}
+$("lReset").addEventListener("click",()=>{lDemo=null});
+function lAct(x,k){
+  if(x==="l-next"){lk=Math.min(lk+1,LV.length);lPlayIntro()}
+  if(x==="l-ad")playAd(k,lMark);
+  if(x==="l-skip"){if(S.coins<SKIP_COST)return;S.coins-=SKIP_COST;lMark(k)}
+  if(x==="l-share"){const t=`등불 ${lN()*lN()}개를 ${lMin()}번만 눌러서 모두 켤 수 있을까? 도전해봐!`;shareText(t,()=>lMark(k))}
+  if(x==="l-pay"){if(S.coins<PAY_COST)return;S.coins-=PAY_COST;lMark(k)}
+  if(x==="l-unlock"){L.solOpen[lk]=true;L.usedSol[lk]=true;save();lShowSol()}
+  if(x==="l-step")lStep();
+}
+// ===== 등불 켜기 끝 =====
+
 sndLabel();
-start();render();hStart();hRender();tStart();tRender();fStart();fRender();
+start();render();hStart();hRender();tStart();tRender();fStart();fRender();lStart();lRender();
 setMode("home");
 }
 </script>
