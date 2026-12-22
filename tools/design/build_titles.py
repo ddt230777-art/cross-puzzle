@@ -6,7 +6,7 @@ from title import title_svg
 F = json.load(open('/home/claude/design/jua.json'))
 OUT = '/home/claude/stone-game/assets'
 ORDER = ["white", "yellow", "pink"]
-GAMES = {"stone": "흑백 교대 퍼즐", "hanoi": "하노이의 탑", "tri": "삼각형 뒤집기", "frog": "개구리 뛰어넘기"}
+GAMES = {"stone": "흑백 교대 퍼즐", "hanoi": "하노이의 탑", "tri": "삼각형 뒤집기", "frog": "개구리 뛰어넘기", "lamp": "등불 켜기"}
 for k, name in GAMES.items():
     words = [(w, ORDER[i % 3]) for i, w in enumerate(name.split(" "))]
     open(f'{OUT}/head-{k}.svg', 'w').write(title_svg(F, words, with_paw=True))
