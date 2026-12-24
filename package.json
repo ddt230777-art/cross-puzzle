@@ -2,7 +2,7 @@
   "name": "cross-puzzle",
   "version": "0.1.0",
   "private": true,
-  "description": "교차퍼즐 - 흑백 교대, 하노이의 탑, 삼각형 뒤집기, 개구리 뛰어넘기, 등불 켜기",
+  "description": "교차퍼즐 - 흑백 교대, 하노이의 탑, 삼각형 뒤집기, 개구리 뛰어넘기, 등불 켜기, 구슬 색 정리",
   "scripts": {
     "build:web": "node scripts/build-web.mjs",
     "sync": "npm run build:web && npx cap sync android"

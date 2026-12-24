@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}</script>
 <title>교차퍼즐</title>
-<meta name="description" content="흑백 교대·하노이의 탑·삼각형 뒤집기·개구리 뛰어넘기·등불 켜기, 귀여운 두뇌 퍼즐 5종. 설치 없이 바로 플레이!">
+<meta name="description" content="흑백 교대·하노이의 탑·삼각형 뒤집기·개구리 뛰어넘기·등불 켜기·구슬 색 정리, 귀여운 두뇌 퍼즐 모음. 설치 없이 바로 플레이!">
 <meta property="og:type" content="website">
-<meta property="og:title" content="교차퍼즐 - 귀여운 두뇌 퍼즐 5종">
-<meta property="og:description" content="흑백 교대·하노이의 탑·삼각형 뒤집기·개구리 뛰어넘기·등불 켜기. 설치 없이 바로 플레이!">
+<meta property="og:title" content="교차퍼즐 - 귀여운 두뇌 퍼즐 모음">
+<meta property="og:description" content="흑백 교대·하노이의 탑·삼각형 뒤집기·개구리 뛰어넘기·등불 켜기·구슬 색 정리. 설치 없이 바로 플레이!">
 <meta property="og:url" content="https://ddt230777-art.github.io/cross-puzzle/">
 <meta property="og:image" content="https://ddt230777-art.github.io/cross-puzzle/icons/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,7 +84,14 @@ button:disabled{opacity:.45;cursor:default}
     <div class="gi"><img class="gt" src="assets/title-lamp.svg" alt="등불 켜기">
       <div class="hc-meta"><span class="diff d2">난이도 중</span><span class="hc-lv" id="pLamp">레벨 1</span></div>
       <div class="hc-row"><div class="hc-bar"><i id="bLamp"></i></div><span class="hc-cnt" id="cLamp">0/0</span></div></div>
-    <button class="play" data-play="lamp" aria-label="등불 켜기 시작"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 18.6 12 8.6 18.6Z" fill="#fff" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/></svg></button></article></article>
+    <button class="play" data-play="lamp" aria-label="등불 켜기 시작"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 18.6 12 8.6 18.6Z" fill="#fff" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/></svg></button></article>
+  <article class="gcard t-sort" data-play="sort">
+    <span class="newb" id="newSort" hidden>NEW</span>
+    <div class="art"><img src="assets/art-sort.webp" alt="" width="96" height="96" decoding="async"></div>
+    <div class="gi"><img class="gt" src="assets/title-sort.svg" alt="구슬 색 정리">
+      <div class="hc-meta"><span class="diff d1">난이도 하</span><span class="hc-lv" id="pSort">레벨 1</span></div>
+      <div class="hc-row"><div class="hc-bar"><i id="bSort"></i></div><span class="hc-cnt" id="cSort">0/0</span></div></div>
+    <button class="play" data-play="sort" aria-label="구슬 색 정리 시작"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 18.6 12 8.6 18.6Z" fill="#fff" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/></svg></button></article></article>
   <article class="gcard t-hanoi" data-play="hanoi">
     <div class="art"><img src="assets/art-hanoi.webp" alt="" width="96" height="96" decoding="async"></div>
     <div class="gi"><img class="gt" src="assets/title-hanoi.svg" alt="하노이의 탑">
@@ -418,6 +425,27 @@ button:disabled{opacity:.45;cursor:default}
 <section class="sheet" id="sheetLamp"><div class="sheetin"><div class="sheethd"><h2>레벨 선택</h2><button class="ib" data-close-sheet aria-label="닫기">✕</button></div>
   <div class="levels" id="lLevels"></div>
   <p class="note">같은 등불을 두 번 누르면 원래대로 돌아와요. 그래서 누르는 순서는 상관없어요. 최소 횟수로 켜면 별 3개, 2번 더 쓰면 별 2개예요.</p>
+</div></section>
+</div>
+<div id="modeSort" hidden>
+<main class="band" style="padding-top:0">
+  <div class="hstat">
+    <span class="big" id="mbTitle">1단계 · 구슬 2색</span>
+    <span class="meter">이동 <b id="mbMv">0</b> · 별 3개 <span id="mbGoal">3</span>번</span>
+  </div>
+  <div class="mbwrap"><div class="mbboard" id="mbBoard" aria-label="구슬 통"></div></div>
+  <p class="msg" id="mbMsg">통을 눌러 맨 위 구슬을 집고, 옮길 통을 누르세요.</p>
+  <div class="ctrl tools">
+    <button class="tool" id="mbUndo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H5V3M5 7a8 8 0 1 1-1 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>무르기</span></button>
+    <button class="tool" id="mbReset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>다시</span></button>
+    <button class="tool hint" id="mbHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>해법 보기</span><em>AD</em></button>
+    <button class="tool" id="mbMore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9M5.5 4v12.5a3 3 0 0 0 6 0V4M18 9v7M14.5 12.5h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>빈 통</span><em>AD</em></button>
+    <button class="tool" data-sheet="sheetSort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="currentColor"/></svg><span>레벨</span></button>
+  </div>
+</main>
+<section class="sheet" id="sheetSort"><div class="sheetin"><div class="sheethd"><h2>레벨 선택</h2><button class="ib" data-close-sheet aria-label="닫기">✕</button></div>
+  <div class="levels" id="mbLevels"></div>
+  <p class="note">구슬은 같은 색 위나 빈 통으로만 옮길 수 있어요. 위에 이어진 같은 색 구슬은 한꺼번에 옮겨지고, 이동은 1번으로 세요. 적게 옮길수록 별이 많아요. 빈 통을 하나 더 받으면 별은 2개까지예요.</p>
 </div></section>
 </div>
 <div class="ov" id="ov"><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
@@ -823,6 +851,37 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 @keyframes lsway{0%{transform:rotate(-6deg) translateY(0)}100%{transform:rotate(6deg) translateY(-4%)}}
 .lboard.intro .lamp{cursor:default}
 @media (prefers-reduced-motion:reduce){.lamp .lsv,.lamp::after{animation:none!important}}
+/* ===== 구슬 색 정리 ===== */
+.t-sort{--sh:#f0a9bd;--a1:#fff1d6;--a2:#ffc9a3;--b1:#ff9dbb;--b2:#f2557f}
+.mbwrap{display:grid;place-items:center;padding:6px 0 4px}
+.mbboard{--m:40px;position:relative;box-sizing:border-box;width:min(460px,calc(100% - 20px));padding:calc(var(--m)*.1) 6px calc(var(--m)*.22);border-radius:28px;display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(circle at 20% 30%,#ffffffb0 0 5px,#0000 6px) 0 0/74px 66px,radial-gradient(circle at 70% 70%,#ffd9e480 0 7px,#0000 8px) 0 0/88px 82px,linear-gradient(#fffaf0,#ffeacb);
+  box-shadow:inset 0 2px 0 #fff,inset 0 -8px 18px #d9925a40,0 0 0 7px #ffc4d3,0 0 0 10px #e58aa4,0 18px 30px -10px #0b2547aa}
+.mbrow{position:relative;display:flex;justify-content:center;gap:calc(var(--m)*.2);padding:calc(var(--m)*.42) 0 calc(var(--m)*.12)}
+.mbrow::after{content:"";position:absolute;left:4px;right:4px;bottom:0;height:calc(var(--m)*.24);border-radius:8px;background:repeating-linear-gradient(90deg,#0000 0 46px,#8a552622 46px 48px),linear-gradient(#e0a463,#b97a3f);box-shadow:inset 0 2px 0 #ffe0b0b0,0 4px 7px #8a552655}
+.mbt{position:relative;z-index:1;flex:none;width:calc(var(--m)*1.22);height:calc(var(--m)*4.3);min-height:0;min-width:0;padding:0;margin:0;border:0;background:none;border-radius:calc(var(--m)*.2) calc(var(--m)*.2) calc(var(--m)*.6) calc(var(--m)*.6);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mbt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#9fd6ee66,#ffffff80 30%,#ffffff40 62%,#8fc9e666);border:2px solid #6fa9c6;border-top:0;box-sizing:border-box}
+.mbt::after{content:"";position:absolute;z-index:3;left:-6%;right:-6%;top:-2px;height:calc(var(--m)*.18);border-radius:99px;background:linear-gradient(#f4fcff,#a9d8ec);border:2px solid #6fa9c6;box-sizing:border-box;pointer-events:none}
+.mbt:focus-visible{outline:3px solid var(--jade);outline-offset:3px}
+.mbt.sel::before{border-color:#ff9a2e;box-shadow:0 0 0 3px #ffc65c,0 0 14px #ffb23a}
+.mbt.ok::before{border-color:#2fb553;border-style:dashed;background:linear-gradient(90deg,#a8ecb988,#ffffff80 30%,#eafff080 62%,#a8ecb988)}
+.mbt.hint::before{border-color:#ff5f9c;box-shadow:0 0 0 3px #ff9dc0,0 0 14px #ff5f9c;animation:mbring 1s ease-in-out infinite}
+.mbt.new{animation:mbnew .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mbring{50%{box-shadow:0 0 0 6px #ff9dc066,0 0 20px #ff5f9c}}
+@keyframes mbnew{0%{transform:translateY(-60%) scale(.7);opacity:0}}
+.mb{position:absolute;z-index:2;left:calc(var(--m)*.11);bottom:calc(var(--m)*(.11 + var(--i)));width:var(--m);height:var(--m);pointer-events:none;transition:translate .16s cubic-bezier(.3,1.6,.5,1)}
+.mb svg{position:absolute;inset:3%;width:94%;height:94%;display:block;overflow:visible;filter:drop-shadow(0 1.5px 1px #5a3a2050)}
+.mbt.sel .mb.up{z-index:4;translate:0 calc(var(--m)*-.36)}
+.mbt.shake .mb{animation:mbshake .3s}
+@keyframes mbshake{25%{transform:translateX(-7%)}75%{transform:translateX(7%)}}
+.mbcork{position:absolute;z-index:4;left:7%;right:7%;top:calc(var(--m)*-.24);height:calc(var(--m)*.4);border-radius:calc(var(--m)*.14) calc(var(--m)*.14) 4px 4px;background:radial-gradient(circle at 30% 40%,#a0622e66 0 1.5px,#0000 2px) 0 0/9px 7px,linear-gradient(#e9b478,#c68445);border:2px solid #8a5526;box-sizing:border-box;pointer-events:none}
+.mbcork.pop{animation:mbcork .34s cubic-bezier(.3,1.7,.5,1) .36s backwards}
+@keyframes mbcork{0%{transform:translateY(-160%);opacity:0}}
+.mbboard.intro .mbt{cursor:default}.mbboard.intro .mb{animation:mbdrop .3s cubic-bezier(.45,0,.8,.6) backwards;animation-delay:calc(var(--d)*1ms)}
+@keyframes mbdrop{0%{transform:translateY(calc(var(--m)*-5));opacity:0}30%{opacity:1}}
+.mbboard.win .mb{animation:mbwin .5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.13s)}
+@keyframes mbwin{100%{transform:rotate(14deg) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.mbt,.mbt::before,.mb,.mbcork{animation:none!important;transition:none!important}}
 /* 돌 상점: 가로 3칸 × 세로 4줄 격자 */
 .skins{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .skins .sk{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-height:0;margin:0;padding:10px 4px 9px;border-radius:18px;text-align:center;background:#f5f9fe;border:2px solid #dfe8f3;box-shadow:0 3px 0 #cfdbea;color:var(--ink);font:inherit}
@@ -1083,8 +1142,8 @@ function stone(v,i){const k=SKINS.find(x=>x.id===S.skin)||SKINS[0];
   return `<span class="st ${v} ch"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ch-${c}"/></svg></span>`}
 
 // 단계가 오를수록 임무가 늘어남
-// 난이도: 1=하(삼각형), 2=중(하노이·개구리), 3=최상(흑백 교대). 쉬운 게임일수록 해법 임무가 가볍고 코인 보상도 적음
-const DIFF={stone:3,hanoi:2,frog:2,tri:1,lamp:2},DCOIN={1:4,2:8,3:15},DNAME={1:"하",2:"중",3:"최상"};
+// 난이도: 1=하(삼각형·구슬), 2=중(하노이·개구리·등불), 3=최상(흑백 교대). 쉬운 게임일수록 해법 임무가 가볍고 코인 보상도 적음
+const DIFF={stone:3,hanoi:2,frog:2,tri:1,lamp:2,sort:1},DCOIN={1:4,2:8,3:15},DNAME={1:"하",2:"중",3:"최상"};
 const reward=(d,lv,used,first)=>{let g=Math.round(DCOIN[d]*lv*(used?.25:1));if(first)g*=2;return Math.max(used?2:4,g)};
 function missions(n,d=3){
   const m=[], ads=d===1?(n<=8?1:2):d===2?(n<=4?1:n<=6?2:3):(n<=4?1:n<=6?2:n<=8?3:4);
@@ -1102,7 +1161,7 @@ if(!S.owned.includes("slime")){S.owned.push("slime");if(S.skin==="classic")S.ski
 if(S.owned.includes("slimecat")){S.owned=S.owned.filter(x=>x!=="slimecat");if(!S.owned.includes("cat"))S.owned.push("cat");if(S.skin==="slimecat")S.skin="cat"}
 const save=()=>{try{localStorage.setItem("stonePuzzle",JSON.stringify(S))}catch(e){}};
 // 별 합계: 모든 게임의 단계별 최고 별을 더함
-const starSum=()=>[S.stars,(S.h||{}).stars||{},(S.t||{}).stars||{},(S.f||{}).stars||{},(S.l||{}).stars||{}].reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);
+const starSum=()=>[S.stars,(S.h||{}).stars||{},(S.t||{}).stars||{},(S.f||{}).stars||{},(S.l||{}).stars||{},(S.m||{}).stars||{}].reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0);
 // 공유: 휴대폰 공유창이 있으면 그걸로, 없으면 글과 게임 주소를 함께 복사 (친구가 링크를 눌러 바로 할 수 있게)
 const SHARE_URL=/^https:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)&&!window.Capacitor?location.origin+location.pathname.replace(/index\.html$/,""):"https://ddt230777-art.github.io/cross-puzzle/";
 function shareText(t,done){const msg=t+"\n"+SHARE_URL;
@@ -1211,11 +1270,11 @@ function win(){
 // 겹침창
 // 해법 창은 판을 가리지 않도록 화면 아래에 작게 붙는 '도크'로 띄움 (뒤 화면은 어둡게 하지 않음, 접기·흐리게 가능)
 let dockMin=false,dockFade=false;
-function open(h){const dock=/data-x="(play|h-step|t-step|f-step|l-step)"/.test(h);
+function open(h){const dock=/data-x="(play|h-step|t-step|f-step|l-step|m-step)"/.test(h);
   $("ov").classList.toggle("dock",dock);
   if(dock)h=`<div class="docktool"><button data-x="dockfade" aria-pressed="${dockFade}">${dockFade?"선명하게":"흐리게"}</button><button data-x="dockmin">${dockMin?"펼치기":"접기"}</button></div>`+h;
   $("card").innerHTML=h;$("card").classList.toggle("min",dock&&dockMin);$("card").classList.toggle("fade",dock&&dockFade);$("ov").classList.add("on");
-  if(dock){const bd=document.querySelector(".app>div:not([hidden]) .board,.app>div:not([hidden]) .hboard,.app>div:not([hidden]) .tscroll,.app>div:not([hidden]) .fscroll,.app>div:not([hidden]) .lboard");
+  if(dock){const bd=document.querySelector(".app>div:not([hidden]) .board,.app>div:not([hidden]) .hboard,.app>div:not([hidden]) .tscroll,.app>div:not([hidden]) .fscroll,.app>div:not([hidden]) .lboard,.app>div:not([hidden]) .mbboard");
     if(bd){const y=bd.getBoundingClientRect().top+window.scrollY-74;if(Math.abs(window.scrollY-y)>8)window.scrollTo({top:y,behavior:"smooth"})}}
   if($("card").querySelector(".reward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const C=["#ffd43b","#ff6b6b","#4dabf7","#51cf66","#ff922b","#f783ac"];
     for(let i=0;i<46;i++){const c=document.createElement("i");c.className="cf";c.style.left=Math.random()*100+"vw";c.style.background=C[i%C.length];c.style.animationDelay=Math.random()*.35+"s";c.style.setProperty("--r",(Math.random()*720-360)+"deg");c.style.setProperty("--dx",(Math.random()*120-60)+"px");$("ov").appendChild(c);setTimeout(()=>c.remove(),2300)}}$("card").querySelector("button")?.focus()}
@@ -1230,6 +1289,7 @@ $("ov").addEventListener("click",e=>{
   if(x&&x.startsWith("t-"))return tAct(x,k);
   if(x&&x.startsWith("f-"))return fAct(x,k);
   if(x&&x.startsWith("l-"))return lAct(x,k);
+  if(x&&x.startsWith("m-"))return mbAct(x,k);
   if(x==="close")close();
   if(x==="dockmin"){dockMin=!dockMin;$("card").classList.toggle("min",dockMin);b.textContent=dockMin?"펼치기":"접기";return}
   if(x==="dockfade"){dockFade=!dockFade;$("card").classList.toggle("fade",dockFade);b.textContent=dockFade?"선명하게":"흐리게";return}
@@ -1504,7 +1564,7 @@ function hAct(x,k){
   if(x==="h-auto")hAuto();
 }
 // 모드 전환
-const MT={home:["교차퍼즐",""],stone:["흑백 교대 퍼즐","붙은 돌 2개를 함께 옮겨 흑·백을 번갈아 붙이세요. 적게 옮길수록 별이 많아요. 옮길 때는 돌을 1개 이상 건너뛰어야 해요."],hanoi:["하노이의 탑","고리를 하나씩 옮겨 목표 기둥에 쌓으세요. 큰 고리는 작은 고리 위에 못 올려요."],tri:["삼각형 뒤집기","▲ 모양으로 놓인 구슬을 최소한만 옮겨 ▼ 모양으로 뒤집으세요."],frog:["개구리 뛰어넘기","흰돌과 검은돌의 자리를 완전히 바꾸세요. 한 칸 전진 또는 상대 돌 하나 뛰어넘기, 뒤로는 못 가요."],lamp:["등불 켜기","등불을 누르면 그 등불과 위·아래·양옆 등불이 켜지거나 꺼져요. 모든 등불을 켜세요."]};
+const MT={home:["교차퍼즐",""],stone:["흑백 교대 퍼즐","붙은 돌 2개를 함께 옮겨 흑·백을 번갈아 붙이세요. 적게 옮길수록 별이 많아요. 옮길 때는 돌을 1개 이상 건너뛰어야 해요."],hanoi:["하노이의 탑","고리를 하나씩 옮겨 목표 기둥에 쌓으세요. 큰 고리는 작은 고리 위에 못 올려요."],tri:["삼각형 뒤집기","▲ 모양으로 놓인 구슬을 최소한만 옮겨 ▼ 모양으로 뒤집으세요."],frog:["개구리 뛰어넘기","흰돌과 검은돌의 자리를 완전히 바꾸세요. 한 칸 전진 또는 상대 돌 하나 뛰어넘기, 뒤로는 못 가요."],lamp:["등불 켜기","등불을 누르면 그 등불과 위·아래·양옆 등불이 켜지거나 꺼져요. 모든 등불을 켜세요."],sort:["구슬 색 정리","통마다 한 가지 색만 모으세요. 구슬은 같은 색 위나 빈\u00a0통으로만 옮길 수 있어요."]};
 const PAWSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#ff8fab"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.4"/><circle cx="5.6" cy="10" r="2.2"/><circle cx="9.4" cy="6.4" r="2.2"/><circle cx="14.6" cy="6.4" r="2.2"/><circle cx="18.4" cy="10" r="2.2"/></g></svg>';
 // 3D 화면은 그 게임에 처음 들어갈 때만 준비함 (휴대폰에서 시작 부담을 줄이려고)
 function mount3(m){if(m==="hanoi"&&!H3on&&window.H3&&window.H3.ok)mountH3();if(m==="frog"&&!F3on&&window.F3&&window.F3.ok)mountF3()}
@@ -1514,13 +1574,14 @@ function stopIntros(m){
   if(m!=="hanoi"&&hIntro){hIntro=null;hStart();hRender()}
   if(m!=="tri"&&tIntro){tIntro=null;tStart();tRender()}
   if(m!=="frog"&&fIntro){fIntro=null;fStart();fRender()}
-  if(m!=="lamp"&&lIntro){lIntro=null;lStart();lRender()}}
-function setMode(m){stopIntros(m);mode=m;mount3(m);closeSheets();$("mTitle").classList.toggle("long",MT[m][0].length>7);$("mTitle").innerHTML=m==="home"?"":`<img class="ht" src="assets/head-${m}.svg" alt="${MT[m][0]}">`;document.body.dataset.mode=m;$("mSub").textContent=MT[m][1];$("mSub").hidden=m==="home";$("home").hidden=m!=="home";$("homeBtn").style.visibility=m==="home"?"hidden":"visible";$("modeStone").hidden=m!=="stone";$("modeHanoi").hidden=m!=="hanoi";$("modeTri").hidden=m!=="tri";$("modeFrog").hidden=m!=="frog";$("modeLamp").hidden=m!=="lamp";
+  if(m!=="lamp"&&lIntro){lIntro=null;lStart();lRender()}
+  if(m!=="sort"&&mbIntro){mbIntro=null;mbRender()}}
+function setMode(m){stopIntros(m);mode=m;mount3(m);closeSheets();$("mTitle").classList.toggle("long",MT[m][0].length>7);$("mTitle").innerHTML=m==="home"?"":`<img class="ht" src="assets/head-${m}.svg" alt="${MT[m][0]}">`;document.body.dataset.mode=m;$("mSub").textContent=MT[m][1];$("mSub").hidden=m==="home";$("home").hidden=m!=="home";$("homeBtn").style.visibility=m==="home"?"hidden":"visible";$("modeStone").hidden=m!=="stone";$("modeHanoi").hidden=m!=="hanoi";$("modeTri").hidden=m!=="tri";$("modeFrog").hidden=m!=="frog";$("modeLamp").hidden=m!=="lamp";$("modeSort").hidden=m!=="sort";
   $("tabStone").setAttribute("aria-selected",m==="stone");$("tabHanoi").setAttribute("aria-selected",m==="hanoi");$("tabTri").setAttribute("aria-selected",m==="tri");
   if(m!=="home")try{localStorage.setItem("puzzleMode",m)}catch(e){}
   if(m!=="home"&&!(history.state&&history.state.cp==="game"))try{history.pushState({cp:"game"},"")}catch(e){}
   window.scrollTo(0,0);
-  if(m==="hanoi"){hPlayIntro()}else if(m==="lamp"){if(!L.seen){L.seen=1;save()}lPlayIntro()}else if(m==="tri"){tPlayIntro()}else if(m==="frog"){fPlayIntro()}else if(m==="stone"){layout()}else{renderHome()}}
+  if(m==="hanoi"){hPlayIntro()}else if(m==="lamp"){if(!L.seen){L.seen=1;save()}lPlayIntro()}else if(m==="sort"){if(!MB.seen){MB.seen=1;save()}mbPlayIntro()}else if(m==="tri"){tPlayIntro()}else if(m==="frog"){fPlayIntro()}else if(m==="stone"){layout()}else{renderHome()}}
 function renderHome(){
   const P=(done,tot,cur,id)=>{const d=Object.keys(done).length;$("p"+id).textContent=`레벨 ${cur}`;$("c"+id).textContent=`${d}/${tot}`;$("b"+id).style.width=Math.round(d/tot*100)+"%"};
   if(!$("mascotL").firstChild){$("mascotL").innerHTML=stoneChar("cat","B",0);$("mascotR").innerHTML=stoneChar("cat","W",2)}
@@ -1529,6 +1590,7 @@ function renderHome(){
   P(T.done,TK.length,TK.indexOf(Math.min(T.unlocked,13))+1,"Tri");
   P(F.done,FK.length,FK.indexOf(Math.min(F.unlocked,8))+1,"Frog");
   P(L.done,LV.length,Math.min(L.unlocked,LV.length),"Lamp");$("newLamp").hidden=!!L.seen;
+  P(MB.done,MLV.length,Math.min(MB.unlocked,MLV.length),"Sort");$("newSort").hidden=!!MB.seen;
   $("coins").textContent=S.coins;
 }
 function goGame(m){
@@ -1537,6 +1599,7 @@ function goGame(m){
   if(m==="tri"){tk=Math.min(T.unlocked,13);setMode("tri")}
   if(m==="frog"){fk=Math.min(F.unlocked,8);setMode("frog")}
   if(m==="lamp"){lk=Math.min(L.unlocked,LV.length);setMode("lamp")}
+  if(m==="sort"){mbk=Math.min(MB.unlocked,MLV.length);setMode("sort")}
 }
 function closeSheets(){document.querySelectorAll(".sheet.on").forEach(x=>x.classList.remove("on"))}
 document.addEventListener("click",e=>{
@@ -1852,6 +1915,9 @@ function tutTarget(){
     return $("fboard").querySelector(`.fpad[data-i="${c[0]}"]`)}
   if(mode==="lamp"&&lk===1&&!L.done[1]&&!lIntro&&!lDemo&&!lWon&&lHist.length<2){
     const s=lSolve(lN(),lOn.map(v=>v?0:1));return s&&s.length?$("lboard").querySelector(`.lamp[data-i="${s[0]}"]`):null}
+  if(mode==="sort"&&mbk===1&&!MB.done[1]&&!mbIntro&&!mbDemo&&!mbWon){const p=mbPlan(1),j=mbHist.length;
+    if(j>=p.length||mbHist.some((h,q)=>h[0]!==p[q][0]||h[1]!==p[q][1])||(mbSel!==null&&mbSel!==p[j][0]))return null;
+    return mbEl(p[j][mbSel===null?0:1])}
   }return null}
 function tutUpdate(){
   const h=$("tutHand");let t=null;try{t=tutTarget()}catch(e){}
@@ -2009,8 +2075,187 @@ function lAct(x,k){
 }
 // ===== 등불 켜기 끝 =====
 
+// ===== 구슬 색 정리 모드 =====
+// 규칙: 통마다 구슬 4개까지. 맨 위 구슬을 같은 색 위나 빈 통으로 옮김 (위에 이어진 같은 색은 함께, 자리가 모자라면 들어가는 만큼). 색마다 한 통에 다 모으면 성공.
+// 단계: [통(아래→위), 빈 통 수, 최소 이동 해법(통 번호 두 자리씩, 36진)]. tools/levels/sort_levels.mjs 로 만들고 최소 이동 수를 확인함
+const MLV=[
+  ["aabb|bbaa",1,"120102"],
+  ["ccab|cabb|aabc",2,"13031021230201"],
+  ["abac|ccba|babc",2,"03101421240204202413"],
+  ["dada|cbba|bcbd|ccad",2,"042005353414212312130405"],
+  ["cbcd|acad|bdcb|adab",2,"0435252024251431341301051013"],
+  ["bdeb|adab|ecdc|decb|aaec",2,"25364335431614212532131406020306"],
+  ["dbec|decb|dcbc|adaa|ebea",2,"0546403625420420253236131514120302"],
+  ["bacf|aabf|eadb|dfed|cdce|bcfe",2,"06575647453437364354252316152127040105"],
+  ["dcdf|cbaf|febe|dcae|bcba|deaf",2,"4637362742432427525657121614313502050105"],
+  ["becd|eega|gcgd|baba|ffda|gcfc|fbed",2,"67484738271821525425126163465425070401303803"],
+  ["fdgb|ecca|bgag|eadb|baec|efdf|gfdc",2,"6768565865472612174124263238020608501541313524"],
+  ["deac|abfg|hcbe|bdbg|hgge|ccea|dfhf|hdfa",2,"68493429230250592526426468121831361371787647010906"],
+  ["hcag|cbhf|hcad|agde|aefc|edbg|gdfb|hbef",2,"786968376356593536180630537579231719414845242127040107"],
+  ["efdi|cbdc|fhha|eibg|dhbc|idhg|gafa|ecib|efag",2,"69292a6269868982565a367307050208307347404a5435381714107178"],
+  ["aidg|fega|dbda|ficb|hbeg|hbhf|gchi|dcec|faei",2,"898a692818012032737a3739535625020980387327526563464a4245161a18"],
+];
+const MCAP=4,mbCols=k=>MLV[k-1][0].split("|").length,mbPlan=k=>MLV[k-1][2].match(/../g).map(p=>[parseInt(p[0],36),parseInt(p[1],36)]);
+// 별 기준: 최소의 1/8까지 여유 = 별 3개, 거기서 최소의 1/3 더 = 별 2개 (통이 많은 단계는 딱 최소로 풀기가 아주 어려워서 여유를 둠)
+const mbMin=k=>MLV[k-1][2].length/2,mbS3=k=>mbMin(k)+Math.floor(mbMin(k)/8),mbS2=k=>mbS3(k)+Math.ceil(mbMin(k)/3);
+S.m=Object.assign({unlocked:1,stars:{},done:{},usedSol:{},solOpen:{},prog:{}},S.m||{});
+const MB=S.m;
+let mbk=Math.min(MB.unlocked,MLV.length),mbT=[],mbHist=[],mbSel=null,mbWon=false,mbIntro=null,mbDemo=null,mbExtra=false;
+// 색마다 무늬가 달라서 색을 구별하기 어려워도 무늬로 맞출 수 있음 [이름, 밝은 색, 색, 어두운 색, 무늬]
+const MBC={
+ a:["빨강 하트","#ff8f8f","#e5343f","#96101f",`<path d="M50 72 C26 56 26 32 40 31 Q47 31 50 39 Q53 31 60 31 C74 32 74 56 50 72Z"/>`],
+ b:["파랑 별","#8db4ff","#2c62dc","#12307f",`<path d="M50 26 L57.3 42 L74 43.5 L61 55 L65 72 L50 63 L35 72 L39 55 L26 43.5 L42.7 42Z"/>`],
+ c:["노랑 동그라미","#fff2a0","#f8c81c","#a86f00",`<circle cx="50" cy="50" r="17" fill="none" stroke-width="16" class="k"/><circle cx="50" cy="50" r="17" fill="none" stroke="#fff" stroke-width="9"/>`],
+ d:["초록 세모","#93e6a0","#26a24a","#0c5a26",`<path d="M50 27 L74 68 L26 68Z"/>`],
+ e:["보라 달","#cdaaff","#8344d6","#481a8a",`<path d="M60 28 A24 24 0 1 0 73 60 A20 20 0 0 1 60 28Z"/>`],
+ f:["주황 십자","#ffc98a","#f47a14","#9a3f00",`<path d="M42 27 H58 V42 H73 V58 H58 V73 H42 V58 H27 V42 H42Z"/>`],
+ g:["하늘 마름모","#c2f1ff","#33b4e4","#0d6a94",`<path d="M50 24 L70 50 L50 76 L30 50Z"/>`],
+ h:["분홍 물결","#ffd9ea","#ff82b6","#b8336f",`<path d="M27 42 Q35 30 43 42 T59 42 T75 42 M25 60 Q33 48 41 60 T57 60 T73 60" fill="none" stroke-width="15" stroke-linecap="round" class="k"/><path d="M27 42 Q35 30 43 42 T59 42 T75 42 M25 60 Q33 48 41 60 T57 60 T73 60" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`],
+ i:["밤색 네모","#c9a184","#7a4a2c","#3d200e",`<path d="M32 32 H68 V68 H32Z"/>`]};
+const mbDefs=()=>`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${Object.entries(MBC).map(([k,[,l,c,d]])=>`<radialGradient id="mbg${k}" cx=".36" cy=".28" r=".82"><stop offset="0" stop-color="${l}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></radialGradient>`).join("")}</defs></svg>`;
+document.body.insertAdjacentHTML("afterbegin",mbDefs());
+const mbSVG=c=>{const [,,,d,p]=MBC[c];return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#mbg${c})" stroke="${d}" stroke-width="3"/><path d="M16 66 A38 38 0 0 0 84 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".28"/><g fill="#fff" stroke="${d}" stroke-width="4" stroke-linejoin="round">${p.replace(/class="k"/g,`stroke="${d}"`)}</g><ellipse cx="33" cy="22" rx="13" ry="7" fill="#fff" opacity=".8" transform="rotate(-32 33 22)"/></svg>`};
+const mbRun=t=>{let i=t.length-1;while(i>0&&t[i-1]===t[i])i--;return t.length-i};
+const mbFull=t=>t.length===MCAP&&mbRun(t)===MCAP;
+const mbCan=(a,b)=>a!==b&&mbT[a].length>0&&!mbFull(mbT[a])&&mbT[b].length<MCAP&&(!mbT[b].length||mbT[b].at(-1)===mbT[a].at(-1));
+const mbSolved=()=>mbT.every(t=>!t.length||mbFull(t));
+// 막힘: 옮길 수 있는 곳이 없음 (한 색뿐인 통을 빈 통으로 옮기는 건 헛수라 빼고 봄)
+const mbStuck=()=>!mbT.some((t,a)=>mbT.some((u,b)=>mbCan(a,b)&&(u.length||mbRun(t)<t.length)));
+// 막다른 모양: 여기서 갈 수 있는 모든 모양을 봐도 완성이 없음 (600가지 안에서 다 볼 수 있을 때만 판단, 애매하면 아니라고 봄)
+function mbDead(){const run=t=>{let i=t.length-1;while(i>0&&t[i-1]===t[i])i--;return t.length-i},seen=new Set(),st=[mbT.map(t=>t.join(""))];seen.add([...st[0]].sort().join());
+  while(st.length){const T=st.pop();if(T.every(t=>!t||t.length===MCAP&&run(t)===MCAP))return false;
+    for(let a=0;a<T.length;a++){const t=T[a],n=run(t);if(!t||n===MCAP)continue;
+      for(let b=0;b<T.length;b++){const u=T[b];if(a===b||u.length>=MCAP||(u?u.at(-1)!==t.at(-1):n===t.length))continue;
+        const k=Math.min(n,MCAP-u.length),N=T.slice();N[a]=t.slice(0,t.length-k);N[b]=u+t.slice(-k);const key=[...N].sort().join();if(seen.has(key))continue;if(seen.size>600)return false;seen.add(key);st.push(N)}}}
+  return true}
+function mbStart(){const [s,e]=MLV[mbk-1];mbT=[...s.split("|").map(t=>[...t]),...Array.from({length:e+(mbExtra?1:0)},()=>[])];mbHist=[];mbSel=null;mbWon=false;mbDemo=null}
+const mbEl=i=>$("mbBoard").querySelector(`.mbt[data-i="${i}"]`);
+const mbCalm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function mbLayout(){const b=$("mbBoard"),w=b.clientWidth;if(!w)return;const rows=mbT.length>5?2:1,per=Math.ceil(mbT.length/rows);
+  const avail=Math.max(286,innerHeight-376);b.style.setProperty("--m",Math.floor(Math.min(54,(w-22)/(per*1.42),avail/(rows*4.84+.32))*2)/2+"px")}
+new ResizeObserver(()=>mbLayout()).observe($("mbBoard").parentElement);addEventListener("resize",mbLayout);
+function mbRender(fx={}){
+  const b=$("mbBoard"),n=mbT.length,per=n>5?Math.ceil(n/2):n,foc=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#mbBoard .mbt"),fi=foc&&foc.dataset.i;
+  const hint=mbDemo&&mbDemo.i<mbDemo.plan.length?mbDemo.plan[mbDemo.i]:null;let d=0;
+  const tube=(t,i)=>{let c="mbt";if(mbSel===i)c+=" sel";else if(mbSel!==null&&mbCan(mbSel,i))c+=" ok";if(hint&&hint.includes(i))c+=" hint";if(fx.shake===i)c+=" shake";if(fx.add===i)c+=" new";
+    const up=t.length-mbRun(t);
+    return `<button class="${c}" data-i="${i}" aria-label="${i+1}번 통, ${t.length?"아래부터 "+t.map(x=>MBC[x][0]).join(", "):"비어 있음"}${mbFull(t)?", 완성":""}${mbSel===i?", 집음":""}">${t.map((x,j)=>`<span class="mb${j>=up?" up":""}" style="--i:${j}${mbIntro?`;--d:${i*mbIntro.gap+j*90}`:""}">${mbSVG(x)}</span>`).join("")}${mbFull(t)?`<i class="mbcork${fx.to===i?" pop":""}"></i>`:""}</button>`};
+  const rows=[];for(let i=0;i<n;i+=per)rows.push(mbT.slice(i,i+per).map((t,j)=>tube(t,i+j)).join(""));
+  b.classList.toggle("intro",!!mbIntro);b.classList.toggle("win",mbWon&&!!fx.win);b.innerHTML=rows.map(r=>`<div class="mbrow">${r}</div>`).join("");mbLayout();
+  if(fi!=null&&mbEl(fi))mbEl(fi).focus({preventScroll:true});
+  $("mbTitle").textContent=`${mbk}단계 · 구슬 ${mbCols(mbk)}색`;$("mbMv").textContent=mbHist.length;$("mbGoal").textContent=mbS3(mbk);
+  $("mbUndo").disabled=!mbHist.length||mbWon||!!mbDemo||!!mbIntro;$("mbHint").disabled=!!mbIntro;$("mbMore").disabled=mbExtra||mbWon||!!mbDemo||!!mbIntro;$("mbMore").classList.toggle("open",mbExtra);
+  $("mbHint").querySelector("span").textContent=MB.solOpen[mbk]?"해법 다시":"해법 보기";$("mbHint").classList.toggle("open",!!MB.solOpen[mbk]);
+  $("mbLevels").innerHTML=MLV.map((_,i)=>{const k=i+1,lock=k>MB.unlocked,st=MB.stars[k]||0;
+    return `<button class="lv${k===mbk?" cur":""}" data-n="${k}" ${lock?"disabled":""}><b>${lock?"🔒":k}</b><small>구슬 ${mbCols(k)}색 · ${mbMin(k)}번</small><span class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</span></button>`}).join("");
+  $("coins").textContent=S.coins;$("starTotal").textContent=starSum();
+}
+const mbSay=t=>$("mbMsg").textContent=t;
+$("mbBoard").addEventListener("click",e=>{
+  if(mbIntro){mbFinishIntro();return}
+  const el=e.target.closest(".mbt");if(!el||mbWon)return;const i=+el.dataset.i;
+  if(mbDemo){const h=mbDemo.plan[mbDemo.i];if(h&&h.includes(i)){mbStep();return}sfx("bad");mbSay("해법 보기 중이에요. 반짝이는 통을 누르거나 '다시'를 누르세요.");return}
+  mbTap(i)});
+function mbTap(i){
+  if(mbSel===null){
+    if(!mbT[i].length){sfx("bad");mbSay("빈 통이에요. 구슬이 든 통을 먼저 누르세요.");return}
+    if(mbFull(mbT[i])){sfx("click");mbSay("이미 다 모은 통이에요.");return}
+    mbSel=i;sfx("pick");mbRender();const n=mbRun(mbT[i]);mbSay(n>1?`같은 색 ${n}개를 함께 집었어요. 옮길 통을 누르세요.`:"구슬을 집었어요. 옮길 통을 누르세요.");return}
+  if(mbSel===i){mbSel=null;sfx("click");mbRender();mbSay("내려놓았어요.");return}
+  if(mbCan(mbSel,i)){mbMove(mbSel,i);return}
+  // 못 옮기는 통: 이유를 알려 주고, 그 통의 구슬을 대신 집음 (한 번 덜 눌러도 되게)
+  const full=mbT[i].length>=MCAP;sfx("bad");mbSel=mbFull(mbT[i])?null:i;mbRender({shake:i});mbSay((full?"꽉 찬 통이에요.":"색이 달라서 못 올려요.")+(mbSel===null?"":" 대신 이 통의 구슬을 집었어요."))}
+function mbMove(a,b){
+  const n=Math.min(mbRun(mbT[a]),MCAP-mbT[b].length),src=[...mbEl(a).querySelectorAll(".mb")].slice(-n).reverse().map(x=>x.getBoundingClientRect());
+  for(let j=0;j<n;j++)mbT[b].push(mbT[a].pop());mbHist.push([a,b,n]);mbSel=null;
+  const done=mbFull(mbT[b]),win=!mbDemo&&mbSolved();if(win)mbWon=true;
+  mbRender({to:b});mbFly(b,n,src);
+  knock(.35,.3);tone(520+mbT[b].length*110,.12,"sine",.1,.3);if(done){tone(988,.12,"triangle",.14,.42);tone(1319,.2,"triangle",.14,.52)}
+  if(win)return mbWin();if(mbDemo)return;
+  if(mbStuck()){sfx("fail");mbSay("더 옮길 곳이 없어요. 무르거나 빈 통을 받아 보세요.");const id=mbHist;setTimeout(()=>{if(mode==="sort"&&id===mbHist&&!mbWon&&mbHist.length&&mbStuck()&&!$("ov").classList.contains("on"))mbMoreOpen(true)},900);return}
+  if(mbDead()){mbSay("이 모양에서는 끝까지 모을 수 없어요. 무르거나 빈 통을 받아 보세요.");return}
+  const m=mbHist.length,s3=mbS3(mbk),s2=mbS2(mbk),left=mbT.filter(mbFull).length;
+  mbSay(`${done?"한 색을 다 모았어요! ":""}${left}/${mbCols(mbk)}색 완성 · ${mbExtra?(m<=s2?`${s2}번까지 별 2개`:"별 1개 구간"):m<=s3?`${s3}번까지 별 3개`:m<=s2?`${s2}번까지 별 2개`:"별 1개 구간"}`)}
+// 구슬이 통 위로 올라가 옆으로 날아가서 떨어짐
+function mbFly(b,n,src){if(mbCalm())return;const t=mbEl(b),ms=[...t.querySelectorAll(".mb")].slice(-n);t.style.zIndex=5;
+  const top=t.getBoundingClientRect().top;
+  ms.forEach((el,j)=>{const r=el.getBoundingClientRect(),dx=src[j].left-r.left,dy=src[j].top-r.top,up=Math.min(src[j].top,top)-r.height*1.05-r.top;
+    el.animate([{transform:`translate(${dx}px,${dy}px)`,easing:"ease-out"},{transform:`translate(${dx}px,${up}px)`,offset:.28,easing:"ease-in-out"},{transform:`translate(0,${up}px)`,offset:.62,easing:"cubic-bezier(.5,0,.9,.7)"},{transform:"translate(0,0)",offset:.92},{transform:"translate(0,-7%)",offset:.96},{transform:"translate(0,0)"}],{duration:370,delay:j*45,fill:"backwards"})})}
+$("mbUndo").onclick=()=>{if(!mbHist.length||mbWon||mbDemo)return;const [a,b,n]=mbHist.pop();for(let j=0;j<n;j++)mbT[a].push(mbT[b].pop());mbSel=null;sfx("click");mbRender();mbSay("한 번 물렀어요.")};
+$("mbReset").onclick=()=>{if(mbIntro){mbFinishIntro();return}mbStart();mbRender();mbSay("처음 배치로 돌아왔어요."+(mbExtra?" 받은 빈 통은 그대로 있어요.":""))};
+$("mbLevels").addEventListener("click",e=>{const b=e.target.closest(".lv");if(!b||b.disabled)return;mbk=+b.dataset.n;mbPlayIntro()});
+function mbWin(){
+  const m=mbHist.length,mn=mbMin(mbk),s3=mbS3(mbk),s2=mbS2(mbk),k=mbk,used=!!MB.usedSol[k],first=!MB.done[k];
+  const stars=used?1:m<=s3&&!mbExtra?3:m<=s2?2:1,gain=reward(DIFF.sort,k,used,first),last=k>=MLV.length;
+  S.coins+=gain;MB.stars[k]=Math.max(MB.stars[k]||0,stars);MB.done[k]=true;if(!last&&MB.unlocked<k+1)MB.unlocked=k+1;save();
+  $("coins").textContent=S.coins;$("starTotal").textContent=starSum();mbSay("성공! 색깔별로 다 모았어요.");
+  const id=mbHist,go=(f,t)=>setTimeout(()=>{if(mode==="sort"&&mbWon&&id===mbHist)f()},mbCalm()?0:t);
+  go(()=>{mbRender({win:true});sfx("win")},620);go(()=>sfx("coin"),1300);
+  go(()=>open(`<h2>성공!</h2><p class="reward">${"★".repeat(stars)}${"☆".repeat(3-stars)}</p>
+  <p style="text-align:center"><span class="chip" style="display:inline-flex"><span class="coin"></span>+${gain}</span></p>
+  <p class="sub" style="text-align:center">${m}번 이동 · 최소 ${mn}번${used?" · 해법을 봐서 별 1개":mbExtra?" · 빈 통을 받아서 별은 2개까지":m<=mn?" · 완벽해요!":m<=s3?"":m<=s2?` · ${s3}번 안이면 별 3개`:` · ${s2}번 안이면 별 2개`}${first?" · 첫 클리어 2배!":""}</p>
+  <button class="adbtn" data-x="dbl" data-g="${gain}">▶ 광고 보고 +${gain} 더 받기</button>
+  ${last?ALLCLEAR("구슬 색 정리"):""}<div class="row"><button data-x="close">닫기</button>${last?"":`<button class="pri" data-x="m-next">다음 단계</button>`}</div>`),1500);
+}
+// 시작 연출: 통에 구슬이 톡톡 떨어짐
+const mbReady=()=>mbk===1&&!MB.done[1]?"통을 눌러 맨 위 구슬을 집어 보세요. 위에 이어진 같은 색은 함께 움직여요.":"통을 눌러 구슬을 집고, 옮길 통을 누르세요.";
+function mbPlayIntro(){
+  close();mbExtra=false;mbStart();const c=mbCols(mbk),id={gap:Math.min(110,900/c)};mbIntro=id;mbRender();
+  if(mbCalm())return mbFinishIntro();mbSay("구슬을 담는 중… 판을 누르면 건너뛰어요.");
+  const end=(c-1)*id.gap+3*90+320;for(let t=260;t<end;t+=130)setTimeout(()=>{if(mbIntro===id)knock(.22)},t);
+  setTimeout(()=>{if(mbIntro===id)mbFinishIntro()},end+60);
+}
+function mbFinishIntro(){if(!mbIntro)return;mbIntro=null;mbRender();sfx("start");mbSay(mbReady())}
+// 빈 통 하나 더 받기: 한 판에 한 번 (레벨을 새로 시작하면 사라짐)
+function mbMoreOpen(stuck){
+  if(mbWon||mbDemo||mbIntro)return;
+  const undo=mbHist.length?`<button data-x="m-undo">한 번 무르기</button>`:"";
+  if(mbExtra)return open(`<h2>막혔어요</h2><p class="sub">더 옮길 곳이 없어요. 이 판의 빈 통은 이미 받았어요. 몇 번 무르거나 처음부터 다시 해 보세요.</p><div class="row">${undo}<button class="pri" data-x="m-reset">다시</button></div>`);
+  open(`<h2>${stuck?"막혔어요":"빈 통 하나 더"}</h2><p class="sub">${stuck?"더 옮길 곳이 없어요. ":""}빈 통을 하나 더 받으면 훨씬 쉬워져요. 한 판에 한 번 받을 수 있고, '다시'를 눌러도 남아 있어요. 대신 별은 2개까지예요.</p>
+  <button class="adbtn" data-x="m-tubead">▶ 광고 보고 빈 통 받기</button>
+  <div class="row">${stuck?undo:`<button data-x="close">닫기</button>`}<button data-x="m-tubepay" ${S.coins<SKIP_COST?"disabled":""}>${SKIP_COST}코인으로 받기</button></div>${stuck?`<div class="row"><button data-x="m-reset">처음부터 다시</button></div>`:""}`)}
+$("mbMore").onclick=()=>mbMoreOpen(false);
+function mbAddTube(){close();if(mode!=="sort"||mbExtra||mbWon||mbDemo)return;mbExtra=true;mbSel=null;mbT.push([]);sfx("coin");mbRender({add:mbT.length-1});mbSay("빈 통이 하나 생겼어요!")}
+function mbProg(){return MB.prog[mbk]=MB.prog[mbk]||[]}
+function mbMark(k){sfx("coin");const p=mbProg();if(!p.includes(k))p.push(k);save();mbRender();mbHintOpen()}
+function mbHintOpen(){
+  if(MB.solOpen[mbk])return mbShowSol();
+  const m=missions(mbk+2,DIFF.sort),p=mbProg(),all=m.every((_,i)=>p.includes(i));
+  open(`<h2>해법 잠금 해제</h2><p class="sub">${mbk}단계 · 임무 ${m.length}개를 모두 끝내면 해법이 열려요.</p>
+  <ul class="mis">${m.map((x,i)=>{const d=p.includes(i);
+    return `<li class="${d?"done":""}"><span>${d?"✔ ":""}${x.t}</span>${d?"":`<button data-x="m-ad" data-k="${i}">보기</button><button data-x="m-skip" data-k="${i}" ${S.coins<SKIP_COST?"disabled":""}>${SKIP_COST}코인</button>`}</li>`}).join("")}</ul>
+  <p class="sub" style="font-size:13px">해법을 보고 풀면 별 1개, 보상은 줄어들어요.</p>
+  <div class="row"><button data-x="close">닫기</button><button class="pri" data-x="m-unlock" ${all?"":"disabled"}>해법 열기</button></div>`);
+}
+$("mbHint").onclick=()=>{if(!mbWon)mbHintOpen()};
+function mbShowSol(){
+  const n=mbMin(mbk),at=mbDemo?mbDemo.i:0;
+  open(`<h2>해법 · ${mbk}단계</h2>
+  <p class="sub">처음 배치에서 ${n}번이면 다 모을 수 있어요. 아래에 깔린 색부터 어느 통에 모을지 정하고, 빈 통은 되도록 비워 두는 게 요령이에요.</p>
+  <p style="font-weight:700;font-size:20px;margin:12px 0">${mbDemo?(at<n?`${at+1}/${n}번째: ${mbDemo.plan[at][0]+1}번 통 → ${mbDemo.plan[at][1]+1}번 통`:"완성!"):"처음 배치로 돌아가서 보여줘요"}</p>
+  <div class="row"><button data-x="close">닫기</button><button class="pri" data-x="m-step">${mbDemo?(at>=n?"처음부터 다시":"다음 수"):"판에서 보기"}</button></div>`);
+}
+function mbStep(){
+  if(!mbDemo||mbDemo.i>=mbDemo.plan.length){mbStart();mbDemo={i:0,plan:mbPlan(mbk)};mbRender();mbSay("해법을 판에서 보여주는 중이에요. '다시'를 누르면 직접 풀 수 있어요.");mbShowSol();return}
+  const [a,b]=mbDemo.plan[mbDemo.i];mbDemo.i++;mbMove(a,b);
+  if(mbDemo.i>=mbDemo.plan.length)mbSay("해법 완성 모습이에요. '다시'를 눌러 직접 풀어보세요.");
+  mbShowSol();
+}
+function mbAct(x,k){
+  if(x==="m-next"){mbk=Math.min(mbk+1,MLV.length);mbPlayIntro()}
+  if(x==="m-ad")playAd(k,mbMark);
+  if(x==="m-skip"){if(S.coins<SKIP_COST)return;S.coins-=SKIP_COST;mbMark(k)}
+  if(x==="m-unlock"){MB.solOpen[mbk]=true;MB.usedSol[mbk]=true;save();mbShowSol()}
+  if(x==="m-step")mbStep();
+  if(x==="m-undo"){close();$("mbUndo").click()}
+  if(x==="m-reset"){close();$("mbReset").click()}
+  if(x==="m-tubead")playAd(0,mbAddTube);
+  if(x==="m-tubepay"){if(S.coins<SKIP_COST||mbExtra)return;S.coins-=SKIP_COST;save();mbAddTube()}
+}
+// ===== 구슬 색 정리 끝 =====
+
 sndLabel();
-start();render();hStart();hRender();tStart();tRender();fStart();fRender();lStart();lRender();
+start();render();hStart();hRender();tStart();tRender();fStart();fRender();lStart();lRender();mbStart();mbRender();
 setMode("home");
 }
 </script>
